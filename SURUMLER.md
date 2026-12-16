@@ -1,8 +1,8 @@
 # Sürüm Notları
 
-Her sürüm GitHub'da bir etiketle (tag) işaretlidir. Eski bir sürüme bakmak için: depo sayfası → "Tags".
+Her sürümün kayıt (commit) numarası yazılıdır. Eski bir sürüme bakmak için: depo sayfası → "Commits" → numaraya tıklayın.
 
-## v1.0 — 16.12.2026
+## v1.0 — 16.12.2026 · kayıt `ae46a2a`
 - Depo düzeni: fotoğraflar `img/`, logolar `logo/`, içerik verisi `data/site-data.json`
 - İletişim: YouTube kanalı eklendi
 - Galeri 3×2 eşit ızgara (kırpma sorunu giderildi)
