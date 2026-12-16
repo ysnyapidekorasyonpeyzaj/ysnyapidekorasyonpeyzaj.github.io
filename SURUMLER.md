@@ -2,6 +2,9 @@
 
 Her sürümün kayıt (commit) numarası yazılıdır. Eski bir sürüme bakmak için: depo sayfası → "Commits" → numaraya tıklayın.
 
+## v1.1 — 16.12.2026
+- Ay ay bahçe bakım takvimi bölümü (bulunulan ay otomatik işaretlenir)
+
 ## v1.0 — 16.12.2026 · kayıt `ae46a2a`
 - Depo düzeni: fotoğraflar `img/`, logolar `logo/`, içerik verisi `data/site-data.json`
 - İletişim: YouTube kanalı eklendi

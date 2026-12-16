@@ -69,6 +69,17 @@ form .note a{color:var(--green);text-decoration:underline}
 .hb-nt{font-size:14px;line-height:1.6;margin:0 0 12px}
 .hb-nv{display:flex;align-items:center;justify-content:space-between}.hb-nv button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:22px;cursor:pointer}.hb-nv span{font-size:13px;color:var(--soft)}
 @media(max-width:480px){.hb{right:12px;bottom:12px}.hb-p{display:none}.hb{padding:4px}}
+
+#takvim{background:var(--card)}
+.tk{list-style:none;padding:0;margin:36px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.tk li{border:1px solid var(--line);border-radius:10px;padding:18px 18px 16px;background:var(--bg);display:flex;flex-direction:column;gap:8px;position:relative}
+.tk b{font-family:Cinzel,serif;font-size:18px;color:var(--dark)}
+.tk span{font-size:14px;line-height:1.55;color:var(--soft)}
+.tk li.simdi{border-color:var(--green2);box-shadow:0 0 0 2px var(--green2) inset;background:var(--card)}
+.tk li.simdi::after{content:"Bu ay";position:absolute;top:14px;right:14px;font-size:11px;font-weight:700;color:#fff;background:var(--green2);padding:3px 8px;border-radius:20px}
+.tk-n{margin:24px 0 0;text-align:center;color:var(--soft)}.tk-n a{color:var(--green);font-weight:600}
+@media(max-width:980px){.tk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.tk{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -293,6 +304,26 @@ header.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--b
 #sss .c{text-align:center}
 #sss .c .lead{margin:0 auto}
 </style>
+<section class="sec" id="takvim">
+ <div class="wrap">
+  <div class="c"><span class="kicker">Bahçe bakım takvimi</span><h2>Bahçeniz ay ay neye ihtiyaç duyar?</h2><p class="lead">Kahramanmaraş ve benzeri iklimler için hazırlanmıştır. Bölgenizin iklimine göre uygulamalar birkaç hafta öne ya da arkaya kayabilir.</p></div>
+  <ol class="tk">
+   <li data-ay="0"><b>Ocak</b><span>Yaprak döken ağaç ve çalılarda kış budaması; don riski olan gecelerde genç fidanların korunması.</span></li>
+   <li data-ay="1"><b>Şubat</b><span>Güllerde ve süs çalılarında şekil budaması; toprak havalandırma ve organik gübre hazırlığı.</span></li>
+   <li data-ay="2"><b>Mart</b><span>İlkbahar dikim sezonu başlar; rulo çim veya tohum hazırlığı, sulama hatlarının kış sonrası kontrolü.</span></li>
+   <li data-ay="3"><b>Nisan</b><span>Çimde ilk düzenli biçim ve ilkbahar gübrelemesi; mevsimlik çiçek dikimi ve zararlı kontrolü.</span></li>
+   <li data-ay="4"><b>Mayıs</b><span>Sulama sıklığı artırılır (sabah erken ya da akşam); çit bitkilerinde genç sürgün şekillendirme.</span></li>
+   <li data-ay="5"><b>Haziran</b><span>Damla ve yağmurlama süreleri sıcaklara göre güncellenir; yabancı ot temizliği.</span></li>
+   <li data-ay="6"><b>Temmuz</b><span>Sıcak stresine karşı çim biçme yüksekliği biraz artırılır; akşam serinliğinde düzenli sulama.</span></li>
+   <li data-ay="7"><b>Ağustos</b><span>Kuruyan çiçek başları temizlenir; kök bölgesine malç serilerek nem korunur.</span></li>
+   <li data-ay="8"><b>Eylül</b><span>Yıpranan çim alanlarda ara ekim ve havalandırma; sonbahar gübrelemesine hazırlık.</span></li>
+   <li data-ay="9"><b>Ekim</b><span>Ağaç, çalı ve çok yıllık bitki dikimi için en uygun dönem; sulama kademeli azaltılır.</span></li>
+   <li data-ay="10"><b>Kasım</b><span>Dökülen yapraklar çimden temizlenir; kışlık bakım ve temel gübreleme.</span></li>
+   <li data-ay="11"><b>Aralık</b><span>Sulama sistemi dona karşı boşaltılır ya da kapatılır; genel saha ve drenaj kontrolü.</span></li>
+  </ol>
+  <p class="tk-n">Bahçeniz için düzenli bakım planı ister misiniz? <a href="#iletisim">Ücretsiz keşif için bize ulaşın.</a></p>
+ </div>
+</section>
 <section class="sec" id="sss">
  <div class="wrap">
   <div class="c"><span class="kicker">Sık sorulan sorular</span><h2>Aklınıza takılanlar</h2><p class="lead">Burada cevabını bulamadığınız her soru için bizi arayabilir ya da WhatsApp'tan yazabilirsiniz.</p></div>
@@ -521,6 +552,7 @@ fm.addEventListener('submit',async e=>{
  }finally{gb.disabled=false}
 });
 upd();
+{const m=new Date().getMonth();const li=document.querySelector('.tk li[data-ay="'+m+'"]');if(li)li.classList.add('simdi')}
 const kv=document.getElementById('kvkk');
 document.getElementById('kvkkac').addEventListener('click',e=>{e.preventDefault();kv.showModal()});
 kv.addEventListener('click',e=>{if(e.target===kv||e.target.dataset.kapat!==undefined)kv.close()});
