@@ -1,114 +1,396 @@
 {
   "siteInfo": {
-    "serviceArea": "Türkiye geneli",
     "phone": "0537 499 55 99",
+    "whatsapp": "905374995599",
     "email": "ysnyapidekorasyonpeyzaj@gmail.com",
     "instagram": "https://www.instagram.com/ysnyapidekorasyonpeyzaj/",
-    "youtube": "https://www.youtube.com/@ysnyapidekorasyonpeyzaj"
+    "youtube": "https://www.youtube.com/@ysnyapidekorasyonpeyzaj",
+    "hours": "",
+    "serviceArea": "Türkiye geneli"
   },
+  "services": [
+    {
+      "group": "peyzaj",
+      "title": "Peyzaj proje tasarımı",
+      "desc": "Bahçenizi daha uygulamaya başlamadan görün. Alanınıza, bütçenize ve iklime uygun, 3B görselli bir proje hazırlıyor; sürprizleri baştan önlüyoruz.",
+      "items": [
+        "Keşif ve alan analizi",
+        "Vaziyet planı ve bitkilendirme",
+        "3B görsel ve uygulama detayları",
+        "Malzeme ve bitki listesi"
+      ],
+      "image": "img/hizmet-peyzaj-tasarimi.jpg",
+      "active": true
+    },
+    {
+      "group": "peyzaj",
+      "title": "Peyzaj uygulama",
+      "desc": "Çizilen proje birebir sahaya taşınır. Toprak hazırlığından son dikime kadar her adımı aynı ekip, planlı ve temiz şekilde yürütür.",
+      "items": [
+        "Hafriyat ve toprak hazırlığı",
+        "Ağaç, çalı ve çiçek dikimi",
+        "Hazır rulo çim ve tohum çim",
+        "Otomatik sulama ve doğal taş"
+      ],
+      "image": "img/hizmet-pergola-tas-duvar.jpg",
+      "active": true
+    },
+    {
+      "group": "peyzaj",
+      "title": "Bahçe bakımı",
+      "desc": "Bahçeniz ilk günkü gibi kalsın. Mevsime göre planlanan düzenli bakımla siz sadece keyfini çıkarın, gerisini biz düşünelim.",
+      "items": [
+        "Çim biçme ve havalandırma",
+        "Budama ve şekil verme",
+        "Gübreleme ve bitki koruma",
+        "Mevsimlik çiçek değişimi"
+      ],
+      "image": "img/hizmet-otomatik-sulama-cim.jpg",
+      "active": true
+    },
+    {
+      "group": "dekorasyon",
+      "title": "Alçı işleri",
+      "desc": "Pürüzsüz, çatlaksız duvar ve tavanlar boyanın da ömrünü uzatır. Kartonpiyer gibi detaylarla mekânınıza zarafet katıyoruz.",
+      "items": [
+        "Kaba ve saten alçı",
+        "Kartonpiyer ve göbek uygulaması",
+        "Köşe, kenar ve pencere detayları",
+        "Çatlak ve yüzey tamiri"
+      ],
+      "image": "img/alci.jpg",
+      "active": true
+    },
+    {
+      "group": "dekorasyon",
+      "title": "Alçıpan işleri",
+      "desc": "Kırıp dökmeden, kısa sürede yeni oda, bölme ya da şık bir TV duvarı. Temiz ve kuru sistemle eviniz toz içinde kalmaz.",
+      "items": [
+        "Bölme ve giydirme duvar",
+        "TV ünitesi ve niş duvarlar",
+        "Islak hacim (yeşil) levha",
+        "Ses ve ısı yalıtımlı sistemler"
+      ],
+      "image": "img/alcipan.jpg",
+      "active": true
+    },
+    {
+      "group": "dekorasyon",
+      "title": "Asma tavan",
+      "desc": "Gizli ışıklı modern tavanlar mekânı daha geniş ve ferah gösterir; tesisatı gizler, aydınlatmayı istediğiniz gibi kurgular.",
+      "items": [
+        "Düz ve kademeli alçıpan tavan",
+        "Gizli ışık bandı ve spot yerleri",
+        "Karo ve taşyünü tavan (ofis)",
+        "Klima ve menfez detayları"
+      ],
+      "image": "img/hizmet-ic-dekorasyon.jpg",
+      "active": true
+    },
+    {
+      "group": "dekorasyon",
+      "title": "İç cephe",
+      "desc": "Doğru yüzey hazırlığı ve kaliteli malzemeyle yıllarca kabarmayan, ilk günkü gibi duran duvarlar.",
+      "items": [
+        "Sıva ve yüzey hazırlığı",
+        "Astar ve son kat boya",
+        "Dekoratif boya ve efektler",
+        "Merdiven ve ortak alan yenileme"
+      ],
+      "image": "img/ic-cephe.jpg",
+      "active": true
+    },
+    {
+      "group": "dekorasyon",
+      "title": "Dış cephe mantolama",
+      "desc": "Kışın sıcak, yazın serin bir ev. Doğru uygulanan mantolama ısı kaybını azaltır, yakıt faturanızı düşürür ve binanızın cephesini yeniler.",
+      "items": [
+        "EPS, XPS veya taşyünü levha",
+        "Dübel, file ve sıva katmanları",
+        "Dış cephe boyası ve renk seçimi",
+        "Söve, denizlik ve detay işleri"
+      ],
+      "image": "img/mantolama.jpg",
+      "active": true
+    },
+    {
+      "group": "dekorasyon",
+      "title": "Boya ve tadilat",
+      "desc": "Tek bir odanın boyasından komple daire yenilemeye kadar. Eşyalarınızı koruyor, işi bitirdiğimizde evinizi temiz teslim ediyoruz.",
+      "items": [
+        "İç ve dış boya, badana",
+        "Daire ve işyeri tadilatı",
+        "Rutubet ve kabarma tamiri",
+        "Kiracı çıkışı yenileme"
+      ],
+      "image": "img/boya-tadilat.jpg",
+      "active": true
+    }
+  ],
   "weeklyPlants": [
     {
+      "id": "ingiliz-lavantasi",
       "week": "Hafta 1",
       "name": "İngiliz Lavantası",
       "latin": "Lavandula angustifolia",
-      "image": "img/bitki-lavanta.jpg",
       "sun": "Tam Güneş",
       "water": "Az Sulama",
       "climate": "Sıcağa ve kuraklığa dayanıklı",
-      "note": "Kahramanmaraş yaz sıcağında formunu korur, yürüyüş yolu kenarlarında hoş koku ve mor çiçek görünümü verir. Drenajı iyi topraklarda minimum bakımla uzun yıllar yaşar."
+      "thumb": "img/k/bitki-lavanta-1-genel.jpg",
+      "images": [
+        {
+          "src": "img/bitki-lavanta-1-genel.jpg",
+          "caption": "Genel Görünüm (Çalı Formu)"
+        },
+        {
+          "src": "img/bitki-lavanta-2-bahce.jpg",
+          "caption": "Bahçe İçinde Peyzaj Uygulaması"
+        },
+        {
+          "src": "img/bitki-lavanta-3-detay.jpg",
+          "caption": "Yakın Çiçek & Yaprak Detayı"
+        }
+      ],
+      "note": "Yürüyüş yolu kenarlarında yıl boyu formunu korur, yazın mor çiçekleri ve hoş kokusuyla bahçeye Akdeniz havası katar. Drenajı iyi topraklarda minimum bakımla uzun yıllar yaşar."
     },
     {
+      "id": "zeytin-agaci",
       "week": "Hafta 2",
       "name": "Zeytin Ağacı",
       "latin": "Olea europaea",
-      "image": "img/bitki-zeytin.jpg",
       "sun": "Tam Güneş",
       "water": "Az Sulama",
       "climate": "Akdeniz iklimine tam uyumlu",
-      "note": "Gümüşi yaprakları ve heykelimsi gövdesiyle bahçelerde güçlü bir odak noktası oluşturur. Güneşli ve su tutmayan topraklarda son derece dayanıklıdır."
+      "thumb": "img/k/bitki-zeytin-1-genel.jpg",
+      "images": [
+        {
+          "src": "img/bitki-zeytin-1-genel.jpg",
+          "caption": "Genel Görünüm (Heykelimsi Gövde)"
+        },
+        {
+          "src": "img/bitki-zeytin-2-bahce.jpg",
+          "caption": "Villa Bahçesinde Peyzaj Uygulaması"
+        },
+        {
+          "src": "img/bitki-zeytin-3-detay.jpg",
+          "caption": "Gümüşi Yaprak & Meyve Detayı"
+        }
+      ],
+      "note": "Gümüşi yaprakları ve karakterli gövdesiyle bahçelerde güçlü bir odak noktası oluşturur. Güneşli ve su tutmayan topraklarda son derece dayanıklıdır."
     },
     {
+      "id": "biberiye",
       "week": "Hafta 3",
       "name": "Biberiye",
       "latin": "Salvia rosmarinus",
-      "image": "img/bitki-biberiye.jpg",
       "sun": "Tam Güneş",
       "water": "Az Sulama",
       "climate": "Sıcağa ve hafif dona dayanıklı",
+      "thumb": "img/k/bitki-biberiye-1-genel.jpg",
+      "images": [
+        {
+          "src": "img/bitki-biberiye-1-genel.jpg",
+          "caption": "Genel Görünüm (Her Dem Yeşil Çalı)"
+        },
+        {
+          "src": "img/bitki-biberiye-2-bahce.jpg",
+          "caption": "Taş Yol & Duvar Kenarı Bordür"
+        },
+        {
+          "src": "img/bitki-biberiye-3-detay.jpg",
+          "caption": "Aromatik Yaprak & Çiçek Detayı"
+        }
+      ],
       "note": "Her dem yeşil yapraklarıyla yıl boyu diri görünür, kaya bahçelerinde ve bordürlerde sık kullanılır. Budamaya çok iyi yanıt verir ve su tasarrufu sağlar."
     },
     {
+      "id": "oya-agaci",
       "week": "Hafta 4",
       "name": "Oya Ağacı",
       "latin": "Lagerstroemia indica",
-      "image": "img/bitki-oya-agaci.jpg",
       "sun": "Tam Güneş",
       "water": "Orta Sulama",
       "climate": "Yaz sıcağını sever",
+      "thumb": "img/k/bitki-oya-agaci-1-genel.jpg",
+      "images": [
+        {
+          "src": "img/bitki-oya-agaci-1-genel.jpg",
+          "caption": "Genel Görünüm (Çiçekli Ağaç Formu)"
+        },
+        {
+          "src": "img/bitki-oya-agaci-2-bahce.jpg",
+          "caption": "Yürüyüş Yolu Boyunca Peyzaj"
+        },
+        {
+          "src": "img/bitki-oya-agaci-3-detay.jpg",
+          "caption": "Fırfırlı Pembe Çiçek Detayı"
+        }
+      ],
       "note": "Yaz boyunca pembe, beyaz veya mor yoğun çiçekleriyle bahçeye renk katar. Gövde dokusu ve sonbahar yaprak rengiyle dört mevsim estetik sunar."
     },
     {
+      "id": "alev-calisi",
       "week": "Hafta 5",
       "name": "Alev Çalısı",
       "latin": "Photinia × fraseri 'Red Robin'",
-      "image": "img/bitki-alev-calisi.jpg",
       "sun": "Güneş / Yarı Gölge",
       "water": "Orta Sulama",
       "climate": "Sıcağa ve kış soğuğuna uyumlu",
+      "thumb": "img/k/bitki-alev-calisi-1-genel.jpg",
+      "images": [
+        {
+          "src": "img/bitki-alev-calisi-1-genel.jpg",
+          "caption": "Genel Görünüm (Kırmızı Sürgünler)"
+        },
+        {
+          "src": "img/bitki-alev-calisi-2-bahce.jpg",
+          "caption": "Bahçe Sınırında Çit Uygulaması"
+        },
+        {
+          "src": "img/bitki-alev-calisi-3-detay.jpg",
+          "caption": "Parlak Kırmızı & Yeşil Yaprak Detayı"
+        }
+      ],
       "note": "İlkbaharda canlı kırmızıya dönen genç sürgünleriyle bahçe sınırlarında şık bir çit oluşturur. Düzenli şekil budamasıyla yıl boyu sık ve düzenli kalır."
     },
     {
+      "id": "zakkum",
       "week": "Hafta 6",
       "name": "Zakkum",
       "latin": "Nerium oleander",
-      "image": "img/bitki-zakkum.jpg",
       "sun": "Tam Güneş",
       "water": "Az Sulama",
       "climate": "Yüksek sıcağa çok dayanıklı",
+      "thumb": "img/k/bitki-zakkum-1-genel.jpg",
+      "images": [
+        {
+          "src": "img/bitki-zakkum-1-genel.jpg",
+          "caption": "Genel Görünüm (Çiçekli Çalı)"
+        },
+        {
+          "src": "img/bitki-zakkum-2-bahce.jpg",
+          "caption": "Taş Duvar Boyunca Peyzaj"
+        },
+        {
+          "src": "img/bitki-zakkum-3-detay.jpg",
+          "caption": "Pembe Zakkum Çiçeği Detayı"
+        }
+      ],
       "note": "Yaz aylarında uzun süre çiçekli kalan, sıcağa ve kireçli topraklara dayanıklı güçlü bir çalıdır. Yaprakları zehirli olduğu için çocuk ve evcil hayvan alanlarında dikkatli konumlandırılmalıdır."
     },
     {
+      "id": "limon-servi",
       "week": "Hafta 7",
       "name": "Limon Servi",
       "latin": "Cupressus macrocarpa 'Goldcrest'",
-      "image": "img/bitki-limon-servi.jpg",
       "sun": "Tam Güneş",
       "water": "Orta Sulama",
       "climate": "Ilıman ve güneşli alanlar",
+      "thumb": "img/k/bitki-limon-servi-1-genel.jpg",
+      "images": [
+        {
+          "src": "img/bitki-limon-servi-1-genel.jpg",
+          "caption": "Genel Görünüm (Piramidal Form)"
+        },
+        {
+          "src": "img/bitki-limon-servi-2-bahce.jpg",
+          "caption": "Giriş Yolu & Saksı Peyzajı"
+        },
+        {
+          "src": "img/bitki-limon-servi-3-detay.jpg",
+          "caption": "Limon Kokulu Altın Yeşil Yapraklar"
+        }
+      ],
       "note": "Açık sarı-yeşil rengi ve limon kokulu yapraklarıyla giriş yollarında ve saksılarda ferah bir görünüm sağlar. Düzenli sulama ve rüzgâr koruması gelişimini hızlandırır."
     },
     {
+      "id": "taflan",
       "week": "Hafta 8",
       "name": "Taflan",
       "latin": "Euonymus japonicus",
-      "image": "img/bitki-taflan.jpg",
       "sun": "Güneş / Yarı Gölge",
       "water": "Orta Sulama",
       "climate": "Dört mevsime dayanıklı",
+      "thumb": "img/k/bitki-taflan-1-genel.jpg",
+      "images": [
+        {
+          "src": "img/bitki-taflan-1-genel.jpg",
+          "caption": "Genel Görünüm (Alacalı Form)"
+        },
+        {
+          "src": "img/bitki-taflan-2-bahce.jpg",
+          "caption": "Yol Kenarı Budanmış Bordür Çit"
+        },
+        {
+          "src": "img/bitki-taflan-3-detay.jpg",
+          "caption": "Parlak Alacalı Yaprak Detayı"
+        }
+      ],
       "note": "Parlak yeşil veya alacalı yapraklarıyla en güvenilir çit ve form bitkilerinden biridir. Şehir şartlarına, budamaya ve farklı toprak türlerine kolayca uyum sağlar."
     },
     {
+      "id": "peyzaj-gulu",
       "week": "Hafta 9",
-      "name": "Gül (Peyzaj Gülü)",
+      "name": "Peyzaj Gülü",
       "latin": "Rosa spp.",
-      "image": "img/bitki-gul.jpg",
       "sun": "Tam Güneş",
       "water": "Orta Sulama",
       "climate": "Güneşli bahçelerde yüksek verim",
+      "thumb": "img/k/bitki-gul-1-genel.jpg",
+      "images": [
+        {
+          "src": "img/bitki-gul-1-genel.jpg",
+          "caption": "Genel Görünüm (Çiçekli Çalı Gülü)"
+        },
+        {
+          "src": "img/bitki-gul-2-bahce.jpg",
+          "caption": "Bahçe Girişi Gül Bordürü"
+        },
+        {
+          "src": "img/bitki-gul-3-detay.jpg",
+          "caption": "Yakın Gül Çiçeği Detayı"
+        }
+      ],
       "note": "İlkbahardan sonbahara kadar tekrarlayan çiçeklenmesiyle bahçe girişlerine klasik zarafet katar. Kış sonu budaması ve düzenli gübreleme çiçek kalitesini artırır."
     },
     {
+      "id": "yildiz-yasemin",
       "week": "Hafta 10",
-      "name": "Arap Yasemini / Yıldız Yasemin",
+      "name": "Yıldız Yasemin (Arap Yasemini)",
       "latin": "Trachelospermum jasminoides",
-      "image": "img/bitki-yildiz-yasemin.jpg",
       "sun": "Güneş / Yarı Gölge",
       "water": "Orta Sulama",
       "climate": "Akdeniz geçiş iklimine uyumlu",
+      "thumb": "img/k/bitki-yildiz-yasemin-1-genel.jpg",
+      "images": [
+        {
+          "src": "img/bitki-yildiz-yasemin-1-genel.jpg",
+          "caption": "Genel Görünüm (Tırmanıcı Sarmaşık)"
+        },
+        {
+          "src": "img/bitki-yildiz-yasemin-2-bahce.jpg",
+          "caption": "Pergola & Teras Üzerinde Uygulama"
+        },
+        {
+          "src": "img/bitki-yildiz-yasemin-3-detay.jpg",
+          "caption": "Kokulu Beyaz Yıldız Çiçek Detayı"
+        }
+      ],
       "note": "Pergola, duvar ve bahçe çitlerini hızla saran her dem yeşil, yoğun kokulu bir sarmaşıktır. Yaz akşamlarında oturma alanlarına doğal bir koku ve gölge katar."
     }
   ],
-  "beforeAfter": [],
+  "beforeAfterEnabled": true,
+  "beforeAfter": [
+    {
+      "title": "Villa arka bahçesi",
+      "meta": "Ham topraktan çim, taş teras ve bitkilendirme",
+      "before": "img/once-bahce-1.jpg",
+      "after": "img/sonra-bahce-1.jpg",
+      "isExample": true,
+      "active": true
+    }
+  ],
+  "testimonials": [],
   "gallery": [
     {
       "title": "Bahçe tasarımı",

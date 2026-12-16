@@ -2,6 +2,16 @@
 
 Her sürümün kayıt (commit) numarası yazılıdır. Eski bir sürüme bakmak için: depo sayfası → "Commits" → numaraya tıklayın.
 
+## v1.3 — 16.12.2026
+- Yazı tipi: başlıklar Fraunces, metinler DM Sans
+- Öncesi/Sonrası: kaydırma çizgili karşılaştırma (şu an "Örnek tasarım" etiketli temsili görsel)
+- Haftanın Bitkisi: yatay balon şeridi + her bitki için 3 fotoğraflı kaydırmalı pencere (10 bitki, 30 fotoğraf)
+- Hizmet kartlarına 4 yeni görsel; hizmetler artık data/site-data.json'dan yönetilebilir
+- Müşteri yorumları bölümü (yayında yorum olunca kendiliğinden görünür)
+- İletişim bilgileri ve çalışma saatleri panelden değiştirilebilir
+- Yönetim paneli yenilendi: hizmetler, yorumlar, iletişim, kısayollar, çoklu fotoğraflı bitki editörü, öncesi/sonrası, galeri, fotoğraf yükleme (otomatik küçültme), yedek indirme
+- Görseller web için küçültüldü (36 fotoğraf ≈ 7 MB)
+
 ## v1.1 — 16.12.2026
 - Ay ay bahçe bakım takvimi bölümü (bulunulan ay otomatik işaretlenir)
 
