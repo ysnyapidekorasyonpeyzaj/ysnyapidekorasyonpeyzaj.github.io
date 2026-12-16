@@ -3,7 +3,7 @@
 Peyzaj tasarım ve uygulama, bahçe bakımı, alçı, alçıpan, asma tavan, iç cephe, dış cephe mantolama, boya ve tadilat hizmetleri.
 
 🌐 **Site:** https://ysnyapidekorasyonpeyzaj.github.io
-📞 0537 499 55 99 · ✉️ ysnyapidekorasyonpeyzaj@gmail.com · 📷 [@ysnyapidekorasyonpeyzaj](https://www.instagram.com/ysnyapidekorasyonpeyzaj/)
+📞 0537 499 55 99 · ✉️ ysnyapidekorasyonpeyzaj@gmail.com · 📷 [@ysnyapidekorasyonpeyzaj](https://www.instagram.com/ysnyapidekorasyonpeyzaj/) · ▶️ [YouTube](https://www.youtube.com/@ysnyapidekorasyonpeyzaj)
 
 ## Klasör yapısı
 
