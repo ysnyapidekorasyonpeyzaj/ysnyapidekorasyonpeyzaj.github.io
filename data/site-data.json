@@ -1,0 +1,150 @@
+{
+  "siteInfo": {
+    "serviceArea": "Türkiye geneli",
+    "phone": "0537 499 55 99",
+    "email": "ysnyapidekorasyonpeyzaj@gmail.com",
+    "instagram": "https://www.instagram.com/ysnyapidekorasyonpeyzaj/",
+    "youtube": "https://www.youtube.com/@ysnyapidekorasyonpeyzaj"
+  },
+  "weeklyPlants": [
+    {
+      "week": "Hafta 1",
+      "name": "İngiliz Lavantası",
+      "latin": "Lavandula angustifolia",
+      "image": "img/bitki-lavanta.jpg",
+      "sun": "Tam Güneş",
+      "water": "Az Sulama",
+      "climate": "Sıcağa ve kuraklığa dayanıklı",
+      "note": "Kahramanmaraş yaz sıcağında formunu korur, yürüyüş yolu kenarlarında hoş koku ve mor çiçek görünümü verir. Drenajı iyi topraklarda minimum bakımla uzun yıllar yaşar."
+    },
+    {
+      "week": "Hafta 2",
+      "name": "Zeytin Ağacı",
+      "latin": "Olea europaea",
+      "image": "img/bitki-zeytin.jpg",
+      "sun": "Tam Güneş",
+      "water": "Az Sulama",
+      "climate": "Akdeniz iklimine tam uyumlu",
+      "note": "Gümüşi yaprakları ve heykelimsi gövdesiyle bahçelerde güçlü bir odak noktası oluşturur. Güneşli ve su tutmayan topraklarda son derece dayanıklıdır."
+    },
+    {
+      "week": "Hafta 3",
+      "name": "Biberiye",
+      "latin": "Salvia rosmarinus",
+      "image": "img/bitki-biberiye.jpg",
+      "sun": "Tam Güneş",
+      "water": "Az Sulama",
+      "climate": "Sıcağa ve hafif dona dayanıklı",
+      "note": "Her dem yeşil yapraklarıyla yıl boyu diri görünür, kaya bahçelerinde ve bordürlerde sık kullanılır. Budamaya çok iyi yanıt verir ve su tasarrufu sağlar."
+    },
+    {
+      "week": "Hafta 4",
+      "name": "Oya Ağacı",
+      "latin": "Lagerstroemia indica",
+      "image": "img/bitki-oya-agaci.jpg",
+      "sun": "Tam Güneş",
+      "water": "Orta Sulama",
+      "climate": "Yaz sıcağını sever",
+      "note": "Yaz boyunca pembe, beyaz veya mor yoğun çiçekleriyle bahçeye renk katar. Gövde dokusu ve sonbahar yaprak rengiyle dört mevsim estetik sunar."
+    },
+    {
+      "week": "Hafta 5",
+      "name": "Alev Çalısı",
+      "latin": "Photinia × fraseri 'Red Robin'",
+      "image": "img/bitki-alev-calisi.jpg",
+      "sun": "Güneş / Yarı Gölge",
+      "water": "Orta Sulama",
+      "climate": "Sıcağa ve kış soğuğuna uyumlu",
+      "note": "İlkbaharda canlı kırmızıya dönen genç sürgünleriyle bahçe sınırlarında şık bir çit oluşturur. Düzenli şekil budamasıyla yıl boyu sık ve düzenli kalır."
+    },
+    {
+      "week": "Hafta 6",
+      "name": "Zakkum",
+      "latin": "Nerium oleander",
+      "image": "img/bitki-zakkum.jpg",
+      "sun": "Tam Güneş",
+      "water": "Az Sulama",
+      "climate": "Yüksek sıcağa çok dayanıklı",
+      "note": "Yaz aylarında uzun süre çiçekli kalan, sıcağa ve kireçli topraklara dayanıklı güçlü bir çalıdır. Yaprakları zehirli olduğu için çocuk ve evcil hayvan alanlarında dikkatli konumlandırılmalıdır."
+    },
+    {
+      "week": "Hafta 7",
+      "name": "Limon Servi",
+      "latin": "Cupressus macrocarpa 'Goldcrest'",
+      "image": "img/bitki-limon-servi.jpg",
+      "sun": "Tam Güneş",
+      "water": "Orta Sulama",
+      "climate": "Ilıman ve güneşli alanlar",
+      "note": "Açık sarı-yeşil rengi ve limon kokulu yapraklarıyla giriş yollarında ve saksılarda ferah bir görünüm sağlar. Düzenli sulama ve rüzgâr koruması gelişimini hızlandırır."
+    },
+    {
+      "week": "Hafta 8",
+      "name": "Taflan",
+      "latin": "Euonymus japonicus",
+      "image": "img/bitki-taflan.jpg",
+      "sun": "Güneş / Yarı Gölge",
+      "water": "Orta Sulama",
+      "climate": "Dört mevsime dayanıklı",
+      "note": "Parlak yeşil veya alacalı yapraklarıyla en güvenilir çit ve form bitkilerinden biridir. Şehir şartlarına, budamaya ve farklı toprak türlerine kolayca uyum sağlar."
+    },
+    {
+      "week": "Hafta 9",
+      "name": "Gül (Peyzaj Gülü)",
+      "latin": "Rosa spp.",
+      "image": "img/bitki-gul.jpg",
+      "sun": "Tam Güneş",
+      "water": "Orta Sulama",
+      "climate": "Güneşli bahçelerde yüksek verim",
+      "note": "İlkbahardan sonbahara kadar tekrarlayan çiçeklenmesiyle bahçe girişlerine klasik zarafet katar. Kış sonu budaması ve düzenli gübreleme çiçek kalitesini artırır."
+    },
+    {
+      "week": "Hafta 10",
+      "name": "Arap Yasemini / Yıldız Yasemin",
+      "latin": "Trachelospermum jasminoides",
+      "image": "img/bitki-yildiz-yasemin.jpg",
+      "sun": "Güneş / Yarı Gölge",
+      "water": "Orta Sulama",
+      "climate": "Akdeniz geçiş iklimine uyumlu",
+      "note": "Pergola, duvar ve bahçe çitlerini hızla saran her dem yeşil, yoğun kokulu bir sarmaşıktır. Yaz akşamlarında oturma alanlarına doğal bir koku ve gölge katar."
+    }
+  ],
+  "beforeAfter": [],
+  "gallery": [
+    {
+      "title": "Bahçe tasarımı",
+      "category": "peyzaj",
+      "meta": "",
+      "image": "img/galeri-1.jpg"
+    },
+    {
+      "title": "Çim uygulama",
+      "category": "peyzaj",
+      "meta": "",
+      "image": "img/galeri-2.jpg"
+    },
+    {
+      "title": "Asma tavan",
+      "category": "dekorasyon",
+      "meta": "",
+      "image": "img/galeri-3.jpg"
+    },
+    {
+      "title": "Alçıpan",
+      "category": "dekorasyon",
+      "meta": "",
+      "image": "img/galeri-4.jpg"
+    },
+    {
+      "title": "Cephe",
+      "category": "dekorasyon",
+      "meta": "",
+      "image": "img/galeri-5.jpg"
+    },
+    {
+      "title": "Boya",
+      "category": "dekorasyon",
+      "meta": "",
+      "image": "img/galeri-6.jpg"
+    }
+  ]
+}

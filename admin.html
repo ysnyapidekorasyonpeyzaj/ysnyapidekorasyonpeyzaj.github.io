@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>YSN Yapı — Site Yönetim Paneli</title>
+  <style>
+    :root { --bg:#F6F1E7; --card:#FFFDF8; --ink:#3A2A1C; --soft:#6E6253; --dark:#1E3E3F; --accent:#1F7A7A; --ok:#2F8F6A; --err:#B03A2E; --border:#DDD3C2; }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--ink); padding: 20px 14px 60px; }
+    .wrap { max-width: 960px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px; }
+    h1, h2, h3 { margin: 0 0 10px; color: var(--dark); }
+    .muted { color: var(--soft); font-size: 0.88rem; margin: 0 0 12px; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 640px) { .row { grid-template-columns: 1fr; } }
+    label { display: block; font-size: 0.82rem; font-weight: 700; margin-bottom: 4px; }
+    input, textarea, select {
+      width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 9px;
+      background: #FFFFFF; color: var(--ink); font-size: 0.92rem; margin-bottom: 10px;
+    }
+    .btn {
+      padding: 10px 16px; border: none; border-radius: 9px; font-weight: 700;
+      cursor: pointer; font-size: 0.88rem;
+    }
+    .btn-primary { background: var(--dark); color: #FFFDF8; }
+    .btn-ok { background: var(--ok); color: #FFFFFF; }
+    .btn-danger { background: var(--err); color: #FFFFFF; padding: 6px 10px; font-size: 0.78rem; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tab { padding: 9px 14px; border-radius: 9px; border: 1px solid var(--border); background: var(--card); cursor: pointer; font-weight: 700; }
+    .tab.active { background: var(--dark); color: #FFFDF8; border-color: var(--dark); }
+    .item-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; margin-bottom: 8px; background: #FAF6EE;
+    }
+    .status { font-weight: 700; font-size: 0.9rem; margin-top: 8px; }
+    .status.ok { color: var(--ok); }
+    .status.err { color: var(--err); }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1>YSN Yapı — Site Yönetim Paneli</h1>
+      <p class="muted">%100 ücretsiz ve sınırsızdır. Doğrudan kendi GitHub reponuzdaki <code>data/site-data.json</code> ve <code>img/</code> dosyalarını günceller; aracı ücretli servis yoktur.</p>
+      <div class="row">
+        <div>
+          <label>GitHub Kullanıcı / Repo</label>
+          <input id="gh-repo" value="ysnyapidekorasyonpeyzaj/ysnyapidekorasyonpeyzaj.github.io">
+        </div>
+        <div>
+          <label>GitHub Fine-Grained Token (Sadece tarayıcınızda saklanır)</label>
+          <input id="gh-token" type="password" placeholder="github_pat_...">
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button type="button" id="btn-connect" class="btn btn-primary">Repoya Bağlan &amp; Verileri Yükle</button>
+        <button type="button" id="btn-save-all" class="btn btn-ok hidden">Tüm Değişiklikleri GitHub'a Yayınla</button>
+        <button type="button" id="btn-forget" class="btn" style="background:#EFE7D8;color:#3A2A1C">Anahtarı bu cihazdan sil</button>
+      </div>
+      <div id="conn-status" class="status"></div>
+    </div>
+
+    <div id="panel-body" class="hidden">
+      <div class="tabs" style="margin-bottom:14px;">
+        <button type="button" class="tab active" data-tab="plants">🌿 Haftanın Bitkisi</button>
+        <button type="button" class="tab" data-tab="ba" hidden>↔️ Öncesi / Sonrası</button>
+        <button type="button" class="tab" data-tab="gallery">🖼️ Galeri</button>
+        <button type="button" class="tab" data-tab="upload">⬆️ Fotoğraf Yükle</button>
+      </div>
+
+      <!-- TAB 1: HAFTANIN BİTKİSİ -->
+      <div id="tab-plants" class="card">
+        <h2>Haftanın Bitkisi Ekle (Instagram Balonu)</h2>
+        <div class="row">
+          <div><label>Tarih / Hafta</label><input id="p-week" placeholder="Örn: 23 Aralık 2026"></div>
+          <div><label>Bitki Adı</label><input id="p-name" placeholder="Örn: Zeytin Ağacı"></div>
+          <div><label>Latince Adı</label><input id="p-latin" placeholder="Örn: Olea europaea"></div>
+          <div><label>Fotoğraf Yolu (Önce 'Fotoğraf Yükle'den yükleyin)</label><input id="p-img" placeholder="img/zeytin.jpg"></div>
+          <div><label>Güneş İsteği</label><input id="p-sun" placeholder="Tam Güneş"></div>
+          <div><label>Sulama</label><input id="p-water" placeholder="Az / Orta Sulama"></div>
+        </div>
+        <label>İklim Uyumu</label><input id="p-climate" placeholder="Sıcağa ve kuraklığa dayanıklı">
+        <label>Bakım &amp; Peyzaj Notu</label><textarea id="p-note" rows="3"></textarea>
+        <button type="button" id="btn-add-plant" class="btn btn-primary">Listeye Ekle (En Üste)</button>
+        <h3 style="margin-top:18px;">Mevcut Haftalık Bitkiler</h3>
+        <div id="plants-list"></div>
+      </div>
+
+      <!-- TAB 2: BEFORE / AFTER -->
+      <div id="tab-ba" class="card hidden">
+        <h2>Before / After Projesi Ekle</h2>
+        <div class="row">
+          <div><label>Proje Başlığı</label><input id="ba-title" placeholder="Örn: Villa Bahçe Dönüşümü"></div>
+          <div><label>Kısa Bilgi (m² / Kapsam)</label><input id="ba-meta" placeholder="Örn: 200 m² • Rulo Çim ve Sulama"></div>
+          <div><label>ÖNCESİ Fotoğraf Yolu</label><input id="ba-before" placeholder="img/proje-once.jpg"></div>
+          <div><label>SONRASI Fotoğraf Yolu</label><input id="ba-after" placeholder="img/proje-sonra.jpg"></div>
+        </div>
+        <button type="button" id="btn-add-ba" class="btn btn-primary">Before/After Ekle</button>
+        <h3 style="margin-top:18px;">Mevcut Before / After Projeleri</h3>
+        <div id="ba-list"></div>
+      </div>
+
+      <!-- TAB 3: GALERİ -->
+      <div id="tab-gallery" class="card hidden">
+        <h2>Galeri Fotoğrafı Ekle</h2>
+        <div class="row">
+          <div><label>Başlık</label><input id="g-title" placeholder="Örn: Modern Asma Tavan"></div>
+          <div><label>Kategori</label><select id="g-cat"><option value="peyzaj">Peyzaj</option><option value="dekorasyon">Dekorasyon</option></select></div>
+          <div><label>Kısa Bilgi</label><input id="g-meta" placeholder="Örn: 45 m² Salon"></div>
+          <div><label>Fotoğraf Yolu</label><input id="g-img" placeholder="img/tavan-yeni.jpg"></div>
+        </div>
+        <button type="button" id="btn-add-gal" class="btn btn-primary">Galeriye Ekle</button>
+        <h3 style="margin-top:18px;">Mevcut Galeri</h3>
+        <div id="gal-list"></div>
+      </div>
+
+      <!-- TAB 4: FOTOĞRAF YÜKLE -->
+      <div id="tab-upload" class="card hidden">
+        <h2>GitHub'a Doğrudan Fotoğraf Yükle (img/ klasörüne)</h2>
+        <p class="muted">Telefonunuzdan veya bilgisayarınızdan seçtiğiniz fotoğraf otomatik olarak reponuzun <code>img/</code> klasörüne yüklenir ve kullanmanız gereken yolu size verir.</p>
+        <input id="file-input" type="file" accept="image/*">
+        <button type="button" id="btn-upload-img" class="btn btn-ok">Fotoğrafı GitHub'a Yükle</button>
+        <div id="upload-status" class="status"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let siteData = { siteInfo: {}, weeklyPlants: [], beforeAfter: [], gallery: [] };
+    let dataSha = null;
+
+    const repoInput = document.getElementById("gh-repo");
+    const tokenInput = document.getElementById("gh-token");
+    const connStatus = document.getElementById("conn-status");
+
+    try {
+      const saved = localStorage.getItem("ysn_gh_token");
+      if (saved) tokenInput.value = saved;
+    } catch (e) {}
+
+    function ghHeaders() {
+      return {
+        "Authorization": "Bearer " + tokenInput.value.trim(),
+        "Accept": "application/vnd.github+json",
+        "Content-Type": "application/json"
+      };
+    }
+
+    function utf8ToBase64(str) {
+      return btoa(unescape(encodeURIComponent(str)));
+    }
+    function base64ToUtf8(b64) {
+      return decodeURIComponent(escape(atob(b64.replace(/\n/g, ""))));
+    }
+
+    document.getElementById("btn-connect").addEventListener("click", async () => {
+      const repo = repoInput.value.trim();
+      const token = tokenInput.value.trim();
+      if (!repo || !token) {
+        connStatus.className = "status err";
+        connStatus.textContent = "Lütfen repo adını ve GitHub Token'ınızı girin.";
+        return;
+      }
+      try { localStorage.setItem("ysn_gh_token", token); } catch (e) {}
+      connStatus.className = "status";
+      connStatus.textContent = "Bağlanılıyor...";
+
+      try {
+        const res = await fetch("https://api.github.com/repos/" + repo + "/contents/data/site-data.json", { headers: ghHeaders() });
+        if (res.ok) {
+          const file = await res.json();
+          dataSha = file.sha;
+          siteData = JSON.parse(base64ToUtf8(file.content));
+        } else if (res.status === 404) {
+          dataSha = null;
+        } else {
+          throw new Error("GitHub erişim hatası (" + res.status + "). Token yetkilerini kontrol edin.");
+        }
+        document.getElementById("panel-body").classList.remove("hidden");
+        document.getElementById("btn-save-all").classList.remove("hidden");
+        connStatus.className = "status ok";
+        connStatus.textContent = "Bağlantı başarılı! Düzenleyip 'Yayınla' butonuna basabilirsiniz.";
+        renderAll();
+      } catch (err) {
+        connStatus.className = "status err";
+        connStatus.textContent = err.message;
+      }
+    });
+
+    document.getElementById("btn-save-all").addEventListener("click", async () => {
+      const repo = repoInput.value.trim();
+      connStatus.className = "status";
+      connStatus.textContent = "GitHub'a yayınlanıyor...";
+      try {
+        const body = {
+          message: "Admin panelinden site-data.json güncellendi",
+          content: utf8ToBase64(JSON.stringify(siteData, null, 2))
+        };
+        if (dataSha) body.sha = dataSha;
+        const res = await fetch("https://api.github.com/repos/" + repo + "/contents/data/site-data.json", {
+          method: "PUT", headers: ghHeaders(), body: JSON.stringify(body)
+        });
+        if (!res.ok) throw new Error("Kayıt başarısız (" + res.status + ")");
+        const saved = await res.json();
+        dataSha = saved.content.sha;
+        connStatus.className = "status ok";
+        connStatus.textContent = "✓ Yayınlandı! Değişiklikler 1-2 dakika içinde canlı sitenizde görünecektir.";
+      } catch (err) {
+        connStatus.className = "status err";
+        connStatus.textContent = err.message;
+      }
+    });
+
+    // Fotoğraf yükleme
+    document.getElementById("btn-upload-img").addEventListener("click", async () => {
+      const file = document.getElementById("file-input").files[0];
+      const st = document.getElementById("upload-status");
+      if (!file) { st.className = "status err"; st.textContent = "Önce bir fotoğraf seçin."; return; }
+      const safeName = Date.now() + "-" + file.name.toLowerCase().replace(/[^a-z0-9.\-_]/g, "-");
+      const path = "img/" + safeName;
+      st.className = "status"; st.textContent = "Yükleniyor...";
+
+      const reader = new FileReader();
+      reader.onload = async () => {
+        try {
+          const base64 = reader.result.split(",")[1];
+          const res = await fetch("https://api.github.com/repos/" + repoInput.value.trim() + "/contents/" + path, {
+            method: "PUT", headers: ghHeaders(),
+            body: JSON.stringify({ message: "Admin panelinden fotoğraf eklendi: " + safeName, content: base64 })
+          });
+          if (!res.ok) throw new Error("Yükleme hatası (" + res.status + ")");
+          st.className = "status ok";
+          st.textContent = "✓ Yüklendi! Kullanılacak yol: " + path;
+        } catch (err) {
+          st.className = "status err"; st.textContent = err.message;
+        }
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById("btn-forget").addEventListener("click", () => {
+      try { localStorage.removeItem("ysn_gh_token"); } catch (e) {}
+      tokenInput.value = "";
+      connStatus.className = "status ok";
+      connStatus.textContent = "Anahtar bu cihazdan silindi.";
+    });
+
+    // Sekmeler
+    document.querySelectorAll(".tab").forEach(t => {
+      t.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach(x => x.classList.toggle("active", x === t));
+        ["plants", "ba", "gallery", "upload"].forEach(id => {
+          document.getElementById("tab-" + id).classList.toggle("hidden", id !== t.dataset.tab);
+        });
+      });
+    });
+
+    // Ekleme butonları
+    document.getElementById("btn-add-plant").addEventListener("click", () => {
+      siteData.weeklyPlants.unshift({
+        week: document.getElementById("p-week").value.trim() || "Bu Hafta",
+        name: document.getElementById("p-name").value.trim(),
+        latin: document.getElementById("p-latin").value.trim(),
+        image: document.getElementById("p-img").value.trim(),
+        sun: document.getElementById("p-sun").value.trim(),
+        water: document.getElementById("p-water").value.trim(),
+        climate: document.getElementById("p-climate").value.trim(),
+        note: document.getElementById("p-note").value.trim()
+      });
+      renderAll();
+    });
+
+    document.getElementById("btn-add-ba").addEventListener("click", () => {
+      siteData.beforeAfter.unshift({
+        title: document.getElementById("ba-title").value.trim(),
+        meta: document.getElementById("ba-meta").value.trim(),
+        beforeImg: document.getElementById("ba-before").value.trim(),
+        afterImg: document.getElementById("ba-after").value.trim()
+      });
+      renderAll();
+    });
+
+    document.getElementById("btn-add-gal").addEventListener("click", () => {
+      siteData.gallery.unshift({
+        title: document.getElementById("g-title").value.trim(),
+        category: document.getElementById("g-cat").value,
+        meta: document.getElementById("g-meta").value.trim(),
+        image: document.getElementById("g-img").value.trim()
+      });
+      renderAll();
+    });
+
+    function renderList(elId, arr, labelFn) {
+      const el = document.getElementById(elId);
+      el.innerHTML = "";
+      arr.forEach((item, idx) => {
+        const div = document.createElement("div");
+        div.className = "item-row";
+        div.innerHTML = "<span>" + labelFn(item) + "</span>";
+        const del = document.createElement("button");
+        del.type = "button"; del.className = "btn btn-danger"; del.textContent = "Sil";
+        del.addEventListener("click", () => { arr.splice(idx, 1); renderAll(); });
+        div.appendChild(del);
+        el.appendChild(div);
+      });
+    }
+
+    function renderAll() {
+      renderList("plants-list", siteData.weeklyPlants, x => "<strong>" + x.name + "</strong> (" + x.week + ") — " + x.image);
+      renderList("ba-list", siteData.beforeAfter, x => "<strong>" + x.title + "</strong> — " + x.beforeImg + " → " + x.afterImg);
+      renderList("gal-list", siteData.gallery, x => "<strong>" + x.title + "</strong> [" + x.category + "] — " + x.image);
+    }
+  </script>
+</body>
+</html>

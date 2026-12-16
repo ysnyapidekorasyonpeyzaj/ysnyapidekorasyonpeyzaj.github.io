@@ -26,3 +26,8 @@ Yeni fotoğrafı `img/` klasörüne **aynı dosya adıyla** yükleyin; site otom
 | `galeri-1.jpg` … `galeri-6.jpg` | Galeri, Hakkımızda ve peyzaj kartları |
 
 Logo değiştirmek için `logo/` klasörüne `logo-dikey.png`, `logo-yatay.png`, `logo-yatay-beyaz.png` adlarıyla yükleyin.
+
+## Yönetim paneli
+`https://ysnyapidekorasyonpeyzaj.github.io/admin.html` — Haftanın Bitkisi, galeri ve fotoğraf yükleme. Giriş için yalnızca bu depoya yetkili bir GitHub anahtarı (fine-grained token, "Contents: Read and write") gerekir. Anahtarı kimseyle paylaşmayın.
+
+İçerik verisi: `data/site-data.json` · Sürüm notları: `SURUMLER.md`
