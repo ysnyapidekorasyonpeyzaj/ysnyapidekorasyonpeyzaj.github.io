@@ -317,6 +317,39 @@ form .note a{color:var(--green);text-decoration:underline}
 .tk-g button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--dark);font-size:24px;cursor:pointer}
 }
 @media(prefers-reduced-motion:reduce){.ms g[class],.ms .ak{animation-play-state:paused!important}.tk li{transition:none}}
+
+/* v2.3: süreç adımı sahneleri */
+.steps li{overflow:hidden;transition:transform .4s cubic-bezier(.3,1.3,.5,1),border-color .3s,background .3s}
+.steps li.akt{transform:translateY(-8px) scale(1.03);border-color:#D4A867;background:rgba(255,255,255,.1);z-index:1}
+.ps{display:block;width:100%;height:auto;margin:0 0 18px}
+.ps g{transform-box:fill-box}
+.pc{position:absolute;left:0;bottom:0;height:4px;width:100%;background:#D4A867;transform:scaleX(0);transform-origin:0 0}
+.steps li.akt .pc{animation:psC 3.4s linear both}.steps li.bitti .pc{transform:scaleX(1)}
+.ps .yz{stroke-dasharray:1;stroke-dashoffset:0}
+.ps .kl{transform-box:view-box;transform:translate(160px,96px)}
+.ps .ru{transform-box:view-box;transform:translateY(70px)}
+.ps .bo{transform-box:fill-box;transform-origin:50% 0}
+.akt .ps .yz{animation:psY .7s ease var(--g) both}
+.akt .ps .pp{transform-origin:50% 50%;animation:psP .45s cubic-bezier(.3,1.7,.5,1) var(--g) both}
+.akt .ps .fd{transform-origin:50% 100%;animation:psF .9s cubic-bezier(.3,1.5,.5,1) var(--g) both}
+.akt .ps .ig{animation:psI .9s cubic-bezier(.4,0,.6,1) var(--g) both}
+.akt .ps .kl{animation:psK 2s ease-in-out both}
+.akt .ps .ru{animation:psR 2.4s ease-in-out both}
+.akt .ps .bo{animation:psB 2.4s ease-in-out both}
+.akt .ps .ko{transform-origin:100% 100%;animation:psO 2.6s ease-in-out .3s both}
+.ps .sd{opacity:0}.akt .ps .sd{animation:psD .8s ease-in var(--g) 3 both}
+@keyframes psC{to{transform:scaleX(1)}}
+@keyframes psY{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes psP{from{transform:scale(0)}to{transform:scale(1)}}
+@keyframes psF{from{transform:scale(.5,0)}to{transform:scale(1)}}
+@keyframes psI{0%{transform:translateY(-70px);opacity:0}55%{transform:translateY(0);opacity:1}72%{transform:translateY(-13px)}100%{transform:none}}
+@keyframes psK{0%{transform:translate(80px,28px)}14%{transform:translate(138px,28px)}25%{transform:translate(98px,50px)}40%{transform:translate(158px,50px)}48%{transform:translate(98px,70px)}60%{transform:translate(150px,70px)}68%{transform:translate(98px,90px)}85%{transform:translate(156px,90px)}100%{transform:translate(160px,96px)}}
+@keyframes psR{0%{transform:translateY(6px)}70%{transform:translateY(80px)}82%{transform:translateY(62px)}100%{transform:translateY(70px)}}
+@keyframes psB{0%{transform:scaleY(.05)}70%,100%{transform:scaleY(1)}}
+@keyframes psO{0%,100%{transform:rotate(0)}25%,75%{transform:rotate(-20deg)}}
+@keyframes psD{0%{opacity:1;transform:none}80%{opacity:1}100%{opacity:0;transform:translateY(32px)}}
+@media(max-width:560px){.ps{max-width:300px;margin-inline:auto}}
+@media(prefers-reduced-motion:reduce){.ps *,.pc{animation:none!important}.steps li{transition:none}}
 </style>
 </head>
 <body>
@@ -862,7 +895,8 @@ function hbKur(p){
  document.getElementById('hbtK').onclick=kapat;document.getElementById('hbtI').onclick=()=>{kapat();bitkiAc(0)};
  hb.addEventListener('click',kapat);
  let gor=false;try{gor=sessionStorage.getItem('hbt')==='1'}catch(e){}
- if(!gor)setTimeout(()=>{if(!bv.open&&!document.querySelector('dialog[open]')&&!hb.classList.contains('sakla'))t.hidden=false},3000);
+ if(!gor)setTimeout(()=>{if(!bv.open&&!document.querySelector('dialog[open]')&&!hb.classList.contains('sakla')&&scrollY<innerHeight*.5)t.hidden=false},3000);
+ addEventListener('scroll',()=>{if(!t.hidden&&scrollY>innerHeight*.5)t.hidden=true},{passive:true});
  const sec=document.getElementById('bitkiler'),iletisim=document.getElementById('iletisim');
  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{es.forEach(e=>e.target._gor=e.isIntersecting);const gizle=[sec,iletisim,document.getElementById('takvim')].some(x=>x&&x._gor);hb.classList.toggle('sakla',gizle);if(gizle)t.hidden=true},{threshold:.25});[sec,iletisim,document.getElementById('takvim')].forEach(x=>x&&io.observe(x))}
 }
@@ -1068,6 +1102,21 @@ document.querySelectorAll('#takvim [data-ay-git]').forEach(b=>b.onclick=()=>git(
 const kur=()=>{if(tek.matches){git(m,false);orta()}else sec(m)};kur();addEventListener('load',kur);tek.addEventListener('change',kur);
 li.forEach((x,i)=>x.addEventListener('pointerdown',()=>{if(!tek.matches)sec(i)}));
 if('IntersectionObserver' in window)new IntersectionObserver(e=>tk.classList.toggle('uyu',!e[0].isIntersecting)).observe(tk)}
+/* v2.3: süreç adımı sahneleri */
+{const ol=document.querySelector('#surec .steps'),li=[...ol.children],c=(k,d,h)=>'<g class="'+k+'" style="--g:'+d+'s">'+h+'</g>',z=(d,w,t)=>'<path class="yz" pathLength="1" d="'+d+'" stroke-width="'+(w||2.4)+'" style="--g:'+t+'s"/>',
+tik=(x,y,t)=>c('pp',t,'<circle cx="'+x+'" cy="'+y+'" r="7" fill="#2F8F6A" stroke="none"/><path d="M'+(x-3.4)+' '+y+'l2.6 2.8l4.6-5.4" stroke="#fff" stroke-width="2"/>');
+const S=[
+ '<path d="M30 92L72 48H190L214 92Z" fill="rgba(47,143,106,.35)" stroke="#D4A867" stroke-width="2"/><circle cx="92" cy="64" r="8" fill="#4FA05A" stroke="none"/><circle cx="168" cy="76" r="10" fill="#4FA05A" stroke="none"/>'+c('ig',.1,'<path d="M128 62C114 44 112 38 112 30a16 16 0 0 1 32 0c0 8-2 14-16 32Z" fill="#C9502B" stroke="none"/><circle cx="128" cy="30" r="6" fill="#fff" stroke="none"/>')+z('M30 104H214',4,.8)+c('pp',1.5,'<path d="M30 98v12M214 98v12"/><rect x="98" y="95" width="48" height="18" rx="9" fill="#D4A867" stroke="none"/><text x="122" y="108" text-anchor="middle" font-size="12" font-weight="700" fill="#1E3E3F" stroke="none">ölçü</text>'),
+ '<rect x="66" y="10" width="108" height="102" rx="6" fill="#FFFDF6" stroke="none"/><g stroke="#1E3E3F">'+z('M80 28H136',4,.1)+z('M98 50H158',2.6,.5)+z('M98 70H150',2.6,.9)+z('M98 90H156',2.6,1.3)+'</g>'+tik(85,50,.8)+tik(85,70,1.2)+tik(85,90,1.6)+c('kl',0,'<path d="M0 0L5-13L33-41L41-33L13-5Z" fill="#D4A867" stroke="#8A5C30" stroke-width="1.6"/><path d="M0 0L5-13L13-5Z" fill="#3A2A1C" stroke="none"/>'),
+ '<rect x="22" y="14" width="86" height="84" rx="4" fill="rgba(255,255,255,.14)" stroke="none"/><rect class="bo" x="22" y="14" width="86" height="84" rx="4" fill="#D4A867" stroke="none"/>'+c('ru',0,'<rect x="26" y="0" width="78" height="17" rx="6" fill="#F5F1E6" stroke="none"/><path d="M104 8h12v18H92v14" stroke="#9FB4B0" stroke-width="4"/><rect x="87" y="38" width="10" height="26" rx="4" fill="#C9502B" stroke="none"/>')+'<path d="M128 100Q172 88 226 100Z" fill="#7A5638" stroke="none"/>'+c('fd',.5,'<path d="M178 94V60" stroke="#8A5C30" stroke-width="5"/><circle cx="178" cy="42" r="19" fill="#4FA05A" stroke="none"/><circle cx="164" cy="54" r="12" fill="#3F8A4C" stroke="none"/><circle cx="192" cy="54" r="12" fill="#7DB453" stroke="none"/>')+c('fd',1.1,'<g transform="translate(212 96)"><path d="M0 0V-20" stroke="#4FA05A" stroke-width="3"/><circle cy="-24" r="6" fill="#F29BBB" stroke="none"/></g>')+c('fd',1.4,'<g transform="translate(146 96)"><path d="M0 0V-16" stroke="#4FA05A" stroke-width="3"/><circle cy="-20" r="6" fill="#FFE08A" stroke="none"/></g>'),
+ '<path d="M16 100Q120 88 226 100V112H16Z" fill="#4FA05A" stroke="none"/><path d="M34 96V56L70 28L106 56V96Z" fill="#F5F1E6" stroke="none"/><path d="M26 60L70 24L114 60" stroke="#C9502B" stroke-width="7"/><rect x="60" y="68" width="20" height="28" rx="2" fill="#AE8652" stroke="none"/>'+c('pp',.2,'<circle cx="102" cy="32" r="13" fill="#2F8F6A" stroke="#fff" stroke-width="2"/><path d="M96 32l4.4 4.6l8-9" stroke="#fff" stroke-width="3"/>')+c('ko',.5,'<path d="M168 28h30v26h-30ZM198 36c14-4 14 16 0 14M168 48L150 34M146 38l8-8" fill="#D4A867" stroke="#D4A867" stroke-width="4"/>')+[0,1,2].map(i=>c('sd',.9+i*.3,'<path d="M'+(141+i*6)+' 48c-3 5-4 6-4 8a4 4 0 0 0 8 0c0-2-1-3-4-8Z" fill="#7CC4EA" stroke="none"/>')).join('')+[132,150,170].map((x,i)=>c('fd',1+i*.3,'<g transform="translate('+x+' 97)"><path d="M0 0V-14" stroke="#2F6B3A" stroke-width="3"/><circle cy="-18" r="6" fill="'+['#F29BBB','#FFE08A','#fff'][i]+'" stroke="none"/><circle cy="-18" r="2" fill="#AE8652" stroke="none"/></g>')).join('')];
+li.forEach((x,i)=>x.insertAdjacentHTML('afterbegin','<svg class="ps" viewBox="0 0 240 116" fill="none" stroke="#D4A867" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+S[i]+'</svg><i class="pc" aria-hidden="true"></i>'));
+let a=-1,t=0,gor=false,fare=false;const sec=i=>{a=i;li.forEach((x,j)=>{x.classList.toggle('akt',j===i);x.classList.toggle('bitti',j<i)})},yan=()=>li[0].offsetTop===li[li.length-1].offsetTop;
+const dur=()=>{clearInterval(t);t=0},basla=()=>{dur();if(!gor||fare||!yan())return;sec((a+1)%4);t=setInterval(()=>sec((a+1)%4),3400)};
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ new IntersectionObserver(e=>{gor=e[0].isIntersecting;if(!gor){dur();sec(-1)}else basla()},{threshold:.3}).observe(ol);
+ li.forEach((x,i)=>{x.addEventListener('pointerenter',e=>{if(e.pointerType!=='mouse')return;fare=true;dur();if(a!==i)sec(i)});new IntersectionObserver(e=>{if(!yan()&&e[0].isIntersecting)sec(i)},{rootMargin:'-46% 0px -46% 0px'}).observe(x)});
+ ol.addEventListener('pointerleave',()=>{if(fare){fare=false;basla()}})}}
 const kv=document.getElementById('kvkk');
 document.getElementById('kvkkac').addEventListener('click',e=>{e.preventDefault();kv.showModal()});
 kv.addEventListener('click',e=>{if(e.target===kv||e.target.dataset.kapat!==undefined)kv.close()});

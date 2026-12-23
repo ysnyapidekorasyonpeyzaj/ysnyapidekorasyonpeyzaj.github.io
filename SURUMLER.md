@@ -2,6 +2,10 @@
 
 Her sürümün kayıt (commit) numarası yazılıdır. Eski bir sürüme bakmak için: depo sayfası → "Commits" → numaraya tıklayın.
 
+## v2.3 — 23.12.2026
+- Çalışma süreci bölümünde 4 adıma özel animasyon: konum ve ölçü, yazılan teklif, boya ve dikim, teslim ve sulama. Bilgisayarda sırayla, telefonda ortadaki kutu oynar.
+- Haftanın Bitkisi bilgi kartı yalnızca sayfanın başında açılır, aşağı inince kapanır.
+
 ## v2.2 — 23.12.2026
 - Bahçe bakım takvimi hareketli: her ayın kendi sahnesi var; bilgisayarda üzerine gelince büyüyüp oynar, telefonda yana kaydırılır ve ortaya gelen ay büyüyüp oynar (bulunulan aydan açılır)
 - Haftanın Bitkisi balonu takvim ekrandayken gizlenir
