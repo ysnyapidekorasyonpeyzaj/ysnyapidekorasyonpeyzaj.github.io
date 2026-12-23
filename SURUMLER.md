@@ -2,6 +2,13 @@
 
 Her sürümün kayıt (commit) numarası yazılıdır. Eski bir sürüme bakmak için: depo sayfası → "Commits" → numaraya tıklayın.
 
+## v2.0 — 23.12.2026
+- Çiçek animasyonu: çiçek açılıyor, ardından bitkinin gerçek fotoğrafı büyüyerek geri geliyor; çizimler daha büyük
+- Hata düzeltmesi: animasyondan sonra balonlardaki fotoğrafın beyaz kalması
+- Taflan animasyonu Japon taflanına (Euonymus japonicus) göre düzeltildi: alacalı yapraklar
+- "Yaprak arası güneş" arka planı: bitki kataloğu ve bakım takvimi (deneme; ekranda değilken durur)
+- Telefonda bitki penceresi ve bilgi kartı küçültüldü
+
 ## v1.9 — 23.12.2026
 - Çiçek animasyonu düzeltmeleri: telefonda dokununca önce çiçek açılıyor, bitki penceresi ~0,85 sn sonra açılıyor (önceden pencere animasyonu kapatıyordu)
 - Ortadaki "Haftanın Bitkisi" balonunda da çiçek animasyonu; sayfa açıldıktan kısa süre sonra bir kez kendiliğinden açılıyor, üzerine gelince tekrar

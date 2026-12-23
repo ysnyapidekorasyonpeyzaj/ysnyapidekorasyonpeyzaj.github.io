@@ -185,6 +185,46 @@ form .note a{color:var(--green);text-decoration:underline}
 .blh:hover .bl .sh,.blh.bloom .bl .sh{animation:blSh 1.6s ease-in-out .7s infinite alternate}
 @keyframes blSh{to{opacity:.55}}
 @media(prefers-reduced-motion:reduce){.bl .p{transform:rotate(var(--r,0deg)) scale(1)!important;transition:opacity .2s!important}.bl .sh{animation:none!important}}
+
+/* v2.0: çiçek açılıp gerçek fotoğrafa dönüşür */
+.bs-r>img,.hb-r>img{position:relative;z-index:1}
+.bl{z-index:2}
+.blh:hover .bs-r>img,.blh:focus-visible .bs-r>img,.blh.bloom .bs-r>img,.blh:hover .hb-r>img,.blh.bloom .hb-r>img{animation:blFoto 1.8s cubic-bezier(.3,.8,.3,1) both}
+.blh:hover .bl,.blh:focus-visible .bl,.blh.bloom .bl{animation:blKat 1.8s ease both}
+@keyframes blFoto{0%{transform:scale(1) rotate(0);opacity:1}14%{transform:scale(.2) rotate(-50deg);opacity:0}58%{transform:scale(.2) rotate(-50deg);opacity:0}100%{transform:scale(1) rotate(0);opacity:1}}
+@keyframes blKat{0%{opacity:0;transform:scale(.9)}12%{opacity:1;transform:scale(1)}60%{opacity:1;transform:scale(1)}88%{opacity:0;transform:scale(1.3)}100%{opacity:0;transform:scale(1.3)}}
+@media(prefers-reduced-motion:reduce){.bl{display:none}.bs-r>img,.hb-r>img{animation:none!important}}
+/* v2.0: telefonda daha küçük bitki penceresi ve bilgi kartı */
+@media(max-width:520px){
+ .bv{width:94vw;max-height:78vh}
+ .bv-k{max-height:78vh}
+ .bv-f{aspect-ratio:16/10}
+ .bv-i{padding:12px 16px 14px}.bv-i h3{font-size:21px}.bv-i p{font-size:14px;line-height:1.55;margin-bottom:12px}
+ .bv-i .hb-ck{margin:8px 0}.bv-i .hb-ck li{font-size:12px;padding:4px 8px}
+ .bv-p{padding:7px 10px;font-size:13px}.bv-b .btn{padding:10px 14px}
+ .hbt{width:min(280px,calc(100vw - 32px));padding:12px 14px;bottom:92px}
+ .hbt span{display:none}.hbt b{font-size:18px}.hbt-i{margin-top:4px;padding:8px 12px;font-size:13px}
+}
+
+.bs-r svg.bl,.hb-r svg.bl{padding:0;border:0;background:none;opacity:0;color:inherit;width:calc(100% - 6px);height:calc(100% - 6px)}
+/* v2.0: yaprak arası güneş */
+.gunes{position:relative;overflow:hidden;isolation:isolate}
+.isik{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.isik i{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(255,205,95,.62),rgba(255,214,120,.28) 55%,transparent)}
+.isik .g1{width:420px;height:320px;left:4%;top:4%;animation:gn1 9s ease-in-out infinite alternate}
+.isik .g2{width:300px;height:240px;left:44%;top:30%;animation:gn2 7s ease-in-out infinite alternate}
+.isik .g3{width:460px;height:340px;right:2%;top:46%;animation:gn1 11s ease-in-out -4s infinite alternate-reverse}
+.isik .g4{width:260px;height:210px;left:18%;bottom:4%;animation:gn2 8s ease-in-out -3s infinite alternate}
+.isik svg{position:absolute;color:#2F5A3A;filter:blur(5px)}
+.isik .d1{width:min(620px,95vw);left:-30px;top:-50px;opacity:.2;transform-origin:0 25%;animation:dl1 6s ease-in-out infinite alternate}
+.isik .d2{width:min(560px,85vw);right:-30px;top:-40px;opacity:.17;transform-origin:100% 20%;animation:dl2 7.5s ease-in-out infinite alternate}
+@keyframes gn1{from{transform:translate(0,0) scale(.9);opacity:.45}to{transform:translate(90px,50px) scale(1.2);opacity:1}}
+@keyframes gn2{from{transform:translate(0,0) scale(1.15);opacity:1}to{transform:translate(-80px,45px) scale(.85);opacity:.35}}
+@keyframes dl1{from{transform:rotate(-5deg)}to{transform:rotate(7deg) translate(14px,8px)}}
+@keyframes dl2{from{transform:scaleX(-1) rotate(-6deg)}to{transform:scaleX(-1) rotate(6deg) translate(12px,10px)}}
+.isik.dur *{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.isik *{animation:none!important}}
+@media(max-width:520px){.bv,.bv-k{max-height:70vh}.bv-f{aspect-ratio:2/1}.bv-cap{font-size:12px;padding:4px 10px}}
 </style>
 </head>
 <body>
@@ -429,13 +469,15 @@ header.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--b
 #sss .c{text-align:center}
 #sss .c .lead{margin:0 auto}
 </style>
-<section class="sec" id="bitkiler" hidden>
+<section class="sec gunes" id="bitkiler" hidden>
+ <div class="isik" aria-hidden="true"><i class="g1"></i><i class="g2"></i><i class="g3"></i><i class="g4"></i><svg class="d1" viewBox="-20 -80 460 330" fill="currentColor"><path d="M0 0C90 40 190 60 330 150" fill="none" stroke="currentColor" stroke-width="7"/><path transform="translate(25 5) rotate(-23)" d="M0 0C24 -19 60 -19 80 0C60 19 24 19 0 0Z"/><path transform="translate(51 12) rotate(64)" d="M0 0C22 -19 55 -19 73 0C55 19 22 19 0 0Z"/><path transform="translate(76 21) rotate(-31)" d="M0 0C25 -19 62 -19 82 0C62 19 25 19 0 0Z"/><path transform="translate(102 31) rotate(62)" d="M0 0C24 -15 61 -15 81 0C61 15 24 15 0 0Z"/><path transform="translate(127 41) rotate(-45)" d="M0 0C26 -18 66 -18 88 0C66 18 26 18 0 0Z"/><path transform="translate(152 53) rotate(68)" d="M0 0C24 -16 59 -16 79 0C59 16 24 16 0 0Z"/><path transform="translate(178 65) rotate(-22)" d="M0 0C25 -18 63 -18 84 0C63 18 25 18 0 0Z"/><path transform="translate(203 78) rotate(77)" d="M0 0C26 -19 66 -19 88 0C66 19 26 19 0 0Z"/><path transform="translate(228 91) rotate(-31)" d="M0 0C22 -20 56 -20 74 0C56 20 22 20 0 0Z"/><path transform="translate(254 105) rotate(87)" d="M0 0C20 -16 50 -16 66 0C50 16 20 16 0 0Z"/><path transform="translate(279 120) rotate(-36)" d="M0 0C20 -21 50 -21 66 0C50 21 20 21 0 0Z"/><path transform="translate(305 135) rotate(89)" d="M0 0C23 -18 58 -18 78 0C58 18 23 18 0 0Z"/><path transform="translate(330 150) rotate(-39)" d="M0 0C19 -20 46 -20 62 0C46 20 19 20 0 0Z"/></svg><svg class="d2" viewBox="-20 -80 460 330" fill="currentColor"><path d="M0 0C90 40 190 60 330 150" fill="none" stroke="currentColor" stroke-width="7"/><path transform="translate(28 5) rotate(-23)" d="M0 0C22 -18 55 -18 73 0C55 18 22 18 0 0Z"/><path transform="translate(55 13) rotate(64)" d="M0 0C20 -20 51 -20 68 0C51 20 20 20 0 0Z"/><path transform="translate(82 23) rotate(-17)" d="M0 0C19 -16 48 -16 64 0C48 16 19 16 0 0Z"/><path transform="translate(110 34) rotate(67)" d="M0 0C26 -19 65 -19 87 0C65 19 26 19 0 0Z"/><path transform="translate(138 46) rotate(-22)" d="M0 0C22 -20 56 -20 74 0C56 20 22 20 0 0Z"/><path transform="translate(165 59) rotate(60)" d="M0 0C23 -18 57 -18 76 0C57 18 23 18 0 0Z"/><path transform="translate(192 72) rotate(-30)" d="M0 0C22 -18 56 -18 74 0C56 18 22 18 0 0Z"/><path transform="translate(220 87) rotate(78)" d="M0 0C20 -21 51 -21 68 0C51 21 20 21 0 0Z"/><path transform="translate(248 102) rotate(-28)" d="M0 0C19 -18 48 -18 64 0C48 18 19 18 0 0Z"/><path transform="translate(275 117) rotate(67)" d="M0 0C26 -15 64 -15 86 0C64 15 26 15 0 0Z"/><path transform="translate(302 133) rotate(-38)" d="M0 0C21 -19 52 -19 70 0C52 19 21 19 0 0Z"/><path transform="translate(330 150) rotate(73)" d="M0 0C23 -18 58 -18 77 0C58 18 23 18 0 0Z"/></svg></div>
  <div class="wrap">
   <div class="c"><span class="kicker">Haftanın bitkisi</span><h2>Bahçeniz için bitki kataloğu</h2><p class="lead">Her hafta bir bitki: nerede yetişir, ne kadar su ister, bahçede nasıl kullanılır. Bir balona dokunun, fotoğraflarını inceleyin.</p></div>
   <div class="bs-w"><div class="bs" id="bs" role="list"></div><button type="button" class="bs-o" id="bsO" aria-label="Diğer bitkiler">›</button></div>
  </div>
 </section>
-<section class="sec" id="takvim">
+<section class="sec gunes" id="takvim">
+ <div class="isik" aria-hidden="true"><i class="g1"></i><i class="g2"></i><i class="g3"></i><i class="g4"></i><svg class="d1" viewBox="-20 -80 460 330" fill="currentColor"><path d="M0 0C90 40 190 60 330 150" fill="none" stroke="currentColor" stroke-width="7"/><path transform="translate(25 5) rotate(-23)" d="M0 0C24 -19 60 -19 80 0C60 19 24 19 0 0Z"/><path transform="translate(51 12) rotate(64)" d="M0 0C22 -19 55 -19 73 0C55 19 22 19 0 0Z"/><path transform="translate(76 21) rotate(-31)" d="M0 0C25 -19 62 -19 82 0C62 19 25 19 0 0Z"/><path transform="translate(102 31) rotate(62)" d="M0 0C24 -15 61 -15 81 0C61 15 24 15 0 0Z"/><path transform="translate(127 41) rotate(-45)" d="M0 0C26 -18 66 -18 88 0C66 18 26 18 0 0Z"/><path transform="translate(152 53) rotate(68)" d="M0 0C24 -16 59 -16 79 0C59 16 24 16 0 0Z"/><path transform="translate(178 65) rotate(-22)" d="M0 0C25 -18 63 -18 84 0C63 18 25 18 0 0Z"/><path transform="translate(203 78) rotate(77)" d="M0 0C26 -19 66 -19 88 0C66 19 26 19 0 0Z"/><path transform="translate(228 91) rotate(-31)" d="M0 0C22 -20 56 -20 74 0C56 20 22 20 0 0Z"/><path transform="translate(254 105) rotate(87)" d="M0 0C20 -16 50 -16 66 0C50 16 20 16 0 0Z"/><path transform="translate(279 120) rotate(-36)" d="M0 0C20 -21 50 -21 66 0C50 21 20 21 0 0Z"/><path transform="translate(305 135) rotate(89)" d="M0 0C23 -18 58 -18 78 0C58 18 23 18 0 0Z"/><path transform="translate(330 150) rotate(-39)" d="M0 0C19 -20 46 -20 62 0C46 20 19 20 0 0Z"/></svg><svg class="d2" viewBox="-20 -80 460 330" fill="currentColor"><path d="M0 0C90 40 190 60 330 150" fill="none" stroke="currentColor" stroke-width="7"/><path transform="translate(28 5) rotate(-23)" d="M0 0C22 -18 55 -18 73 0C55 18 22 18 0 0Z"/><path transform="translate(55 13) rotate(64)" d="M0 0C20 -20 51 -20 68 0C51 20 20 20 0 0Z"/><path transform="translate(82 23) rotate(-17)" d="M0 0C19 -16 48 -16 64 0C48 16 19 16 0 0Z"/><path transform="translate(110 34) rotate(67)" d="M0 0C26 -19 65 -19 87 0C65 19 26 19 0 0Z"/><path transform="translate(138 46) rotate(-22)" d="M0 0C22 -20 56 -20 74 0C56 20 22 20 0 0Z"/><path transform="translate(165 59) rotate(60)" d="M0 0C23 -18 57 -18 76 0C57 18 23 18 0 0Z"/><path transform="translate(192 72) rotate(-30)" d="M0 0C22 -18 56 -18 74 0C56 18 22 18 0 0Z"/><path transform="translate(220 87) rotate(78)" d="M0 0C20 -21 51 -21 68 0C51 21 20 21 0 0Z"/><path transform="translate(248 102) rotate(-28)" d="M0 0C19 -18 48 -18 64 0C48 18 19 18 0 0Z"/><path transform="translate(275 117) rotate(67)" d="M0 0C26 -15 64 -15 86 0C64 15 26 15 0 0Z"/><path transform="translate(302 133) rotate(-38)" d="M0 0C21 -19 52 -19 70 0C52 19 21 19 0 0Z"/><path transform="translate(330 150) rotate(73)" d="M0 0C23 -18 58 -18 77 0C58 18 23 18 0 0Z"/></svg></div>
  <div class="wrap">
   <div class="c"><span class="kicker">Bahçe bakım takvimi</span><h2>Bahçeniz ay ay neye ihtiyaç duyar?</h2><p class="lead">Kahramanmaraş ve benzeri iklimler için hazırlanmıştır. Bölgenizin iklimine göre uygulamalar birkaç hafta öne ya da arkaya kayabilir.</p></div>
   <ol class="tk">
@@ -727,7 +769,7 @@ const BL_CFG={
  alev:{f:'leaves',n:7,c:['#C0242C','#8E1B20','#5C7A3A'],k:'#F4EFE6'},
  zakkum:{f:'cluster',n:5,p:'pin',c:['#E36A98','#F29BBB'],k:'#B03A6A',at:[[0,-10,.85],[-22,14,.6],[22,14,.6]]},
  limonservi:{f:'leaves',n:9,sprig:1,c:['#D9DF4E','#B8C72E','#EEF07A']},
- taflan:{f:'raceme',n:5,p:'round',c:['#FFFFFF'],k:'#E9DFA0',o:'#9AA88A',st:'#3F6B3A',rows:6,lv:['#2F5A2C']},
+ taflan:{f:'leaves',n:9,c:['#3F7A2E','#D8C54A'],k:'#E4E8C6'},
  gul:{f:'rose',n:5,p:'round',c:['#C8203A','#E0485E','#9E1530'],k:'#F2C94C'},
  yasemin:{f:'cluster',n:5,p:'pin',c:['#FFFFFF','#F3F1E6'],k:'#F2E6A8',o:'#9AA88A',at:[[0,-12,.62],[-18,8,.55],[18,8,.55],[0,22,.45]]}
 };
@@ -777,12 +819,13 @@ function blAttach(btn,key){ // lazy: build on first interaction
  const ring=btn.querySelector('.bs-r,.hb-r'),add=()=>{if(!ring.querySelector('.bl'))ring.append(blBuild(cfg))};btn.classList.add('blh');btn._blAdd=add;
  btn.addEventListener('pointerenter',add);btn.addEventListener('focus',add);
  btn.addEventListener('pointerdown',e=>{btn._touch=e.pointerType!=='mouse';if(e.pointerType==='mouse')return;add();
-  requestAnimationFrame(()=>{btn.classList.add('bloom');clearTimeout(btn._bt);btn._bt=setTimeout(()=>btn.classList.remove('bloom'),1800)})});
+  requestAnimationFrame(()=>{btn.classList.add('bloom');clearTimeout(btn._bt);btn._bt=setTimeout(()=>btn.classList.remove('bloom'),1900)})});
 }
 const BL_SLUG={'lavanta':'lavanta','zeytin':'zeytin','biberiye':'biberiye','oya-agaci':'oya','alev-calisi':'alev','zakkum':'zakkum','limon-servi':'limonservi','taflan':'taflan','gul':'gul','yildiz-yasemin':'yasemin'};
 const blKey=p=>{if(p.bloom)return p.bloom;const m=String(p.thumb||(fotolar(p)[0]||{}).src||'').match(/bitki-(.+?)-\d/);return m?BL_SLUG[m[1]]:null};
+if('IntersectionObserver' in window){const go=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('dur',!e.isIntersecting)));document.querySelectorAll('.isik').forEach(x=>go.observe(x))}
 function blOyna(btn,ms){if(!btn._blAdd)return;btn._blAdd();requestAnimationFrame(()=>{btn.classList.add('bloom');clearTimeout(btn._bt);btn._bt=setTimeout(()=>btn.classList.remove('bloom'),ms||1800)})}
-const acGecikmeli=(btn,fn)=>{if(btn._touch){btn._touch=false;setTimeout(fn,850)}else fn()};
+const acGecikmeli=(btn,fn)=>{if(btn._touch){btn._touch=false;setTimeout(fn,1500)}else fn()};
 function bitkiSerit(){
  const bs=document.getElementById('bs');bs.textContent='';
  const mk=(lbl,src,i,cls)=>{const b=document.createElement('button');b.type='button';b.className='bs-b '+(cls||'');b.dataset.i=i;b.setAttribute('role','listitem');
@@ -792,7 +835,7 @@ function bitkiSerit(){
  bit.forEach((p,i)=>mk(p.name,p.thumb||(fotolar(p)[0]||{}).src,i));
  document.getElementById('bsO').onclick=()=>bs.scrollBy({left:bs.clientWidth*.8,behavior:'smooth'});
  document.getElementById('bitkiler').hidden=false;
- if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();[...bs.querySelectorAll('.bs-b:not(.tum)')].forEach((b,k)=>setTimeout(()=>blOyna(b,1600),300+k*260))}},{threshold:.6});io.observe(bs)}
+ if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();[...bs.querySelectorAll('.bs-b:not(.tum)')].forEach((b,k)=>setTimeout(()=>blOyna(b,1900),300+k*320))}},{threshold:.6});io.observe(bs)}
 }
 let baL=[];const ba=document.getElementById('ba'),baR=document.getElementById('baR');
 const baPos=v=>ba.style.setProperty('--pos',v+'%');
