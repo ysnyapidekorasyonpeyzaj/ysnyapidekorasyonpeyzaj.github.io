@@ -1,0 +1,15 @@
+/* Bakım takvimi: aya göre renklendirilmiş gerçek bahçe fotoğrafları (js/takvim-foto.js canlandırır) */
+.tk li{overflow:visible;isolation:isolate;padding-top:0}
+.tf{position:relative;margin:0 -18px 6px;aspect-ratio:16/10;flex:none;overflow:hidden;border-radius:9px 9px 0 0;background:#B9BFB4;transform:translateZ(0)}
+.tf img,.tf canvas{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
+.tf canvas{pointer-events:none}
+.tf .iz{opacity:0;transition:opacity .5s}
+.tf::after{content:"";position:absolute;inset:0;background:radial-gradient(62% 80% at 0 100%,rgba(16,20,16,.62),rgba(16,20,16,.28) 45%,transparent);pointer-events:none}
+.tf em{position:absolute;left:16px;bottom:8px;z-index:1;font:600 34px/1 var(--fd);color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.45)}
+.tk li.simdi::after{top:10px;right:10px;z-index:1;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+@media(min-width:701px){
+.tk li{transition:transform .45s cubic-bezier(.25,.8,.3,1),box-shadow .45s}
+.tk li:hover{transform:scale(1.12);z-index:6;box-shadow:0 22px 44px -16px rgba(40,30,10,.42);background:var(--card)}
+.tk li:nth-child(4n+1):hover{transform-origin:0 50%}.tk li:nth-child(4n):hover{transform-origin:100% 50%}}
+@media(min-width:701px) and (max-width:980px){.tk li:nth-child(odd):hover{transform-origin:0 50%}.tk li:nth-child(even):hover{transform-origin:100% 50%}}
+@media(prefers-reduced-motion:reduce){.tk li{transition:none}}

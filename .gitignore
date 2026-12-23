@@ -1,0 +1,6 @@
+site-data-yedek-*.json
+.env*
+*.token
+.DS_Store
+Thumbs.db
+desktop.ini

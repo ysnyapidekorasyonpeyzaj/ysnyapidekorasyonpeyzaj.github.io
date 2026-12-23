@@ -2,6 +2,16 @@
 
 Her sürümün kayıt (commit) numarası yazılıdır. Eski bir sürüme bakmak için: depo sayfası → "Commits" → numaraya tıklayın.
 
+## v3.0 — 23.12.2026
+- Hizmet kartları: anime kaldırıldı; 9 fotoğraf gerçekçi ışık, rüzgâr, su ve kamera hareketiyle canlanıyor, fareyi izliyor
+- Bakım takvimi: çizimler yerine her aya özel gerçek bahçe fotoğrafı ve hava durumu (js/takvim-foto.js, img/t/)
+- Hizmetler ve Hakkımızda arka planları yenilendi; yazının içinden geçen çizgiler kalktı
+- İletişim formu sunucunun gerçek yanıtını gösteriyor; telefon ve boş alan kontrolü, 20 sn zaman aşımı
+- Yazı tipleri siteden yükleniyor (Google'a istek yok); fotoğraflar küçültüldü; paylaşım görseli, 404 sayfası, "içeriğe geç" bağlantısı
+- Bilgi kartı küçüldü ve sağ alta alındı; sayfa sonunda balon gizleniyor; altın rengi yazılar okunaklı tona çekildi
+- Yönetim paneli: anahtar varsayılan olarak sekme kapanınca siliniyor, güvenlik kuralı (CSP), eksik bitki yayınlanamıyor, fotoğraf üzerine yazmadan önce soruyor
+- KVKK metnine toplama yöntemi ve yurt dışı sunucu bilgisi, künyeye galeri görsellerinin temsili olduğu eklendi
+
 ## v2.8 — 23.12.2026
 - "Bahçeme ne uyar?" sonucunda bitkinin üzerine gelince (telefonda dokununca) fotoğrafı büyür, genel → bahçede → yakından geçer, çevresine çiçek ve yaprak saçılır
 - 16 yeni bitkinin bilgileri hazır (NC State Extension, ASPCA); fotoğrafları eklenince testte kendiliğinden görünür

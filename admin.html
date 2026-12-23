@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>YSN Yapı — Site Yönetim Paneli</title>
 <link rel="icon" href="logo/favicon.png">
 <style>
@@ -58,10 +60,10 @@ textarea{min-height:70px;resize:vertical}
 <div class="wrap">
  <div class="card">
   <h1>YSN Yapı — Site Yönetim Paneli</h1>
-  <p class="muted">Değişiklikler GitHub'daki <code>data/site-data.json</code> dosyasına kaydedilir; site 1–2 dakika içinde güncellenir. Anahtar (token) yalnızca bu tarayıcıda saklanır.</p>
+  <p class="muted">Değişiklikler GitHub'daki <code>data/site-data.json</code> dosyasına kaydedilir; site 1–2 dakika içinde güncellenir. Anahtar (token), kutuyu işaretlemezseniz tarayıcı sekmesi kapanınca silinir.</p>
   <div class="row">
    <div><label for="gh-repo">GitHub depo</label><input id="gh-repo" value="ysnyapidekorasyonpeyzaj/ysnyapidekorasyonpeyzaj.github.io"></div>
-   <div><label for="gh-token">GitHub anahtarı (token)</label><input id="gh-token" type="password" placeholder="github_pat_..." autocomplete="off"></div>
+   <div><label for="gh-token">GitHub anahtarı (token)</label><input id="gh-token" type="password" placeholder="github_pat_..." autocomplete="off"><label style="display:flex;gap:8px;align-items:center;font-weight:500"><input id="gh-hatirla" type="checkbox" style="width:auto;margin:0"> Bu bilgisayarda hatırla (yalnızca kendi bilgisayarınızda)</label></div>
   </div>
   <div class="bar">
    <button type="button" id="btn-connect" class="btn p">Bağlan ve verileri yükle</button>
@@ -102,7 +104,7 @@ const $=id=>document.getElementById(id);
 let data=null,sha=null,aktif='bitki';
 const BOS={siteInfo:{},services:[],weeklyPlants:[],beforeAfterEnabled:false,beforeAfter:[],testimonials:[],gallery:[]};
 const MOD={
- bitki:{ad:'🌿 Haftanın Bitkisi',key:'weeklyPlants',aciklama:'En üstteki bitki "bu haftanın bitkisi" olarak sağ alttaki balonda görünür. Her bitkiye 3 veya daha fazla fotoğraf ekleyebilirsiniz.',
+ bitki:{ad:'🌿 Haftanın Bitkisi',key:'weeklyPlants',aciklama:'En üstteki bitki "bu haftanın bitkisi" olarak alttaki balonda görünür. Her bitkiye 3 veya daha fazla fotoğraf ekleyebilirsiniz.',
   bas:x=>x.name,resim:x=>x.thumb||(x.images&&x.images[0]&&x.images[0].src),
   yeni:()=>({week:'',name:'Yeni bitki',latin:'',sun:'',water:'',climate:'',thumb:'',images:[{src:'',caption:'Genel görünüm'},{src:'',caption:'Bahçede kullanım'},{src:'',caption:'Yakın detay'}],note:''}),
   alan:[['week','Hafta','text'],['name','Bitki adı','text'],['latin','Latince adı','text'],['sun','Güneş','text'],['water','Sulama','text'],['climate','İklim','text'],['thumb','Balon küçük resmi (img/k/...)','img'],['images','Fotoğraflar','imgs'],['note','Açıklama','area']]},
@@ -173,7 +175,7 @@ function yukleCiz(kap){
   let n=(ad.value.trim()||file.name.replace(/\.[^.]+$/,'')).toLocaleLowerCase('tr').replace(/ç/g,'c').replace(/ğ/g,'g').replace(/ı/g,'i').replace(/ö/g,'o').replace(/ş/g,'s').replace(/ü/g,'u').replace(/[^a-z0-9-_]+/g,'-').replace(/^-|-$/g,'')||('foto-'+Date.now());
   const path='img/'+n+'.jpg';st.className='status';st.textContent='Hazırlanıyor...';
   try{const b64=await resimHazirla(file,$('kc').checked);st.textContent='Yükleniyor...';
-   let eskiSha;const r0=await fetch(api('contents/'+path),{headers:hdr()});if(r0.ok)eskiSha=(await r0.json()).sha;
+   let eskiSha;const r0=await fetch(api('contents/'+path),{headers:hdr()});if(r0.ok){eskiSha=(await r0.json()).sha;if(!confirm('Bu adla bir fotoğraf zaten var: '+path+'\nÜzerine yazılsın mı?'))throw new Error('Vazgeçildi, eski fotoğraf duruyor.')}
    const r=await fetch(api('contents/'+path),{method:'PUT',headers:hdr(),body:JSON.stringify({message:'Panelden fotoğraf: '+path,content:b64,...(eskiSha?{sha:eskiSha}:{})})});
    if(!r.ok)throw new Error('Yükleme hatası ('+r.status+')');
    st.className='status ok';st.textContent='✓ Yüklendi. Kullanılacak yol: '+path+(eskiSha?' (aynı adlı eski dosyanın yerine geçti)':'');f.value='';ad.value=''}
@@ -186,20 +188,22 @@ const api=p=>'https://api.github.com/repos/'+$('gh-repo').value.trim()+'/'+p;
 const hdr=()=>({'Authorization':'Bearer '+$('gh-token').value.trim(),'Accept':'application/vnd.github+json','Content-Type':'application/json'});
 const b64e=s=>{const b=new TextEncoder().encode(s);let r='';b.forEach(x=>r+=String.fromCharCode(x));return btoa(r)};
 const b64d=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g,'')),c=>c.charCodeAt(0)));
-try{const t=localStorage.getItem('ysn_gh_token');if(t)$('gh-token').value=t}catch(e){}
-$('btn-forget').onclick=()=>{try{localStorage.removeItem('ysn_gh_token')}catch(e){}$('gh-token').value='';$('conn-status').className='status ok';$('conn-status').textContent='Anahtar bu cihazdan silindi.'};
+try{const k=localStorage.getItem('ysn_gh_token'),t=k||sessionStorage.getItem('ysn_gh_token');if(t)$('gh-token').value=t;$('gh-hatirla').checked=!!k}catch(e){}
+$('btn-forget').onclick=()=>{try{localStorage.removeItem('ysn_gh_token');sessionStorage.removeItem('ysn_gh_token')}catch(e){}$('gh-hatirla').checked=false;$('gh-token').value='';$('conn-status').className='status ok';$('conn-status').textContent='Anahtar bu cihazdan silindi.'};
 $('btn-connect').onclick=async()=>{const st=$('conn-status');if(!$('gh-token').value.trim()){st.className='status err';st.textContent='Lütfen GitHub anahtarınızı girin.';return}
- try{localStorage.setItem('ysn_gh_token',$('gh-token').value.trim())}catch(e){}
- st.className='status';st.textContent='Bağlanılıyor...';
+  st.className='status';st.textContent='Bağlanılıyor...';
  try{const r=await fetch(api('contents/data/site-data.json?ref=main&t='+Date.now()),{headers:hdr()});
   if(r.status===401)throw new Error('Anahtar geçersiz veya süresi dolmuş (401).');
   if(r.status===403||r.status===404)throw new Error('Erişim yok ('+r.status+'). Anahtarın bu depoya "Contents: Read and write" izni olduğundan emin olun.');
+  if(r.ok)try{const v=$('gh-token').value.trim(),h=$('gh-hatirla').checked;(h?localStorage:sessionStorage).setItem('ysn_gh_token',v);(h?sessionStorage:localStorage).removeItem('ysn_gh_token')}catch(e){}
   if(!r.ok)throw new Error('GitHub hatası ('+r.status+').');
   const j=await r.json();sha=j.sha;data=Object.assign(structuredClone(BOS),JSON.parse(b64d(j.content)));
   $('tabs').textContent='';Object.entries(MOD).forEach(([k,m])=>$('tabs').append(el('button',{type:'button',className:'tab','data-k':k,on:{click:()=>{aktif=k;modCiz()}}},m.ad)));
   $('panel').classList.remove('hidden');modCiz();st.className='status ok';st.textContent='Bağlantı başarılı. Düzenleyip "GitHub\'a yayınla" düğmesine basın.'}
  catch(e){st.className='status err';st.textContent=e.message}};
-$('btn-save').onclick=async()=>{const st=$('conn-status');const b=$('btn-save');b.disabled=true;b.textContent='Yayınlanıyor...';
+$('btn-save').onclick=async()=>{const st=$('conn-status');const ek=(data.weeklyPlants||[]).findIndex(p=>!String(p.name||'').trim()||p.name==='Yeni bitki'||!(p.images||[]).some(x=>x&&x.src));
+ if(ek>=0){st.className='status err';st.textContent='Yayınlanmadı: '+(ek+1)+'. bitkinin adı ya da fotoğrafı eksik. Tamamlayın veya silin.';window.scrollTo({top:0,behavior:'smooth'});return}
+ const b=$('btn-save');b.disabled=true;b.textContent='Yayınlanıyor...';
  try{const r=await fetch(api('contents/data/site-data.json'),{method:'PUT',headers:hdr(),body:JSON.stringify({message:'Panelden site-data.json güncellendi',content:b64e(JSON.stringify(data,null,2)),sha})});
   if(r.status===409)throw new Error('Dosya başka yerden değiştirilmiş. Sayfayı yenileyip tekrar bağlanın (değişiklikleriniz kaybolmaması için önce "Yedek indir").');
   if(!r.ok)throw new Error('Kayıt başarısız ('+r.status+').');

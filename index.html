@@ -13,18 +13,28 @@
 <meta property="og:title" content="YSN Yapı Dekorasyon ve Peyzaj | Kahramanmaraş Bahçe, Tadilat">
 <meta property="og:description" content="Peyzaj mimarı imzalı bahçe tasarımı ve uygulaması; alçı, alçıpan, asma tavan, mantolama ve boya. Kahramanmaraş ve Türkiye geneli, keşif ücretsiz.">
 <meta property="og:url" content="https://ysnyapidekorasyonpeyzaj.github.io/">
-<meta property="og:image" content="https://ysnyapidekorasyonpeyzaj.github.io/logo/logo-dikey.png">
+<meta property="og:image" content="https://ysnyapidekorasyonpeyzaj.github.io/img/paylasim.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:locale" content="tr_TR">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"YSN Yapı Dekorasyon ve Peyzaj","url":"https://ysnyapidekorasyonpeyzaj.github.io/","telephone":"+90 537 499 55 99","email":"ysnyapidekorasyonpeyzaj@gmail.com","areaServed":[{"@type":"AdministrativeArea","name":"Kahramanmaraş"},{"@type":"Country","name":"Türkiye"}],"logo":"https://ysnyapidekorasyonpeyzaj.github.io/logo/logo-dikey.png","image":"https://ysnyapidekorasyonpeyzaj.github.io/img/ana.jpg","description":"Peyzaj tasarım ve uygulama, bahçe bakımı, alçı, alçıpan, asma tavan, iç cephe, dış cephe mantolama, boya ve tadilat hizmetleri.","sameAs":["https://www.instagram.com/ysnyapidekorasyonpeyzaj/","https://www.youtube.com/@ysnyapidekorasyonpeyzaj"]}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+<link rel="preload" href="font/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="font/fraunces-tr.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="font/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="font/dm-sans-tr.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Fraunces";src:url(font/fraunces.woff2) format("woff2");font-weight:600 700;font-display:swap}
+@font-face{font-family:"Fraunces";src:url(font/fraunces-tr.woff2) format("woff2");font-weight:600 700;font-display:swap;unicode-range:U+011E-011F,U+0130-0131,U+015E-015F,U+20BA}
+@font-face{font-family:"DM Sans";src:url(font/dm-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"DM Sans";src:url(font/dm-sans-tr.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+011E-011F,U+0130-0131,U+015E-015F,U+20BA}
+</style>
 <script>
 const U={"ana":"photo-1623358519330-00f61d89396b","galeri-1":"photo-1599685315640-9ceab2f58148","galeri-2":"photo-1642541744624-7a2a89545a32","galeri-3":"photo-1704040686428-7534b262d0d8","galeri-4":"photo-1768321903410-54961e343b71","galeri-5":"photo-1565145211217-d0f630de0004","galeri-6":"photo-1562259949-e8e7689d7828","alci":"photo-1578500339042-8059dc18b911","alcipan":"photo-1768321902841-aafb906dc0a4","asma-tavan":"photo-1776653095063-895a05001818","ic-cephe":"photo-1597218868981-1b68e15f0065","mantolama":"photo-1756706718604-ef4af3970e33","boya-tadilat":"photo-1789841417999-67a24a247c90"};
 function fb(i){i.onerror=null;i.style.visibility='hidden'}
 </script>
 <style>
-:root{--fd:"Fraunces",Georgia,serif;--fs:"DM Sans",system-ui,-apple-system,sans-serif;color-scheme:light;--bg:#F6F1E7;--alt:#EFE7D8;--card:#FFFDF8;--ink:#3A2A1C;--soft:#6E6253;--line:#E2D7C3;--green:#1F7A7A;--green2:#2F8F6A;--dark:#1E3E3F;--gold:#A9773F;--accent:#1F7A7A}
+:root{--fd:"Fraunces",Georgia,serif;--fs:"DM Sans",system-ui,-apple-system,sans-serif;color-scheme:light;--bg:#F6F1E7;--alt:#EFE7D8;--card:#FFFDF8;--ink:#3A2A1C;--soft:#6E6253;--line:#E2D7C3;--green:#1F7A7A;--green2:#2F8F6A;--dark:#1E3E3F;--gold:#8C5E2A;--accent:#1F7A7A}
 :root[data-theme=dark]{--bg:#16201f;--alt:#1c2826;--card:#213030;--ink:#F1E8D8;--soft:#C2B6A2;--line:#33443f;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:130px}
@@ -253,56 +263,17 @@ form .note a{color:var(--green);text-decoration:underline}
 /* v2.6: fotoğrafın kendisi hareketlenir */
 #pc .im,#dc .im{position:relative;overflow:hidden}.cf{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}.sv .im.cfv img{transform:none!important}
 
-/* v2.2: hareketli bakım takvimi */
-.tk li{overflow:hidden;padding-top:0;transition:transform .4s cubic-bezier(.3,1.3,.5,1),box-shadow .3s}
-.ms{display:block;width:calc(100% + 36px);margin:0 -18px 6px;height:104px;flex:none}
-.tk li.simdi::after{top:10px;right:10px;box-shadow:0 2px 6px rgba(0,0,0,.2)}
-.ms g[class],.ms .ak{animation-play-state:paused!important}
-.tk:not(.uyu) li.akt .ms g[class],.tk:not(.uyu) li:hover .ms g[class],.tk:not(.uyu) li.akt .ak,.tk:not(.uyu) li:hover .ak{animation-play-state:running!important}
-.ms .ds{animation:mDs var(--s) linear var(--g) infinite}
-.ms .yd{animation:mYd var(--s) ease-in-out var(--g) infinite}
-.ms .dm,.ms .th{animation:mDm var(--s) ease-in var(--g) infinite}
-.ms .sl{transform-box:fill-box;transform-origin:50% 100%;animation:mSl var(--s) ease-in-out var(--g) infinite alternate}
-.ms .by{transform-origin:0 0;animation:mBy var(--s) ease-in-out var(--g) infinite}
-.ms .dn{animation:mDn var(--s) linear infinite}
-.ms .kd{animation:mKd var(--s) ease-in infinite}
-.ms .m1{animation:mM1 var(--s) ease-in-out infinite alternate}.ms .m2{animation:mM1 var(--s) ease-in-out infinite alternate-reverse}
-.ms .ke{animation:mKe var(--s) ease-in-out -3s infinite alternate}
-.ms .kn{animation:mKn var(--s) ease-in-out infinite alternate}
-.ms .bc{animation:mBc var(--s) linear -2s infinite}
-.ms .mc{animation:mMc var(--s) cubic-bezier(.3,.7,.4,1) var(--g) infinite}
-.ms .sp{animation:mSp var(--s) ease-in-out infinite alternate}
-.ms .tr{animation:mTr var(--s) ease-in-out infinite alternate}
-.ms .vn{animation:mVn var(--s) ease-in-out infinite}
-.ms .ak{animation:mAk .5s linear infinite}
-@keyframes mDs{from{transform:translate(0,-6px)}to{transform:translate(-14px,100px)}}
-@keyframes mYd{0%{transform:translate(0,-10px)}50%{transform:translate(18px,40px)}100%{transform:translate(-6px,98px)}}
-@keyframes mDm{0%{transform:translateY(0);opacity:1}85%{opacity:1}100%{transform:translateY(38px);opacity:0}}
-@keyframes mSl{from{transform:rotate(-5deg)}to{transform:rotate(6deg)}}
-@keyframes mBy{0%{transform:scale(.7,0)}35%{transform:scale(1.06,1.1)}45%,88%{transform:scale(1)}100%{transform:scale(.7,0)}}
-@keyframes mDn{to{transform:rotate(360deg)}}
-@keyframes mKd{0%,30%{transform:none;opacity:1}75%{transform:translate(6px,44px);opacity:1}90%,100%{transform:translate(6px,44px);opacity:0}}
-@keyframes mM1{from{transform:rotate(9deg)}to{transform:rotate(-8deg)}}
-@keyframes mKe{0%{transform:translate(20px,10px)}50%{transform:translate(120px,-14px)}100%{transform:translate(220px,8px)}}
-@keyframes mKn{from{transform:scaleX(1)}to{transform:scaleX(.25)}}
-@keyframes mBc{from{transform:translateX(-30px)}to{transform:translateX(280px)}}
-@keyframes mMc{0%{transform:translateY(-70px);opacity:0}30%,90%{transform:none;opacity:1}100%{opacity:0}}
-@keyframes mSp{from{transform:translateX(-40px) rotate(-12deg)}to{transform:translateX(40px) rotate(12deg)}}
-@keyframes mTr{from{transform:translateX(34px)}to{transform:translateX(-26px)}}
-@keyframes mVn{0%,20%{transform:none}55%,100%{transform:rotate(180deg)}}
-@keyframes mAk{to{stroke-dashoffset:-9}}
+/* v2.2: hareketli bakım takvimi (telefonda kaydırmalı) */
 .tk-g{display:none}
-@media(min-width:701px){.tk li:hover{transform:scale(1.13);z-index:3;box-shadow:0 22px 44px -14px rgba(40,30,10,.4);background:var(--card)}}
 @media(max-width:700px){
 .tk{display:flex!important;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:20px -16px 0;padding:22px 13% 26px;scrollbar-width:none;position:relative}
 .tk::-webkit-scrollbar{display:none}
 .tk li{flex:0 0 100%;scroll-snap-align:center;transform:scale(.88);opacity:.6;transition:transform .35s,opacity .35s,box-shadow .35s}
 .tk li.akt{transform:scale(1.03);opacity:1;background:var(--card);box-shadow:0 16px 32px -12px rgba(40,30,10,.35)}
-.ms{height:140px}.tk b{font-size:22px}.tk span{font-size:15.5px}
+.tk b{font-size:22px}.tk span{font-size:15.5px}
 .tk-g{display:flex;align-items:center;justify-content:center;gap:16px;font-weight:700;color:var(--dark)}.tk-g span{min-width:120px;text-align:center}
 .tk-g button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--dark);font-size:24px;cursor:pointer}
 }
-@media(prefers-reduced-motion:reduce){.ms g[class],.ms .ak{animation-play-state:paused!important}.tk li{transition:none}}
 
 /* v2.3: süreç adımı sahneleri */
 .steps li{overflow:hidden;transition:transform .4s cubic-bezier(.3,1.3,.5,1),border-color .3s,background .3s}
@@ -337,26 +308,14 @@ form .note a{color:var(--green);text-decoration:underline}
 @media(max-width:560px){.ps{max-width:300px;margin-inline:auto}}
 @media(prefers-reduced-motion:reduce){.ps *,.pc{animation:none!important}.steps li{transition:none}}
 
-/* v2.4: ay kartı büyür, sahne açılır, parçacıklar çıkar */
-.tk li{overflow:visible;isolation:isolate}
-.tk li .ms{border-radius:9px 9px 0 0;clip-path:circle(0 at 50% 60%);transition:clip-path .7s cubic-bezier(.3,.8,.3,1)}
-.tk li.akt .ms,.tk li:hover .ms{clip-path:circle(75% at 50% 60%)}
-.tk .no{position:absolute;left:0;right:0;top:0;height:104px;z-index:-1;border-radius:9px 9px 0 0;display:grid;place-items:center;font:700 58px var(--fd);font-style:normal;color:#C9A56A;background:linear-gradient(135deg,#F3E9D3,#E3EBD9)}
-.tk .fs{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none;z-index:4}
-.tk .fs i{position:absolute;font-style:normal;font-size:var(--q);line-height:1;color:#7FB6D6;opacity:0;margin:-12px}
-.tk li:hover .fs i,.tk li.akt.oyn .fs i{animation:fsC 2.4s cubic-bezier(.15,.7,.4,1) var(--t) infinite}
-@keyframes fsC{0%{transform:translate(0,0) scale(.2);opacity:0}18%{opacity:1}65%{opacity:1}100%{transform:translate(var(--x),var(--y)) scale(1.15) rotate(var(--w));opacity:0}}
-@media(min-width:701px){.tk li:hover{transform:scale(1.32);z-index:6}
-.tk li:nth-child(4n+1):hover{transform-origin:0 50%}.tk li:nth-child(4n):hover{transform-origin:100% 50%}
-.tk li.akt:not(:hover) .ms{clip-path:circle(75% at 50% 60%)}}
-@media(min-width:701px) and (max-width:980px){.tk li:nth-child(odd):hover{transform-origin:0 50%}.tk li:nth-child(even):hover{transform-origin:100% 50%}}
-@media(max-width:700px){.tk{padding-block:46px 50px;margin-top:0}.tk .no{height:140px}.tk li.akt{transform:scale(1.07)}}
-@media(prefers-reduced-motion:reduce){.tk .fs{display:none}.tk li .ms{clip-path:none}}
+@media(max-width:700px){.tk{padding-block:46px 50px;margin-top:0}.tk li.akt{transform:scale(1.07)}}
 </style>
+<link rel="stylesheet" href="js/takvim-foto.css?v=3.0">
 <link rel="stylesheet" href="js/bahcem.css?v=2.8">
-<link rel="stylesheet" href="js/arka-plan.css?v=2.7">
+<link rel="stylesheet" href="js/arka-plan.css?v=3.0">
 </head>
 <body>
+<a class="atla" href="#icerik">İçeriğe geç</a>
 
 <style>
 .top{background:var(--dark);color:#d9e4e1;font-size:14px}
@@ -393,6 +352,7 @@ header.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--b
  </div>
  <nav class="mnav" aria-label="Bölümler"><a href="#hakkimizda">Hakkımızda</a><a href="#peyzaj">Peyzaj</a><a href="#dekorasyon">Dekorasyon</a><a href="#galeri">Galeri</a><a href="#bitkiler">Bitkiler</a><a href="#sss">SSS</a><a href="#iletisim">İletişim</a></nav>
 </header>
+<main id="icerik">
 
 <style>
 .hero{background:var(--bg)}
@@ -572,7 +532,7 @@ header.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--b
 <section class="sec" id="galeri">
  <div class="wrap">
   <div class="head">
-   <div><span class="kicker">Galeri</span><h2>İlham veren alanlar</h2></div>
+   <div><span class="kicker">Galeri · Örnek görseller</span><h2>İlham veren alanlar</h2></div>
    <a class="btn bp" href="https://www.instagram.com/ysnyapidekorasyonpeyzaj/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Instagram'da takip edin</a>
   </div>
   <div class="gal" id="gal"></div>
@@ -702,15 +662,15 @@ form .note{font-size:13px;color:var(--soft);margin:0}
    <p>Formu doldurun, talebiniz doğrudan bize ulaşsın. İsterseniz WhatsApp'tan da gönderebilirsiniz.</p>
    <input type="text" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
    <div class="r2">
-    <label for="ad">Adınız *<input id="ad" autocomplete="name" placeholder="Ad Soyad" required></label>
-    <label for="tl">Telefon *<input id="tl" type="tel" autocomplete="tel" placeholder="05XX XXX XX XX" required></label>
+    <label for="ad">Adınız *<input id="ad" maxlength="80" autocomplete="name" placeholder="Ad Soyad" required></label>
+    <label for="tl">Telefon *<input id="tl" maxlength="20" type="tel" autocomplete="tel" placeholder="05XX XXX XX XX" required></label>
    </div>
    <div class="r2">
-    <label for="ep">E-posta<input id="ep" type="email" autocomplete="email" placeholder="İsteğe bağlı"></label>
+    <label for="ep">E-posta<input id="ep" maxlength="120" type="email" autocomplete="email" placeholder="İsteğe bağlı"></label>
     <label for="hz">Hizmet<select id="hz"><optgroup label="Peyzaj"><option>Peyzaj proje tasarımı</option><option>Peyzaj uygulama</option><option>Bahçe bakımı</option></optgroup><optgroup label="Dekorasyon"><option>Alçı işleri</option><option>Alçıpan işleri</option><option>Asma tavan</option><option>İç cephe</option><option>Dış cephe mantolama</option><option>Boya ve tadilat</option></optgroup><option>Birden fazla iş</option></select></label>
    </div>
-   <label for="al">İl / ilçe ve yaklaşık büyüklük<input id="al" placeholder="ör. Kahramanmaraş Onikişubat, bahçe 400 m²"></label>
-   <label for="ms">Mesajınız *<textarea id="ms" placeholder="Ne yaptırmak istiyorsunuz?" required></textarea></label>
+   <label for="al">İl / ilçe ve yaklaşık büyüklük<input id="al" maxlength="160" placeholder="ör. Kahramanmaraş Onikişubat, bahçe 400 m²"></label>
+   <label for="ms">Mesajınız *<textarea id="ms" maxlength="2000" placeholder="Ne yaptırmak istiyorsunuz?" required></textarea></label>
    <div class="fa"><button type="submit" class="btn bp" id="gonder">Talebi gönder</button><a class="btn bwa" id="send" href="https://wa.me/905374995599" target="_blank" rel="noopener noreferrer">WhatsApp ile gönder</a></div>
    <p class="fd" id="fd" role="status" aria-live="polite"></p>
    <p class="note">Bilgileriniz yalnızca talebinize dönüş yapmak için kullanılır. <a href="#" id="kvkkac">Kişisel verilerin korunması hakkında bilgi</a></p>
@@ -729,6 +689,7 @@ footer a{color:#e3e9e3;text-decoration:none}footer a:hover{color:#D4A867}
 footer .bot{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding-top:22px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:14px}
 @media(max-width:760px){footer .wrap{grid-template-columns:minmax(0,1fr)}}
 </style>
+</main>
 <footer>
  <div class="wrap">
   <div><span class="lg"><img src="logo/logo-yatay-beyaz.png" alt="YSN Yapı Dekorasyon ve Peyzaj"></span><p style="margin:0;max-width:30em">Peyzaj tasarım ve uygulama, bahçe bakımı, alçı, alçıpan, asma tavan, mantolama, boya ve tadilat işlerinde tek ekip, tek muhatap.</p></div>
@@ -799,7 +760,7 @@ footer .bot{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding-t
   </dl>
   <h3>Yasal uyarı</h3>
   <p>Bu sitedeki bilgiler tanıtım amaçlıdır; fiyat, süre ve kapsam her iş için yapılan keşif sonrası yazılı teklifle kesinleşir.</p>
-  <p>Sitedeki bitki, hizmet ve "Örnek tasarım" etiketli öncesi/sonrası görselleri temsilidir; firmamızın gerçekleştirdiği projelere ait değildir. Gerçek proje fotoğrafları ayrıca belirtilir.</p>
+  <p>Sitedeki kapak, tanıtım, galeri, bitki, hizmet ve "Örnek tasarım" etiketli öncesi/sonrası görselleri temsilidir; firmamızın gerçekleştirdiği projelere ait değildir. Gerçek proje fotoğrafları ayrıca belirtilir.</p>
   <p>Bitki bilgileri genel bilgilendirme amaçlıdır; uygun bitki seçimi bölgenin iklimine ve alanın koşullarına göre değişir.</p>
   <p>Sitedeki metin, logo ve tasarımların izinsiz kopyalanması ve kullanılması yasaktır. Kişisel verilerinize ilişkin bilgi için <a href="#" id="kvkkac3">KVKK Bilgilendirmesi</a>'ni inceleyebilirsiniz.</p>
  </div>
@@ -811,7 +772,8 @@ footer .bot{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding-t
   <p>6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamında, veri sorumlusu sıfatıyla <b>YSN Yapı Dekorasyon ve Peyzaj</b> olarak sizi bilgilendirmek isteriz.</p>
   <p><b>İşlenen veriler:</b> Teklif formunda paylaştığınız ad soyad, telefon, e-posta (isteğe bağlı), hizmet tercihi, yer/büyüklük bilgisi ve mesajınız.</p>
   <p><b>Amaç ve hukuki sebep:</b> Keşif ve teklif talebinize dönüş yapmak, teklif hazırlamak ve sizinle iletişim kurmak. Bu işleme, talep ettiğiniz hizmete ilişkin bir sözleşmenin kurulmasıyla doğrudan ilgili olduğu için yapılır (KVKK m.5/2-c).</p>
-  <p><b>Aktarım:</b> Form bilgileriniz, işletmemizin e-posta ve tablo hizmeti olarak kullandığı Google altyapısında saklanır. WhatsApp ile gönderim seçeneğinde mesajınız WhatsApp üzerinden iletilir. Bilgileriniz pazarlama amacıyla kullanılmaz ve üçüncü kişilerle paylaşılmaz.</p>
+  <p><b>Aktarım:</b> Form bilgileriniz, işletmemizin e-posta ve tablo hizmeti olarak kullandığı Google altyapısında saklanır. WhatsApp ile gönderim seçeneğinde mesajınız WhatsApp (Meta) üzerinden iletilir. Bu hizmet sağlayıcıların sunucuları yurt dışında bulunabilir. Bilgileriniz pazarlama amacıyla kullanılmaz; bu hizmet sağlayıcılar dışında kimseyle paylaşılmaz.</p>
+  <p><b>Toplama yöntemi:</b> Bilgiler, bu sitedeki teklif formunu doldurmanız ya da bize WhatsApp, telefon veya e-posta ile yazmanız yoluyla alınır. Site ziyaretçi takibi ve reklam çerezi kullanmaz.</p>
   <p><b>Saklama:</b> Talebiniz sonuçlandıktan sonra yasal yükümlülüklerin gerektirdiği süre kadar saklanır, ardından silinir.</p>
   <p><b>Haklarınız:</b> KVKK m.11 uyarınca verilerinizin işlenip işlenmediğini öğrenme, düzeltilmesini veya silinmesini isteme gibi haklarınızı <a href="mailto:ysnyapidekorasyonpeyzaj@gmail.com">ysnyapidekorasyonpeyzaj@gmail.com</a> adresine yazarak kullanabilirsiniz.</p>
  </div>
@@ -887,11 +849,11 @@ function hbKur(p){
  const kapat=()=>{t.hidden=true;try{sessionStorage.setItem('hbt','1')}catch(e){}};
  document.getElementById('hbtK').onclick=kapat;document.getElementById('hbtI').onclick=()=>{kapat();bitkiAc(0)};
  hb.addEventListener('click',kapat);
- let gor=false;try{gor=sessionStorage.getItem('hbt')==='1'}catch(e){}
+ let gor=false;try{gor=sessionStorage.getItem('hbt')==='1'}catch(e){}if(innerWidth<1000)gor=true;
  if(!gor)setTimeout(()=>{if(!bv.open&&!document.querySelector('dialog[open]')&&!hb.classList.contains('sakla')&&scrollY<innerHeight*.5)t.hidden=false},3000);
  addEventListener('scroll',()=>{if(!t.hidden&&scrollY>innerHeight*.5)t.hidden=true},{passive:true});
  const sec=document.getElementById('bitkiler'),iletisim=document.getElementById('iletisim');
- if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{es.forEach(e=>e.target._gor=e.isIntersecting);const gizle=[sec,iletisim,document.getElementById('takvim'),document.getElementById('bahcem')].some(x=>x&&x._gor);hb.classList.toggle('sakla',gizle);if(gizle)t.hidden=true},{threshold:.25});[sec,iletisim,document.getElementById('takvim'),document.getElementById('bahcem')].forEach(x=>x&&io.observe(x))}
+ if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{es.forEach(e=>e.target._gor=e.isIntersecting);const gizle=[sec,iletisim,document.getElementById('takvim'),document.getElementById('bahcem'),document.querySelector('footer')].some(x=>x&&x._gor);hb.classList.toggle('sakla',gizle);if(gizle)t.hidden=true},{threshold:.25});[sec,iletisim,document.getElementById('takvim'),document.getElementById('bahcem'),document.querySelector('footer')].forEach(x=>x&&io.observe(x))}
 }
 /* ---- bloom JS (copy from here) ---- */
 const BL_P={ // petal shapes, pointing up from origin
@@ -1010,14 +972,14 @@ function yorumKur(d){const l=(d.testimonials||[]).filter(x=>x&&x.published&&x.te
  l.forEach(x=>{const f=document.createElement('figure');const q=document.createElement('blockquote');q.textContent=x.text;const c=document.createElement('figcaption');
   const b=document.createElement('b');b.textContent=x.name;const sp=document.createElement('span');sp.textContent=[x.city,x.service].filter(Boolean).join(' · ');c.append(b,sp);f.append(q,c);yr.append(f)});
  document.getElementById('yorumlar').hidden=false}
-let WA='905374995599';
+let WA='905374995599',TEL='0537 499 55 99';window.YSN_WA=WA;
 function metinDegis(a,b){const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())if(n.nodeValue.includes(a))n.nodeValue=n.nodeValue.split(a).join(b)}
 function bilgiKur(i){if(!i)return;const tel0='0537 499 55 99',mail0='ysnyapidekorasyonpeyzaj@gmail.com';
- if(i.whatsapp&&/^\d{10,15}$/.test(i.whatsapp)&&i.whatsapp!==WA){document.querySelectorAll('a[href*="wa.me/'+WA+'"]').forEach(a=>a.href=a.href.replace('wa.me/'+WA,'wa.me/'+i.whatsapp));WA=i.whatsapp}
- if(i.phone&&i.phone!==tel0){const t=i.phone.replace(/[^\d+]/g,'');document.querySelectorAll('a[href^="tel:"]').forEach(a=>a.href='tel:'+(t.startsWith('0')?'+9'+t:t));metinDegis(tel0,i.phone)}
- if(i.email&&i.email!==mail0){document.querySelectorAll('a[href^="mailto:"]').forEach(a=>a.href='mailto:'+i.email);metinDegis(mail0,i.email)}
- if(i.instagram)document.querySelectorAll('a[href*="instagram.com"]').forEach(a=>a.href=i.instagram);
- if(i.youtube)document.querySelectorAll('a[href*="youtube.com"]').forEach(a=>a.href=i.youtube);
+ if(i.whatsapp&&/^\d{10,15}$/.test(i.whatsapp)&&i.whatsapp!==WA){document.querySelectorAll('a[href*="wa.me/'+WA+'"]').forEach(a=>a.href=a.href.replace('wa.me/'+WA,'wa.me/'+i.whatsapp));WA=window.YSN_WA=i.whatsapp}
+ if(i.phone&&i.phone!==tel0){const t=i.phone.replace(/[^\d+]/g,'');document.querySelectorAll('a[href^="tel:"]').forEach(a=>a.href='tel:'+(t.startsWith('0')?'+9'+t:t));metinDegis(tel0,i.phone);TEL=i.phone}
+ if(/^[^\s@?&]+@[^\s@?&]+$/.test(i.email||'')&&i.email!==mail0){document.querySelectorAll('a[href^="mailto:"]').forEach(a=>a.href='mailto:'+i.email);metinDegis(mail0,i.email)}
+ if(/^https:\/\//.test(i.instagram||''))document.querySelectorAll('a[href*="instagram.com"]').forEach(a=>a.href=i.instagram);
+ if(/^https:\/\//.test(i.youtube||''))document.querySelectorAll('a[href*="youtube.com"]').forEach(a=>a.href=i.youtube);
  ['owner','address','taxOffice','taxNo','chamber'].forEach(k=>{const v=(i[k]||'').trim();document.querySelectorAll('#kunye [data-k="'+k+'"]').forEach((n,j)=>{n.hidden=!v;if(j===1)n.textContent=v})});
  const sa=document.getElementById('saat');if(sa&&i.hours){sa.textContent='Çalışma saatleri: '+i.hours;sa.hidden=false}}
 
@@ -1040,59 +1002,40 @@ const phone=matchMedia('(pointer:coarse)').matches&&!inFrame;
 document.querySelectorAll('a.tel').forEach(t=>t.addEventListener('click',e=>{if(phone)return;e.preventDefault();document.getElementById('kopya').textContent='Numarayı kopyala';try{ara.showModal()}catch(_){ara.setAttribute('open','')}}));
 document.getElementById('kapat').addEventListener('click',()=>ara.close());
 ara.addEventListener('click',e=>{if(e.target===ara)ara.close()});
-document.getElementById('kopya').addEventListener('click',async e=>{try{await navigator.clipboard.writeText('05374995599');e.target.textContent='Kopyalandı'}catch(_){e.target.textContent='0537 499 55 99'}});
+document.getElementById('kopya').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(TEL.replace(/[^\d+]/g,''));e.target.textContent='Kopyalandı'}catch(_){e.target.textContent=TEL}});
 
 const send=document.getElementById('send');
 const ids=['ad','tl','ep','hz','al','ms'];
 const val=k=>document.getElementById(k).value.trim();
 function upd(){
  const t=['Merhaba, web sitenizden yazıyorum.',val('ad')&&'Adım: '+val('ad'),val('tl')&&'Telefon: '+val('tl'),'İlgilendiğim hizmet: '+val('hz'),val('al')&&'Yer: '+val('al'),val('ms')&&'Mesaj: '+val('ms')].filter(Boolean).join('\n');
- send.href='https://wa.me/905374995599?text='+encodeURIComponent(t);
+ send.href='https://wa.me/'+WA+'?text='+encodeURIComponent(t);
 }
 ids.forEach(k=>document.getElementById(k).addEventListener('input',upd));
 const FORM_URL='https://script.google.com/macros/s/AKfycbyn7tnqG65HZoyPaIujBZ769TJNdeVZ7wPW4nhc1eo_xKQ_-3kjnntlUxaqeao6Y9hh_w/exec';
+document.getElementById('tl').addEventListener('input',e=>e.target.setCustomValidity(''));
 const fm=document.getElementById('f'),fd=document.getElementById('fd'),gb=document.getElementById('gonder');
 fm.addEventListener('submit',async e=>{
  e.preventDefault();
+ {const tl=document.getElementById('tl'),n=tl.value.replace(/\D/g,'').length;tl.setCustomValidity(tl.value.trim()&&(n<10||n>15)?'Lütfen geçerli bir telefon numarası yazın.':'')}
+ ['ad','ms'].forEach(k=>{const e=document.getElementById(k);if(!e.value.trim())e.value=''});
  if(!fm.reportValidity())return;
  if(val('hp')){fd.className='fd ok';fd.textContent='Talebiniz alındı.';return}
  gb.disabled=true;fd.className='fd';fd.textContent='Gönderiliyor...';
  try{
-  await fetch(FORM_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({ad:val('ad'),telefon:val('tl'),eposta:val('ep'),hizmet:val('hz'),konum:val('al'),mesaj:val('ms'),_honey:''})});
+  const dk=new AbortController(),zm=setTimeout(()=>dk.abort(),20000);
+  const yn=await fetch(FORM_URL,{method:'POST',signal:dk.signal,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({ad:val('ad'),telefon:val('tl'),eposta:val('ep'),hizmet:val('hz'),konum:val('al'),mesaj:val('ms'),_honey:val('hp')})}).then(r=>r.json()).finally(()=>clearTimeout(zm));
+  if(!yn||!yn.ok)throw 0;
   fd.className='fd ok';fd.textContent='Teşekkürler! Talebiniz bize ulaştı, en kısa sürede size dönüş yapacağız.';
   fm.reset();upd();
  }catch(_){
-  fd.className='fd err';fd.textContent='Gönderilemedi. Lütfen WhatsApp ile yazın ya da 0537 499 55 99 numarasını arayın.';
+  fd.className='fd err';fd.textContent='Gönderilemedi. Lütfen WhatsApp ile yazın ya da '+TEL+' numarasını arayın.';
  }finally{gb.disabled=false}
 });
 upd();
 {const m=new Date().getMonth();const li=document.querySelector('.tk li[data-ay="'+m+'"]');if(li)li.classList.add('simdi')}
-/* v2.2: aylara özel sahneler */
-{const g=(x,y,k,h)=>'<g transform="translate('+x+' '+y+') scale('+k+')">'+h+'</g>',A=(c,t,h,d)=>'<g class="'+c+'" style="--s:'+t+'s;--g:'+(d||0)+'s">'+h+'</g>',L=(n,f)=>Array.from({length:n},(_,i)=>f(i,(i*37%n)/n)).join('');
-const gok=(a,b)=>'<rect width="240" height="92" fill="'+a+'"/><circle cx="60" cy="110" r="90" fill="'+b+'" opacity=".45"/>',yer=(c)=>'<path d="M0 92V74Q60 66 120 73T240 71V92Z" fill="'+c+'"/>',
-gunes=(x,y,r)=>g(x,y,1,A('dn',14,'<g stroke="#F2B632" stroke-width="3.4" stroke-linecap="round">'+L(10,i=>'<path d="M0 '+(-r-5)+'V'+(-r-12)+'" transform="rotate('+i*36+')"/>')+'<circle r="30" fill="none" stroke="none"/></g>')+'<circle r="'+r+'" fill="#FFCF4D"/>'),
-kar=n=>L(n,(i,r)=>A('ds',3.4+r*2,'<circle cx="'+(6+r*228)+'" cy="0" r="'+(1.6+(i%3)*.8)+'" fill="#fff"/>',-i*.61)),
-damla=(x,y,n,t)=>L(n,i=>A('dm',t||1.3,'<path d="M'+x+' '+y+'c-3 5-4 6-4 8a4 4 0 0 0 8 0c0-2-1-3-4-8Z" fill="#4FA9D8"/>',-i*(t||1.3)/n)),
-cicek=(c,o)=>L(5,i=>'<ellipse cx="0" cy="-6.5" rx="4" ry="6.5" fill="'+c+'" transform="rotate('+i*72+')"/>')+'<circle r="3" fill="'+(o||'#F7D774')+'"/>',
-sap=(c,h)=>'<path d="M0 0V-30" stroke="#3F8A4C" stroke-width="2.6"/><path d="M0-9C-11-10-13-17-13-20C-4-20 0-16 0-9ZM0-14C11-15 13-22 13-25C4-25 0-21 0-14Z" fill="#5BA862"/>'+(c?'<g transform="translate(0 -33)">'+cicek(c)+'</g>':''),
-cim=(n,c,x0,w,h)=>L(n,(i,r)=>A('sl',1.3+r*.8,'<path d="M'+(x0+i*w/n)+' 92q1-'+h*.6+' 4-'+(h*(.7+r*.4))+'q1 '+h*.4+' 1 '+(h*(.7+r*.4))+'Z" fill="'+c[i%c.length]+'"/>',-r*2)),
-dal='<path d="M0 0V-34M0-16L-13-30M0-20L13-36M0-34L-7-46M0-34L8-47M-13-30L-21-33M13-36L21-40" stroke="#6B4A33" stroke-width="3.4" stroke-linecap="round" fill="none"/>',
-yap=(x,y,c)=>'<path d="M'+x+' '+y+'q7-7 13 0q-6 7-13 0Z" fill="'+c+'"/>',Y=['#5BA862','#3F8A4C','#8BC06A'],T=['#E08A2E','#C9502B','#EDB23E'];
-const S=[
- gok('#BCD6E4','#fff')+yer('#F7FBFD')+g(66,76,1.25,A('sl',3,dal))+g(180,78,.9,A('sl',3.6,dal,-1))+'<path d="M106 78q14-20 28 0Z" fill="#5E9A78"/><path d="M108 73q12-13 24 0Z" fill="#fff"/>'+kar(20),
- gok('#DDE7DF','#fff')+yer('#8C6B4C')+g(88,78,1.35,dal)+A('kd',2.4,'<path d="M100 32l15-8" stroke="#6B4A33" stroke-width="4" stroke-linecap="round"/>')+g(140,36,1,A('m1',1.2,'<path d="M0 0L-26-7M0 0L30 11" stroke="#B9C4C6" stroke-width="5" stroke-linecap="round"/><path d="M4 2L32 12" stroke="#C9502B" stroke-width="7" stroke-linecap="round"/>')+A('m2',1.2,'<path d="M0 0L-26 6" stroke="#93A3A6" stroke-width="5" stroke-linecap="round"/><path d="M4-1L32-8" stroke="#C9502B" stroke-width="7" stroke-linecap="round"/>')+'<circle r="3.4" fill="#1E3E3F"/>'),
- gok('#D5E9F2','#FFF6DC')+gunes(204,22,10)+yer('#7A5638')+L(5,i=>g(30+i*40,75,1.05,A('by',4,sap(''),-3+i*.35))),
- gok('#CFE8F5','#FFF')+yer('#7DB453')+L(7,i=>g(20+i*33,78,.95+(i%2)*.25,A('by',4.4,sap(['#E36A98','#F2C230','#fff','#9C7BD1'][i%4]),-3.2+i*.22)))+A('ke',6,g(0,34,1,A('kn',.35,'<path d="M0 0C-9-12-17-6-10 1C-15 8-5 10 0 2Z" fill="#E08A2E"/>')+A('kn',.35,'<path d="M0 0C9-12 17-6 10 1C15 8 5 10 0 2Z" fill="#EDB23E"/>')+'<path d="M0-4V6" stroke="#3A2A1C" stroke-width="2"/>')),
- gok('#D8EEF6','#FFF6DC')+yer('#7DB453')+[26,196].map(x=>'<rect x="'+(x-22)+'" y="38" width="58" height="40" rx="9" fill="#3F8A4C"/>'+L(6,i=>'<circle cx="'+(x-14+i*9)+'" cy="'+(46+(i%2)*13)+'" r="5" fill="#5BA862"/>')).join('')+'<path d="M118 78V62" stroke="#1E3E3F" stroke-width="5"/>'+[-1,1].map(k=>[34,50].map((w,i)=>'<path class="ak" d="M118 60Q'+(118+k*w*.5)+' '+(18+i*6)+' '+(118+k*w)+' 74" stroke="#4FA9D8" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="1 8"/>').join('')).join(''),
- gok('#FCEBC0','#fff')+gunes(40,26,13)+yer('#8C6B4C')+'<path d="M84 34H232" stroke="#1E3E3F" stroke-width="4" stroke-linecap="round"/>'+[106,154,202].map((x,i)=>g(x,78,.75,A('sl',2,sap('#E36A98'),-i))+damla(x+9,36,2,1.5)).join(''),
- gok('#FFDf9E','#fff')+gunes(200,24,15)+yer('#6FA94B')+cim(34,Y,0,240,24)+A('bc',5,'<g transform="translate(0 74)"><path d="M-6-8L-30-34" stroke="#1E3E3F" stroke-width="3.4" stroke-linecap="round"/><rect x="-12" y="-15" width="34" height="13" rx="5" fill="#C9502B"/><circle cx="-6" cy="0" r="5.5" fill="#1E3E3F"/><circle cx="16" cy="0" r="5.5" fill="#1E3E3F"/></g>'),
- gok('#FBE3B4','#fff')+gunes(34,24,12)+yer('#7A5638')+[96,142,188].map((x,i)=>g(x,76,1.05,A('sl',2.4,sap(i==1?'#B08A5A':'#F2C230'),-i))).join('')+L(14,(i,r)=>A('mc',2.6,'<rect x="'+(76+r*140)+'" y="70" width="9" height="4" rx="2" fill="'+['#A8743F','#C08A50','#8A5C30'][i%3]+'" transform="rotate('+(i*29%50-25)+' '+(80+r*140)+' 72)"/>',-i*.12)),
- gok('#E4EBD2','#FFF6DC')+yer('#8C6B4C')+L(26,(i,r)=>g(6+i*9,80,.36,A('by',4,'<path d="M0 0C-5-20-8-28-10-38M0 0C2-20 4-32 8-42M0 0V-36" stroke="'+Y[i%3]+'" stroke-width="6" fill="none" stroke-linecap="round"/>',-2.6+r)))+g(120,16,1,A('sp',1.4,'<path d="M-16-10H16L11 10H-11Z" fill="#AE8652"/>'))+L(12,(i,r)=>A('th',1.5,'<ellipse cx="'+(72+r*100)+'" cy="28" rx="2" ry="3" fill="#6B4A33"/>',-i*.125)),
- gok('#F3E2C4','#fff')+yer('#7A5638')+[52,120,188].map((x,i)=>g(x,77,i==1?1.25:.95,A('by',4.6,'<path d="M0 0V-26" stroke="#6B4A33" stroke-width="5" stroke-linecap="round"/><circle cy="-38" r="15" fill="'+T[i]+'"/><circle cx="-10" cy="-30" r="10" fill="'+T[(i+1)%3]+'"/><circle cx="10" cy="-30" r="10" fill="'+T[(i+2)%3]+'"/>',-3+i*.4))).join(''),
- gok('#E9DCC8','#fff')+yer('#8FA65A')+g(40,77,1.35,A('sl',3,dal))+L(14,(i,r)=>A('yd',3.2+r,yap(6+r*220,0,T[i%3]),-i*.47))+L(9,i=>yap(150+i*8,74-(i%3)*4,T[i%3]))+g(150,78,1,A('tr',2,'<path d="M0 0L30-66" stroke="#AE8652" stroke-width="4" stroke-linecap="round"/><path d="M-14 0H12M-13 0v7M-6 0v7M1 0v7M8 0v7" stroke="#1E3E3F" stroke-width="3" stroke-linecap="round"/>')),
- gok('#C3D5E2','#fff')+yer('#F4F9FC')+'<path d="M96 78V44H132V54" stroke="#93A3A6" stroke-width="9" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M114 44V34" stroke="#93A3A6" stroke-width="5"/>'+g(114,32,1,A('vn',2.6,'<path d="M-13 0H13" stroke="#C9502B" stroke-width="7" stroke-linecap="round"/>'))+'<path d="M128 60l4 14l4-14Z" fill="#E6F6FF"/>'+damla(132,58,1,2.6)+kar(18)];
-const tk=document.querySelector('#takvim .tk'),li=[...tk.children];
-li.forEach((x,i)=>x.insertAdjacentHTML('afterbegin','<svg class="ms" viewBox="0 0 240 92" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+S[i]+'</svg>'));
+/* v2.2: bakım takvimi kart geçişi (görseller: js/takvim-foto.js) */
+{const tk=document.querySelector('#takvim .tk'),li=[...tk.children];
 const m=new Date().getMonth(),tek=matchMedia('(max-width:700px)'),sec=i=>li.forEach((x,j)=>x.classList.toggle('akt',j===i)),sy=document.getElementById('tkS');
 const orta=()=>{if(!tek.matches)return;const c=tk.scrollLeft+tk.clientWidth/2;let b=0,e=1e9;li.forEach((x,i)=>{const f=Math.abs(x.offsetLeft+x.offsetWidth/2-c);if(f<e){e=f;b=i}});sec(b);sy.textContent=li[b].querySelector('b').textContent+' · '+(b+1)+' / 12'};
 const git=(i,b)=>{const x=li[(i+12)%12];tk.scrollTo({left:x.offsetLeft+x.offsetWidth/2-tk.clientWidth/2,behavior:b?'smooth':'auto'})};
@@ -1100,7 +1043,7 @@ let z=0;tk.addEventListener('scroll',()=>{if(!z)z=requestAnimationFrame(()=>{z=0
 document.querySelectorAll('#takvim [data-ay-git]').forEach(b=>b.onclick=()=>git(li.findIndex(x=>x.classList.contains('akt'))+ +b.dataset.ayGit,true));
 const kur=()=>{if(tek.matches){git(m,false);orta()}else sec(m)};kur();addEventListener('load',kur);tek.addEventListener('change',kur);
 li.forEach((x,i)=>x.addEventListener('pointerdown',()=>{if(!tek.matches)sec(i)}));
-if('IntersectionObserver' in window)new IntersectionObserver(e=>{tk.classList.toggle('uyu',!e[0].isIntersecting);if(tek.matches)li.forEach(x=>x.classList.toggle('oyn',e[0].isIntersecting))}).observe(tk)}
+}
 /* v2.3: süreç adımı sahneleri */
 {const ol=document.querySelector('#surec .steps'),li=[...ol.children],c=(k,d,h)=>'<g class="'+k+'" style="--g:'+d+'s">'+h+'</g>',z=(d,w,t)=>'<path class="yz" pathLength="1" d="'+d+'" stroke-width="'+(w||2.4)+'" style="--g:'+t+'s"/>',
 tik=(x,y,t)=>c('pp',t,'<circle cx="'+x+'" cy="'+y+'" r="7" fill="#2F8F6A" stroke="none"/><path d="M'+(x-3.4)+' '+y+'l2.6 2.8l4.6-5.4" stroke="#fff" stroke-width="2"/>');
@@ -1116,10 +1059,6 @@ if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduc
  new IntersectionObserver(e=>{gor=e[0].isIntersecting;if(!gor){dur();sec(-1)}else basla()},{threshold:.3}).observe(ol);
  li.forEach((x,i)=>{x.addEventListener('pointerenter',e=>{if(e.pointerType!=='mouse')return;fare=true;dur();if(a!==i)sec(i)});new IntersectionObserver(e=>{if(!yan()&&e[0].isIntersecting)sec(i)},{rootMargin:'-46% 0px -46% 0px'}).observe(x)});
  ol.addEventListener('pointerleave',()=>{if(fare){fare=false;basla()}})}}
-/* v2.4: aydan fışkıran parçacıklar */
-{const F=[['❄','❅','❆'],['✂','🌿','🥀'],['🌱','🌱','💧'],['🌸','🌼','🦋'],['💧','🌿','🌷'],['☀️','💧','🌿'],['☀️','🌾','🌾'],['🌻','🍂','☀️'],['🌾','🌱','🍃'],['🍁','🌳','🍂'],['🍂','🍁','🍂'],['❄','❅','💧']];
-document.querySelectorAll('#takvim .tk>li').forEach((x,i)=>{let h='';for(let k=0;k<14;k++){const a=k/14*360+(k%2)*9,r=a*Math.PI/180,u=(k%3)*16;h+='<i style="--x:'+(Math.cos(r)*(150+u)).toFixed(0)+'px;--y:'+(Math.sin(r)*(132+u)).toFixed(0)+'px;--t:'+(k*.07).toFixed(2)+'s;--q:'+(18+(k%4)*5)+'px;--w:'+((k%2?1:-1)*(60+k*12))+'deg">'+F[i][k%3]+'</i>'}
- x.insertAdjacentHTML('afterbegin','<span class="fs" aria-hidden="true">'+h+'</span><em class="no" aria-hidden="true">'+String(i+1).padStart(2,'0')+'</em>')})}
 const kv=document.getElementById('kvkk');
 document.getElementById('kvkkac').addEventListener('click',e=>{e.preventDefault();kv.showModal()});
 kv.addEventListener('click',e=>{if(e.target===kv||e.target.dataset.kapat!==undefined)kv.close()});
@@ -1136,8 +1075,9 @@ document.getElementById('kunyeac').addEventListener('click',e=>{e.preventDefault
 kn.addEventListener('click',e=>{if(e.target===kn||e.target.closest('[data-kapat]'))kn.close()});
 }
 </script>
-<script src="js/bahcem.js?v=2.8" defer></script>
-<script src="js/canli-foto.js?v=2.7" defer></script>
-<script src="js/arka-plan.js?v=2.7" defer></script>
+<script src="js/takvim-foto.js?v=3.0" defer></script>
+<script src="js/bahcem.js?v=3.0" defer></script>
+<script src="js/canli-foto.js?v=3.0" defer></script>
+<script src="js/arka-plan.js?v=3.0" defer></script>
 </body>
 </html>
