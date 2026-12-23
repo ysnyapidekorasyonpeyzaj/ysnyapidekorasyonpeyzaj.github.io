@@ -2,6 +2,11 @@
 
 Her sürümün kayıt (commit) numarası yazılıdır. Eski bir sürüme bakmak için: depo sayfası → "Commits" → numaraya tıklayın.
 
+## v2.1 — 23.12.2026
+- Bitki kataloğu hilal biçiminde: üzerine gelinen bitki büyüyüp çiçek açar, ortada büyük fotoğrafı ve adı görünür
+- Peyzaj kartlarında animasyon: tasarımda plan çizimi, uygulamada filizlenen çiçekler, bakımda çimen ve sulama (telefonda kart ekrana gelince)
+- Arama görünürlüğü: başlık, açıklama, ana başlık ve SSS'ye Kahramanmaraş eklendi
+
 ## v2.0 — 23.12.2026
 - Çiçek animasyonu: çiçek açılıyor, ardından bitkinin gerçek fotoğrafı büyüyerek geri geliyor; çizimler daha büyük
 - Hata düzeltmesi: animasyondan sonra balonlardaki fotoğrafın beyaz kalması
