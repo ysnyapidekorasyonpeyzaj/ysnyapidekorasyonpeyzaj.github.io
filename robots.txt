@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /alternatif.html
 
 Sitemap: https://ysnyapidekorasyonpeyzaj.github.io/sitemap.xml

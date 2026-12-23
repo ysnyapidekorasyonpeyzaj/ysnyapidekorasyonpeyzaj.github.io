@@ -21,7 +21,7 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
 <script>
 const U={"ana":"photo-1623358519330-00f61d89396b","galeri-1":"photo-1599685315640-9ceab2f58148","galeri-2":"photo-1642541744624-7a2a89545a32","galeri-3":"photo-1704040686428-7534b262d0d8","galeri-4":"photo-1768321903410-54961e343b71","galeri-5":"photo-1565145211217-d0f630de0004","galeri-6":"photo-1562259949-e8e7689d7828","alci":"photo-1578500339042-8059dc18b911","alcipan":"photo-1768321902841-aafb906dc0a4","asma-tavan":"photo-1776653095063-895a05001818","ic-cephe":"photo-1597218868981-1b68e15f0065","mantolama":"photo-1756706718604-ef4af3970e33","boya-tadilat":"photo-1789841417999-67a24a247c90"};
-function fb(i){i.onerror=null;const k=i.getAttribute('src').replace(/^.*\//,'').replace(/\.jpg$/,'');if(U[k])i.src='https://images.unsplash.com/'+U[k]+'?w=1400&q=75&auto=format&fit=crop'}
+function fb(i){i.onerror=null;i.style.visibility='hidden'}
 </script>
 <style>
 :root{--fd:"Fraunces",Georgia,serif;--fs:"DM Sans",system-ui,-apple-system,sans-serif;color-scheme:light;--bg:#F6F1E7;--alt:#EFE7D8;--card:#FFFDF8;--ink:#3A2A1C;--soft:#6E6253;--line:#E2D7C3;--green:#1F7A7A;--green2:#2F8F6A;--dark:#1E3E3F;--gold:#A9773F;--accent:#1F7A7A}
@@ -52,8 +52,8 @@ img{max-width:100%;display:block}
 .fa{display:flex;flex-wrap:wrap;gap:10px}.fa .btn{flex:1 1 180px;display:inline-flex;align-items:center;justify-content:center;text-align:center;font-family:inherit;white-space:nowrap;border:0;cursor:pointer}.fa .btn:disabled{opacity:.6}
 .fd{margin:0;min-height:20px;font-size:14px;font-weight:600;color:var(--soft)}.fd.ok{color:var(--green2)}.fd.err{color:#B03A2E}
 form .note a{color:var(--green);text-decoration:underline}
-.kv,.hbm{border:0;padding:0;border-radius:14px;background:var(--card);color:var(--ink);max-width:min(560px,92vw);box-shadow:0 20px 60px rgba(0,0,0,.25)}
-.kv::backdrop,.hbm::backdrop{background:rgba(20,30,30,.55)}
+.kv{border:0;padding:0;border-radius:14px;background:var(--card);color:var(--ink);max-width:min(560px,92vw);box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.kv::backdrop{background:rgba(20,30,30,.55)}
 .kv-i{padding:28px 26px 20px;max-height:80vh;overflow:auto;position:relative}.kv-i h3{margin:0 28px 12px 0;font-size:20px}.kv-i p{font-size:14px;line-height:1.6;margin:0 0 10px}.kv-i a{color:var(--green)}
 .kv-x{position:absolute;top:10px;right:12px;width:34px;height:34px;border:0;border-radius:50%;background:var(--alt);color:var(--ink);font-size:22px;line-height:1;cursor:pointer;z-index:2}
 .hb{position:fixed;right:18px;bottom:18px;z-index:40;display:flex;align-items:center;gap:8px;border:0;background:var(--card);color:var(--dark);padding:5px 14px 5px 5px;border-radius:40px;box-shadow:0 8px 24px rgba(0,0,0,.18);cursor:pointer;font:700 13px var(--fs)}
@@ -61,7 +61,7 @@ form .note a{color:var(--green);text-decoration:underline}
 .hb-r img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:2px solid var(--card)}
 .hb-r svg,.hb-ft svg{display:none}.hb.yok .hb-r img,.hb-ft.yok img{display:none}
 .hb.yok .hb-r svg{display:block;width:100%;height:100%;padding:9px;border-radius:50%;background:var(--card);color:var(--green2)}
-.hbm{width:min(420px,92vw)}.hb-k{position:relative}
+.hb-k{position:relative}
 .hb-ft{aspect-ratio:4/3;background:linear-gradient(135deg,#DCE9DD,#EFE7D8);display:grid;place-items:center}.hb-ft img{width:100%;height:100%;object-fit:cover}
 .hb-ft.yok svg{display:block;width:72px;height:72px;color:var(--green2)}
 .hb-ic{padding:18px 22px 16px}.hb-hf{color:var(--gold);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:11px}
@@ -384,8 +384,8 @@ header.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--b
   <div class="c"><span class="kicker">Öncesi ve sonrası</span><h2>Bir bahçe nasıl dönüşür?</h2><p class="lead">Ortadaki çizgiyi sağa sola kaydırarak alanın uygulama öncesi ve sonrası hâlini karşılaştırın.</p></div>
   <div class="ba-sec" id="basec" role="tablist" aria-label="Projeler"></div>
   <figure class="ba" id="ba">
-   <img class="ba-s" id="baS" alt="Uygulama sonrası">
-   <img class="ba-o" id="baO" alt="Uygulama öncesi">
+   <img class="ba-s" id="baS" alt="Uygulama sonrası" loading="lazy" decoding="async" width="1600" height="1200">
+   <img class="ba-o" id="baO" alt="Uygulama öncesi" loading="lazy" decoding="async" width="1600" height="1200">
    <span class="ba-e ba-eo">Öncesi</span><span class="ba-e ba-es">Sonrası</span>
    <span class="ba-c" aria-hidden="true"><i>↔</i></span>
    <input type="range" id="baR" min="0" max="100" value="50" aria-label="Öncesi ve sonrası karşılaştırma kaydırıcısı">
@@ -667,7 +667,7 @@ galEski();
 function galYeni(list){
  const g=document.getElementById('gal');g.textContent='';
  list.forEach(it=>{const a=document.createElement('a');a.href='https://www.instagram.com/ysnyapidekorasyonpeyzaj/';a.target='_blank';a.rel='noopener noreferrer';
-  const im=document.createElement('img');im.src=it.image;im.alt=it.title||'';im.loading='lazy';im.onerror=()=>fb(im);
+  const im=document.createElement('img');im.loading='lazy';im.decoding='async';im.src=it.image;im.alt=it.title||'';im.onerror=()=>fb(im);
   const sp=document.createElement('span');sp.textContent=it.title||'';a.append(im,sp);g.append(a)});
 }
 const hb=document.getElementById('hb'),bv=document.getElementById('bv'),bvF=document.getElementById('bvF');let bit=[],bi=0,fi=0;
@@ -783,7 +783,7 @@ const blKey=p=>{if(p.bloom)return p.bloom;const m=String(p.thumb||(fotolar(p)[0]
 function bitkiSerit(){
  const bs=document.getElementById('bs');bs.textContent='';
  const mk=(lbl,src,i,cls)=>{const b=document.createElement('button');b.type='button';b.className='bs-b '+(cls||'');b.dataset.i=i;b.setAttribute('role','listitem');
-  const r=document.createElement('span');r.className='bs-r';if(src){const im=document.createElement('img');im.src=src;im.alt='';im.loading='lazy';im.onerror=()=>{im.remove();r.innerHTML=hb.querySelector('svg').outerHTML};r.append(im)}else r.textContent='Tümü';
+  const r=document.createElement('span');r.className='bs-r';if(src){const im=document.createElement('img');im.loading='lazy';im.decoding='async';im.src=src;im.alt='';im.onerror=()=>{im.remove();r.innerHTML=hb.querySelector('svg').outerHTML};r.append(im)}else r.textContent='Tümü';
   const t=document.createElement('span');t.className='bs-t';t.textContent=lbl;b.append(r,t);b.onclick=()=>bitkiAc(i);bs.append(b);if(!cls&&bit[i])blAttach(b,blKey(bit[i]))};
  mk('Tüm katalog','',0,'tum');
  bit.forEach((p,i)=>mk(p.name,p.thumb||(fotolar(p)[0]||{}).src,i));

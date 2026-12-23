@@ -2,6 +2,13 @@
 
 Her sürümün kayıt (commit) numarası yazılıdır. Eski bir sürüme bakmak için: depo sayfası → "Commits" → numaraya tıklayın.
 
+## v1.8 — 23.12.2026 (performans ve düzeltmeler)
+- Galeri ve bitki küçük resimleri artık gerçekten "ihtiyaç olunca" yükleniyor (açılışta ~1,2 MB daha az)
+- Öncesi/Sonrası görselleri ekrana gelince yükleniyor (~680 KB daha az)
+- Yatay logolar ve favicon küçültüldü (~150 KB daha az)
+- Yerel görsel yüklenemezse artık internetten stok fotoğraf gösterilmiyor (işletme adı altında başkasının fotoğrafı görünmesin)
+- robots.txt düzeltildi, site haritası tarihi güncellendi, kullanılmayan CSS silindi
+
 ## v1.7 — 23.12.2026
 - Bitki kataloğu balonlarında çiçek açma animasyonu: fareyle üzerine gelince / telefonda dokununca her bitkinin kendi çiçeği açılıyor (lavanta başak, gül katmanlı taç, zakkum ve yıldız yasemin fırıldak, oya ağacı kıvrımlı salkım, taflan beyaz salkım, biberiye mavi çiçek ve iğne yaprak, zeytin küçük krem çiçek kümesi). Gösterişli çiçeği olmayan bitkilerde dürüst alternatif: alev çalısında kırmızı genç yapraklar açılıyor, limon servide altın sarısı yapraklar parlıyor.
 - Hafif: kütüphane yok, ~2,6 KB; animasyon yalnızca ilk dokunuşta oluşturulur; "hareketi azalt" ayarında sadece yumuşak geçiş.
