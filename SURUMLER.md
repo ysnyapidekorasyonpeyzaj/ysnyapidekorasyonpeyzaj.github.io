@@ -2,6 +2,10 @@
 
 Her sürümün kayıt (commit) numarası yazılıdır. Eski bir sürüme bakmak için: depo sayfası → "Commits" → numaraya tıklayın.
 
+## v2.8 — 23.12.2026
+- "Bahçeme ne uyar?" sonucunda bitkinin üzerine gelince (telefonda dokununca) fotoğrafı büyür, genel → bahçede → yakından geçer, çevresine çiçek ve yaprak saçılır
+- 16 yeni bitkinin bilgileri hazır (NC State Extension, ASPCA); fotoğrafları eklenince testte kendiliğinden görünür
+
 ## v2.7 — 23.12.2026
 - 9 hizmet kartının tamamında (peyzaj + dekorasyon) anime animasyonu: fotoğraf fırça darbesiyle anime çizimine dönüyor ve canlanıyor (js/canli-foto.js, çizimler img/a/, maskeler img/m/)
 - Bölümlere konusuna uygun hareketli arka planlar (js/arka-plan.js, js/arka-plan.css)

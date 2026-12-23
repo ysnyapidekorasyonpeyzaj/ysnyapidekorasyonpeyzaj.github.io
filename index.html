@@ -353,7 +353,7 @@ form .note a{color:var(--green);text-decoration:underline}
 @media(max-width:700px){.tk{padding-block:46px 50px;margin-top:0}.tk .no{height:140px}.tk li.akt{transform:scale(1.07)}}
 @media(prefers-reduced-motion:reduce){.tk .fs{display:none}.tk li .ms{clip-path:none}}
 </style>
-<link rel="stylesheet" href="js/bahcem.css">
+<link rel="stylesheet" href="js/bahcem.css?v=2.8">
 <link rel="stylesheet" href="js/arka-plan.css?v=2.7">
 </head>
 <body>
@@ -978,6 +978,7 @@ function aySec(i){ayS=i;const p=bit[i],im=document.getElementById('ayI'),src=(fo
  document.getElementById('ayR').setAttribute('aria-label',(p.name||'Bitki')+' fotoğraflarını aç');
  if(src&&im.getAttribute('src')!==src){im.src=src;im.classList.remove('gel');void im.offsetWidth;im.classList.add('gel')}
  document.querySelectorAll('#bs .bs-b').forEach((b,j)=>b.classList.toggle('sec',j===i))}
+window.bitkiFoto=g=>{const p=bit.find(p=>String(p.thumb||'').includes('bitki-'+g+'-'));return p?fotolar(p).map(f=>f.src).filter(Boolean):null};
 window.bitkiAcAd=g=>{const i=bit.findIndex(p=>String(p.thumb||'').includes('bitki-'+g+'-'));if(i>=0)bitkiAc(i)};
 function bitkiSerit(){
  const bs=document.getElementById('bs'),n=bit.length,ac=260,adim=n>1?ac/(n-1):0;bs.textContent='';let oto=true;
@@ -1135,7 +1136,7 @@ document.getElementById('kunyeac').addEventListener('click',e=>{e.preventDefault
 kn.addEventListener('click',e=>{if(e.target===kn||e.target.closest('[data-kapat]'))kn.close()});
 }
 </script>
-<script src="js/bahcem.js" defer></script>
+<script src="js/bahcem.js?v=2.8" defer></script>
 <script src="js/canli-foto.js?v=2.7" defer></script>
 <script src="js/arka-plan.js?v=2.7" defer></script>
 </body>
