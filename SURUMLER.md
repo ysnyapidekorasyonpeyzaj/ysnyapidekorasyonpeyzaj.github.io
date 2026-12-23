@@ -2,6 +2,10 @@
 
 Her sürümün kayıt (commit) numarası yazılıdır. Eski bir sürüme bakmak için: depo sayfası → "Commits" → numaraya tıklayın.
 
+## v1.7 — 23.12.2026
+- Bitki kataloğu balonlarında çiçek açma animasyonu: fareyle üzerine gelince / telefonda dokununca her bitkinin kendi çiçeği açılıyor (lavanta başak, gül katmanlı taç, zakkum ve yıldız yasemin fırıldak, oya ağacı kıvrımlı salkım, taflan beyaz salkım, biberiye mavi çiçek ve iğne yaprak, zeytin küçük krem çiçek kümesi). Gösterişli çiçeği olmayan bitkilerde dürüst alternatif: alev çalısında kırmızı genç yapraklar açılıyor, limon servide altın sarısı yapraklar parlıyor.
+- Hafif: kütüphane yok, ~2,6 KB; animasyon yalnızca ilk dokunuşta oluşturulur; "hareketi azalt" ayarında sadece yumuşak geçiş.
+
 ## v1.6 — 23.12.2026
 - Fon müziği (audio/fon-muzigi.mp3, 60 sn kesintisiz döngü): kendiliğinden çalmaz; sol alttaki "Müzik" düğmesiyle yumuşak açılır/kapanır (ses %40), sekme arka plana geçince durur. Dosya yalnızca düğmeye basılınca yüklenir.
 - Search Console doğrulama etiketi

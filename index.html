@@ -174,6 +174,16 @@ form .note a{color:var(--green);text-decoration:underline}
 .muz:focus-visible{outline:3px solid var(--green2);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){.muz-c i{animation:none}}
 @media(max-width:600px){.muz{left:12px;bottom:14px;width:46px;padding:0;justify-content:center}.muz-t{display:none}}
+.bs-r{position:relative}
+/* ---- bloom (copy from here) ---- */
+.bl{position:absolute;inset:3px;width:calc(100% - 6px);height:calc(100% - 6px);border-radius:50%;pointer-events:none;overflow:visible}
+.bl .bg{opacity:0;transition:opacity .3s}
+.bl .p{transform:rotate(calc(var(--r,0deg) - 60deg)) scale(0);opacity:0;transition:transform .55s cubic-bezier(.3,1.5,.5,1) var(--d,0ms),opacity .25s var(--d,0ms)}
+.bs-b:hover .bl .bg,.bs-b:focus-visible .bl .bg,.bs-b.bloom .bl .bg{opacity:.9}
+.bs-b:hover .bl .p,.bs-b:focus-visible .bl .p,.bs-b.bloom .bl .p{transform:rotate(var(--r,0deg)) scale(1);opacity:1}
+.bs-b:hover .bl .sh,.bs-b.bloom .bl .sh{animation:blSh 1.6s ease-in-out .7s infinite alternate}
+@keyframes blSh{to{opacity:.55}}
+@media(prefers-reduced-motion:reduce){.bl .p{transform:rotate(var(--r,0deg)) scale(1)!important;transition:opacity .2s!important}.bl .sh{animation:none!important}}
 </style>
 </head>
 <body>
@@ -698,11 +708,83 @@ function hbKur(p){
  const sec=document.getElementById('bitkiler'),iletisim=document.getElementById('iletisim');
  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{const gizle=es.some(e=>e.isIntersecting);hb.classList.toggle('sakla',gizle);if(gizle)t.hidden=true},{threshold:.25});[sec,iletisim].forEach(x=>x&&io.observe(x))}
 }
+/* ---- bloom JS (copy from here) ---- */
+const BL_P={ // petal shapes, pointing up from origin
+ round:'M0 0C-9-6-11-22 0-30C11-22 9-6 0 0Z',
+ point:'M0 0C-8-8-8-22 0-32C8-22 8-8 0 0Z',
+ pin:'M0 0C-7-10-3-26 14-31C13-17 8-6 0 0Z',
+ frill:'M0 0V-10C-8-12-10-20-6-25C-3-21-2-27 0-23C2-27 3-21 6-25C10-20 8-12 0-10Z',
+ leaf:'M0 0C-10-10-10-30 0-40C10-30 10-10 0 0Z',
+ needle:'M0 0C-2-8-2-22 0-30C2-22 2-8 0 0Z',
+ sprig:'M0 0C-6-8-9-14-6-20C-9-24-5-30 0-36C5-30 9-24 6-20C9-14 6-8 0 0Z'
+};
+const BL_CFG={
+ lavanta:{f:'spike',n:4,p:'round',c:['#8E6BBF','#B39DDB'],k:'#6A4C9C',st:'#7A8F6A',rows:7},
+ zeytin:{f:'cluster',n:4,p:'round',c:['#F4EFD6'],k:'#D8C76A',o:'#B8AE7A',lv:['#7D8F69','#A9B59A'],at:[[-14,-8,.32],[0,-16,.36],[14,-6,.32],[-4,2,.3],[10,10,.28],[-14,10,.26]]},
+ biberiye:{f:'spike',n:2,p:'point',c:['#8FB3E0'],k:'#5B7FB8',st:'#5F7A55',rows:6,nd:'#4F6B48',fs:.36},
+ oya:{f:'cluster',n:6,p:'frill',c:['#D6457E','#E77AA6'],k:'#F2C94C',at:[[0,-24,.5],[-17,-8,.56],[17,-8,.56],[0,6,.6],[-19,18,.48],[19,18,.48]]},
+ alev:{f:'leaves',n:7,c:['#C0242C','#8E1B20','#5C7A3A'],k:'#F4EFE6'},
+ zakkum:{f:'cluster',n:5,p:'pin',c:['#E36A98','#F29BBB'],k:'#B03A6A',at:[[0,-10,.85],[-22,14,.6],[22,14,.6]]},
+ limonservi:{f:'leaves',n:9,sprig:1,c:['#D9DF4E','#B8C72E','#EEF07A']},
+ taflan:{f:'raceme',n:5,p:'round',c:['#FFFFFF'],k:'#E9DFA0',o:'#9AA88A',st:'#3F6B3A',rows:6,lv:['#2F5A2C']},
+ gul:{f:'rose',n:5,p:'round',c:['#C8203A','#E0485E','#9E1530'],k:'#F2C94C'},
+ yasemin:{f:'cluster',n:5,p:'pin',c:['#FFFFFF','#F3F1E6'],k:'#F2E6A8',o:'#9AA88A',at:[[0,-12,.62],[-18,8,.55],[18,8,.55],[0,22,.45]]}
+};
+function blBuild(cfg){
+ const NS='http://www.w3.org/2000/svg',svg=document.createElementNS(NS,'svg');
+ svg.setAttribute('viewBox','-50 -50 100 100');svg.setAttribute('class','bl');svg.setAttribute('aria-hidden','true');
+ let h='<circle class="bg" r="50" fill="var(--card)"/>',d=0;
+ const o=cfg.o?` stroke="${cfg.o}" stroke-width="1.2"`:'';
+ const P=(path,fill,r,del,extra)=>`<path class="p ${extra||''}" d="${path}" fill="${fill}"${o} style="--r:${r}deg;--d:${del}ms"/>`;
+ const flower=(x,y,s,n,shape,cols,k,del,rot)=>{ // one radial flower
+  let g=`<g transform="translate(${x} ${y}) scale(${s})">`;
+  for(let i=0;i<n;i++)g+=P(BL_P[shape],cols[i%cols.length],(rot||0)+i*360/n,del+i*35);
+  if(k)g+=`<circle class="p" r="5" fill="${k}" style="--d:${del+n*35}ms"/>`;
+  return g+'</g>';
+ };
+ const stem=(c)=>`<path class="p" d="M0 44V-40" stroke="${c}" stroke-width="2.5" fill="none" style="--r:0deg;--d:0ms"/>`;
+ const f=cfg.f;
+ if(f==='radial')h+=flower(0,0,1.3,cfg.n,cfg.p,cfg.c,cfg.k,0);
+ else if(f==='rose'){ // 3 offset rings of 5 petals
+  [[1.45,0,cfg.c[0]],[1.05,36,cfg.c[1]],[.65,0,cfg.c[2]]].forEach((l,j)=>h+=flower(0,0,l[0],5,cfg.p,[l[2]],j==2?cfg.k:0,j*180,l[1]));
+ }else if(f==='cluster'){
+  if(cfg.lv)for(let i=0;i<5;i++)h+=`<g transform="translate(0 6) scale(.9)">${P(BL_P.leaf,cfg.lv[i%2],-80+i*40,0)}</g>`;
+  cfg.at.forEach((a,j)=>h+=flower(a[0],a[1],a[2],cfg.n,cfg.p,cfg.c,cfg.k,120+j*90,j*17));
+ }else if(f==='spike'||f==='raceme'){ // florets climb the stem bottom->top
+  h+=stem(cfg.st);
+  if(cfg.lv)for(let i=0;i<4;i++)h+=`<g transform="translate(0 40) scale(.8)">${P(BL_P.leaf,cfg.lv[0],[-70,-35,35,70][i],0)}</g>`;
+  for(let i=0;i<cfg.rows;i++){
+   const y=34-i*12,w=f==='raceme'?14-i:7-i*.5,s=cfg.fs||(f==='raceme'?.32:.26-i*.012),del=100+i*90;
+   if(cfg.nd)h+=`<g transform="translate(0 ${y+4})">${P(BL_P.needle,cfg.nd,-60,del)}${P(BL_P.needle,cfg.nd,60,del)}</g>`;
+   h+=flower(-w,y,s,cfg.n,cfg.p,cfg.c,cfg.k,del,30)+flower(w,y-4,s,cfg.n,cfg.p,cfg.c,cfg.k,del+40,-30);
+   if(f==='spike'&&!cfg.nd)h+=flower(0,y-7,s,cfg.n,cfg.p,cfg.c,cfg.k,del+60);
+  }
+ }else if(f==='leaves'){ // honest foliage: unfurling fan from the base
+  const n=cfg.n;
+  h+=`<g transform="translate(0 38)">`;
+  for(let i=0;i<n;i++){
+   const r=-75+i*150/(n-1),sc=cfg.sprig?1.6:1.5;
+   h+=`<g transform="scale(${sc - Math.abs(r)/250})">${P(cfg.sprig?BL_P.sprig:BL_P.leaf,cfg.c[i%2],r,i*60,cfg.sprig?'sh':'')}</g>`;
+  }
+  if(!cfg.sprig)h+=`<g transform="translate(0 -46) scale(.3)">${flower(0,0,1,5,'round',[cfg.k],0,n*60)}</g>`;
+  h+='</g>';
+ }
+ svg.innerHTML=h;return svg;
+}
+function blAttach(btn,key){ // lazy: build on first interaction
+ const cfg=BL_CFG[key];if(!cfg)return;
+ const ring=btn.querySelector('.bs-r'),add=()=>{if(!ring.querySelector('.bl'))ring.append(blBuild(cfg))};
+ btn.addEventListener('pointerenter',add);btn.addEventListener('focus',add);
+ btn.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;add();
+  requestAnimationFrame(()=>{btn.classList.add('bloom');clearTimeout(btn._bt);btn._bt=setTimeout(()=>btn.classList.remove('bloom'),1800)})});
+}
+const BL_SLUG={'lavanta':'lavanta','zeytin':'zeytin','biberiye':'biberiye','oya-agaci':'oya','alev-calisi':'alev','zakkum':'zakkum','limon-servi':'limonservi','taflan':'taflan','gul':'gul','yildiz-yasemin':'yasemin'};
+const blKey=p=>{if(p.bloom)return p.bloom;const m=String(p.thumb||(fotolar(p)[0]||{}).src||'').match(/bitki-(.+?)-\d/);return m?BL_SLUG[m[1]]:null};
 function bitkiSerit(){
  const bs=document.getElementById('bs');bs.textContent='';
  const mk=(lbl,src,i,cls)=>{const b=document.createElement('button');b.type='button';b.className='bs-b '+(cls||'');b.dataset.i=i;b.setAttribute('role','listitem');
   const r=document.createElement('span');r.className='bs-r';if(src){const im=document.createElement('img');im.src=src;im.alt='';im.loading='lazy';im.onerror=()=>{im.remove();r.innerHTML=hb.querySelector('svg').outerHTML};r.append(im)}else r.textContent='Tümü';
-  const t=document.createElement('span');t.className='bs-t';t.textContent=lbl;b.append(r,t);b.onclick=()=>bitkiAc(i);bs.append(b)};
+  const t=document.createElement('span');t.className='bs-t';t.textContent=lbl;b.append(r,t);b.onclick=()=>bitkiAc(i);bs.append(b);if(!cls&&bit[i])blAttach(b,blKey(bit[i]))};
  mk('Tüm katalog','',0,'tum');
  bit.forEach((p,i)=>mk(p.name,p.thumb||(fotolar(p)[0]||{}).src,i));
  document.getElementById('bsO').onclick=()=>bs.scrollBy({left:bs.clientWidth*.8,behavior:'smooth'});
