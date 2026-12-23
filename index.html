@@ -350,7 +350,24 @@ form .note a{color:var(--green);text-decoration:underline}
 @keyframes psD{0%{opacity:1;transform:none}80%{opacity:1}100%{opacity:0;transform:translateY(32px)}}
 @media(max-width:560px){.ps{max-width:300px;margin-inline:auto}}
 @media(prefers-reduced-motion:reduce){.ps *,.pc{animation:none!important}.steps li{transition:none}}
+
+/* v2.4: ay kartı büyür, sahne açılır, parçacıklar çıkar */
+.tk li{overflow:visible;isolation:isolate}
+.tk li .ms{border-radius:9px 9px 0 0;clip-path:circle(0 at 50% 60%);transition:clip-path .7s cubic-bezier(.3,.8,.3,1)}
+.tk li.akt .ms,.tk li:hover .ms{clip-path:circle(75% at 50% 60%)}
+.tk .no{position:absolute;left:0;right:0;top:0;height:104px;z-index:-1;border-radius:9px 9px 0 0;display:grid;place-items:center;font:700 58px var(--fd);font-style:normal;color:#C9A56A;background:linear-gradient(135deg,#F3E9D3,#E3EBD9)}
+.tk .fs{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none;z-index:4}
+.tk .fs i{position:absolute;font-style:normal;font-size:var(--q);line-height:1;color:#7FB6D6;opacity:0;margin:-12px}
+.tk li:hover .fs i,.tk li.akt.oyn .fs i{animation:fsC 2.4s cubic-bezier(.15,.7,.4,1) var(--t) infinite}
+@keyframes fsC{0%{transform:translate(0,0) scale(.2);opacity:0}18%{opacity:1}65%{opacity:1}100%{transform:translate(var(--x),var(--y)) scale(1.15) rotate(var(--w));opacity:0}}
+@media(min-width:701px){.tk li:hover{transform:scale(1.32);z-index:6}
+.tk li:nth-child(4n+1):hover{transform-origin:0 50%}.tk li:nth-child(4n):hover{transform-origin:100% 50%}
+.tk li.akt:not(:hover) .ms{clip-path:circle(75% at 50% 60%)}}
+@media(min-width:701px) and (max-width:980px){.tk li:nth-child(odd):hover{transform-origin:0 50%}.tk li:nth-child(even):hover{transform-origin:100% 50%}}
+@media(max-width:700px){.tk{padding-block:46px 50px;margin-top:0}.tk .no{height:140px}.tk li.akt{transform:scale(1.07)}}
+@media(prefers-reduced-motion:reduce){.tk .fs{display:none}.tk li .ms{clip-path:none}}
 </style>
+<link rel="stylesheet" href="js/bahcem.css">
 </head>
 <body>
 
@@ -597,12 +614,18 @@ header.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--b
 <section class="sec gunes" id="bitkiler" hidden>
  <div class="isik" aria-hidden="true"><i class="g1"></i><i class="g2"></i><i class="g3"></i><i class="g4"></i><svg class="d1" viewBox="-20 -80 460 330" fill="currentColor"><path d="M0 0C90 40 190 60 330 150" fill="none" stroke="currentColor" stroke-width="7"/><path transform="translate(25 5) rotate(-23)" d="M0 0C24 -19 60 -19 80 0C60 19 24 19 0 0Z"/><path transform="translate(51 12) rotate(64)" d="M0 0C22 -19 55 -19 73 0C55 19 22 19 0 0Z"/><path transform="translate(76 21) rotate(-31)" d="M0 0C25 -19 62 -19 82 0C62 19 25 19 0 0Z"/><path transform="translate(102 31) rotate(62)" d="M0 0C24 -15 61 -15 81 0C61 15 24 15 0 0Z"/><path transform="translate(127 41) rotate(-45)" d="M0 0C26 -18 66 -18 88 0C66 18 26 18 0 0Z"/><path transform="translate(152 53) rotate(68)" d="M0 0C24 -16 59 -16 79 0C59 16 24 16 0 0Z"/><path transform="translate(178 65) rotate(-22)" d="M0 0C25 -18 63 -18 84 0C63 18 25 18 0 0Z"/><path transform="translate(203 78) rotate(77)" d="M0 0C26 -19 66 -19 88 0C66 19 26 19 0 0Z"/><path transform="translate(228 91) rotate(-31)" d="M0 0C22 -20 56 -20 74 0C56 20 22 20 0 0Z"/><path transform="translate(254 105) rotate(87)" d="M0 0C20 -16 50 -16 66 0C50 16 20 16 0 0Z"/><path transform="translate(279 120) rotate(-36)" d="M0 0C20 -21 50 -21 66 0C50 21 20 21 0 0Z"/><path transform="translate(305 135) rotate(89)" d="M0 0C23 -18 58 -18 78 0C58 18 23 18 0 0Z"/><path transform="translate(330 150) rotate(-39)" d="M0 0C19 -20 46 -20 62 0C46 20 19 20 0 0Z"/></svg><svg class="d2" viewBox="-20 -80 460 330" fill="currentColor"><path d="M0 0C90 40 190 60 330 150" fill="none" stroke="currentColor" stroke-width="7"/><path transform="translate(28 5) rotate(-23)" d="M0 0C22 -18 55 -18 73 0C55 18 22 18 0 0Z"/><path transform="translate(55 13) rotate(64)" d="M0 0C20 -20 51 -20 68 0C51 20 20 20 0 0Z"/><path transform="translate(82 23) rotate(-17)" d="M0 0C19 -16 48 -16 64 0C48 16 19 16 0 0Z"/><path transform="translate(110 34) rotate(67)" d="M0 0C26 -19 65 -19 87 0C65 19 26 19 0 0Z"/><path transform="translate(138 46) rotate(-22)" d="M0 0C22 -20 56 -20 74 0C56 20 22 20 0 0Z"/><path transform="translate(165 59) rotate(60)" d="M0 0C23 -18 57 -18 76 0C57 18 23 18 0 0Z"/><path transform="translate(192 72) rotate(-30)" d="M0 0C22 -18 56 -18 74 0C56 18 22 18 0 0Z"/><path transform="translate(220 87) rotate(78)" d="M0 0C20 -21 51 -21 68 0C51 21 20 21 0 0Z"/><path transform="translate(248 102) rotate(-28)" d="M0 0C19 -18 48 -18 64 0C48 18 19 18 0 0Z"/><path transform="translate(275 117) rotate(67)" d="M0 0C26 -15 64 -15 86 0C64 15 26 15 0 0Z"/><path transform="translate(302 133) rotate(-38)" d="M0 0C21 -19 52 -19 70 0C52 19 21 19 0 0Z"/><path transform="translate(330 150) rotate(73)" d="M0 0C23 -18 58 -18 77 0C58 18 23 18 0 0Z"/></svg></div>
  <div class="wrap">
-  <div class="c"><span class="kicker">Haftanın bitkisi</span><h2>Bahçeniz için bitki kataloğu</h2><p class="lead">Her hafta bir bitki: nerede yetişir, ne kadar su ister, bahçede nasıl kullanılır. Hilaldeki bir bitkiye dokunun, çiçeğini açın.</p></div>
+  <div class="c"><span class="kicker">Haftanın bitkisi</span><h2>Bahçeniz için bitki kataloğu</h2><p class="lead">Her hafta bir bitki: nerede yetişir, ne kadar su ister, bahçede nasıl kullanılır. Hilaldeki bir bitkiye dokunun, çiçeğini açın.</p><p><a class="btn bp" href="#bahcem">Bana hangisi uyar?</a></p></div>
   <div class="ay">
    <svg class="ay-f" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="ayg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF6DC"/><stop offset="1" stop-color="#E9CF9C"/></linearGradient></defs><path d="M72.5 5.4A50 50 0 1 0 72.5 94.6A43 43 0 1 1 72.5 5.4Z" fill="url(#ayg)"/></svg>
    <div class="bs" id="bs" role="group" aria-label="Bitkiler"></div>
    <div class="ay-o"><button type="button" class="ay-r" id="ayR"><img id="ayI" alt=""></button><b id="ayA"></b><small id="ayB"></small><button type="button" class="ay-d" id="ayD">Fotoğrafları incele</button></div>
   </div>
+ </div>
+</section>
+<section class="sec" id="bahcem">
+ <div class="wrap">
+  <div class="c"><span class="kicker">Bitki testi</span><h2>Bahçeme ne uyar?</h2><p class="lead">Alanınızı ve isteklerinizi birkaç dokunuşla anlatın. Size uyan bitkileri, nedenleriyle birlikte görün.</p></div>
+  <div class="bn" aria-live="polite"></div>
  </div>
 </section>
 <section class="sec gunes" id="takvim">
@@ -898,7 +921,7 @@ function hbKur(p){
  if(!gor)setTimeout(()=>{if(!bv.open&&!document.querySelector('dialog[open]')&&!hb.classList.contains('sakla')&&scrollY<innerHeight*.5)t.hidden=false},3000);
  addEventListener('scroll',()=>{if(!t.hidden&&scrollY>innerHeight*.5)t.hidden=true},{passive:true});
  const sec=document.getElementById('bitkiler'),iletisim=document.getElementById('iletisim');
- if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{es.forEach(e=>e.target._gor=e.isIntersecting);const gizle=[sec,iletisim,document.getElementById('takvim')].some(x=>x&&x._gor);hb.classList.toggle('sakla',gizle);if(gizle)t.hidden=true},{threshold:.25});[sec,iletisim,document.getElementById('takvim')].forEach(x=>x&&io.observe(x))}
+ if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{es.forEach(e=>e.target._gor=e.isIntersecting);const gizle=[sec,iletisim,document.getElementById('takvim'),document.getElementById('bahcem')].some(x=>x&&x._gor);hb.classList.toggle('sakla',gizle);if(gizle)t.hidden=true},{threshold:.25});[sec,iletisim,document.getElementById('takvim'),document.getElementById('bahcem')].forEach(x=>x&&io.observe(x))}
 }
 /* ---- bloom JS (copy from here) ---- */
 const BL_P={ // petal shapes, pointing up from origin
@@ -981,6 +1004,7 @@ function aySec(i){ayS=i;const p=bit[i],im=document.getElementById('ayI'),src=(fo
  document.getElementById('ayR').setAttribute('aria-label',(p.name||'Bitki')+' fotoğraflarını aç');
  if(src&&im.getAttribute('src')!==src){im.src=src;im.classList.remove('gel');void im.offsetWidth;im.classList.add('gel')}
  document.querySelectorAll('#bs .bs-b').forEach((b,j)=>b.classList.toggle('sec',j===i))}
+window.bitkiAcAd=g=>{const i=bit.findIndex(p=>String(p.thumb||'').includes('bitki-'+g+'-'));if(i>=0)bitkiAc(i)};
 function bitkiSerit(){
  const bs=document.getElementById('bs'),n=bit.length,ac=260,adim=n>1?ac/(n-1):0;bs.textContent='';let oto=true;
  bit.forEach((p,i)=>{const d=n>1?50+i*adim:180,r=d*Math.PI/180,orta=1-Math.abs(d-180)/130;
@@ -1101,7 +1125,7 @@ let z=0;tk.addEventListener('scroll',()=>{if(!z)z=requestAnimationFrame(()=>{z=0
 document.querySelectorAll('#takvim [data-ay-git]').forEach(b=>b.onclick=()=>git(li.findIndex(x=>x.classList.contains('akt'))+ +b.dataset.ayGit,true));
 const kur=()=>{if(tek.matches){git(m,false);orta()}else sec(m)};kur();addEventListener('load',kur);tek.addEventListener('change',kur);
 li.forEach((x,i)=>x.addEventListener('pointerdown',()=>{if(!tek.matches)sec(i)}));
-if('IntersectionObserver' in window)new IntersectionObserver(e=>tk.classList.toggle('uyu',!e[0].isIntersecting)).observe(tk)}
+if('IntersectionObserver' in window)new IntersectionObserver(e=>{tk.classList.toggle('uyu',!e[0].isIntersecting);if(tek.matches)li.forEach(x=>x.classList.toggle('oyn',e[0].isIntersecting))}).observe(tk)}
 /* v2.3: süreç adımı sahneleri */
 {const ol=document.querySelector('#surec .steps'),li=[...ol.children],c=(k,d,h)=>'<g class="'+k+'" style="--g:'+d+'s">'+h+'</g>',z=(d,w,t)=>'<path class="yz" pathLength="1" d="'+d+'" stroke-width="'+(w||2.4)+'" style="--g:'+t+'s"/>',
 tik=(x,y,t)=>c('pp',t,'<circle cx="'+x+'" cy="'+y+'" r="7" fill="#2F8F6A" stroke="none"/><path d="M'+(x-3.4)+' '+y+'l2.6 2.8l4.6-5.4" stroke="#fff" stroke-width="2"/>');
@@ -1117,6 +1141,10 @@ if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduc
  new IntersectionObserver(e=>{gor=e[0].isIntersecting;if(!gor){dur();sec(-1)}else basla()},{threshold:.3}).observe(ol);
  li.forEach((x,i)=>{x.addEventListener('pointerenter',e=>{if(e.pointerType!=='mouse')return;fare=true;dur();if(a!==i)sec(i)});new IntersectionObserver(e=>{if(!yan()&&e[0].isIntersecting)sec(i)},{rootMargin:'-46% 0px -46% 0px'}).observe(x)});
  ol.addEventListener('pointerleave',()=>{if(fare){fare=false;basla()}})}}
+/* v2.4: aydan fışkıran parçacıklar */
+{const F=[['❄','❅','❆'],['✂','🌿','🥀'],['🌱','🌱','💧'],['🌸','🌼','🦋'],['💧','🌿','🌷'],['☀️','💧','🌿'],['☀️','🌾','🌾'],['🌻','🍂','☀️'],['🌾','🌱','🍃'],['🍁','🌳','🍂'],['🍂','🍁','🍂'],['❄','❅','💧']];
+document.querySelectorAll('#takvim .tk>li').forEach((x,i)=>{let h='';for(let k=0;k<14;k++){const a=k/14*360+(k%2)*9,r=a*Math.PI/180,u=(k%3)*16;h+='<i style="--x:'+(Math.cos(r)*(150+u)).toFixed(0)+'px;--y:'+(Math.sin(r)*(132+u)).toFixed(0)+'px;--t:'+(k*.07).toFixed(2)+'s;--q:'+(18+(k%4)*5)+'px;--w:'+((k%2?1:-1)*(60+k*12))+'deg">'+F[i][k%3]+'</i>'}
+ x.insertAdjacentHTML('afterbegin','<span class="fs" aria-hidden="true">'+h+'</span><em class="no" aria-hidden="true">'+String(i+1).padStart(2,'0')+'</em>')})}
 const kv=document.getElementById('kvkk');
 document.getElementById('kvkkac').addEventListener('click',e=>{e.preventDefault();kv.showModal()});
 kv.addEventListener('click',e=>{if(e.target===kv||e.target.dataset.kapat!==undefined)kv.close()});
@@ -1133,5 +1161,6 @@ document.getElementById('kunyeac').addEventListener('click',e=>{e.preventDefault
 kn.addEventListener('click',e=>{if(e.target===kn||e.target.closest('[data-kapat]'))kn.close()});
 }
 </script>
+<script src="js/bahcem.js" defer></script>
 </body>
 </html>

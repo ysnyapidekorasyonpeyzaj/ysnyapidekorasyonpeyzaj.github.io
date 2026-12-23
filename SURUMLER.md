@@ -2,6 +2,10 @@
 
 Her sürümün kayıt (commit) numarası yazılıdır. Eski bir sürüme bakmak için: depo sayfası → "Commits" → numaraya tıklayın.
 
+## v2.4 — 23.12.2026
+- "Bahçeme ne uyar?" testi eklendi: 8 soru, uyum puanı, nedenler, uyarılar, birlikte dizilim, WhatsApp'a hazır sonuç (js/bahcem.js, js/bahcem.css)
+- Bakım takvimi: kart belirgin büyüyor, sahne açılıyor, karttan o aya özel kar, yaprak, çiçek, damla çıkıyor
+
 ## v2.3 — 23.12.2026
 - Çalışma süreci bölümünde 4 adıma özel animasyon: konum ve ölçü, yazılan teklif, boya ve dikim, teslim ve sulama. Bilgisayarda sırayla, telefonda ortadaki kutu oynar.
 - Haftanın Bitkisi bilgi kartı yalnızca sayfanın başında açılır, aşağı inince kapanır.
