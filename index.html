@@ -250,24 +250,8 @@ form .note a{color:var(--green);text-decoration:underline}
 @media(max-width:520px){.ay-r{width:66%;border-width:3px}.ay-o b{margin-top:7px}.ay-o small{margin-bottom:7px}.ay-d{padding:8px 13px;font-size:12px}}
 @media(prefers-reduced-motion:reduce){.ay-r img.gel{animation:none}.ay .bs-b{transition:none}}
 
-/* v2.1: peyzaj kartı animasyonları */
-#pc .im{position:relative;overflow:hidden}
-#pc .im img{transition:transform .9s cubic-bezier(.2,.7,.3,1)}
-#pc .sv:hover .im img,#pc .im.oyna img{transform:scale(1.07)}
-.sva{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity .4s}
-#pc .sv:hover .sva,#pc .im.oyna .sva{opacity:1}
-.sva .ort{opacity:.62}
-.sva .cz{stroke-dasharray:1;stroke-dashoffset:1}
-#pc .sv:hover .cz,#pc .im.oyna .cz{stroke-dashoffset:0;transition:stroke-dashoffset 1.1s ease var(--d)}
-.sva .ag{transform:scale(0)}
-#pc .sv:hover .ag,#pc .im.oyna .ag{transform:scale(1);transition:transform .5s cubic-bezier(.3,1.6,.5,1) var(--d)}
-.sva .fi{transform:scale(.6,0);transform-origin:0 0}.sva>.fi{transform-origin:200px 260px}
-#pc .sv:hover .fi,#pc .im.oyna .fi{transform:scale(1);transition:transform .7s cubic-bezier(.3,1.4,.5,1) var(--d)}
-#pc .sv:hover .ot,#pc .im.oyna .ot{animation:otS 1.6s ease-in-out var(--d) infinite alternate}
-#pc .sv:hover .su,#pc .im.oyna .su{animation:suA .7s linear var(--d) infinite}
-@keyframes otS{from{transform:rotate(-9deg)}to{transform:rotate(11deg)}}
-@keyframes suA{to{stroke-dashoffset:-14}}
-@media(prefers-reduced-motion:reduce){#pc .im img{transform:none!important}.sva *{animation:none!important;transition:none!important}}
+/* v2.6: fotoğrafın kendisi hareketlenir */
+#pc .im{position:relative;overflow:hidden}.cf{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}#pc .im.cfv img{transform:none!important}
 
 /* v2.2: hareketli bakım takvimi */
 .tk li{overflow:hidden;padding-top:0;transition:transform .4s cubic-bezier(.3,1.3,.5,1),box-shadow .3s}
@@ -856,26 +840,9 @@ document.getElementById('pc').innerHTML=pz.map(card).join('');
 document.getElementById('dc').innerHTML=dk.map(card).join('');
 const card2=x=>`<article class="sv"><div class="im"><img src="${esc(x.image)}" onerror="fb(this)" alt="${esc(x.title)}" loading="lazy"></div><div class="bd"><h4>${esc(x.title)}</h4><p>${esc(x.desc)}</p><ul>${(x.items||[]).map(i=>`<li>${ck}${esc(i)}</li>`).join('')}</ul></div></article>`;
 
-/* v2.1: peyzaj kartı animasyonları */
-const SVA={
- plan(){const P=(d,t)=>'<path class="cz" pathLength="1" d="'+d+'" style="--d:'+t+'s"/>',T=(x,y,r,t)=>'<g class="ag" style="--d:'+t+'s;transform-origin:'+x+'px '+y+'px"><circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="rgba(98,178,122,.6)"/><path d="M'+(x-r)+' '+y+'H'+(x+r)+'M'+x+' '+(y-r)+'V'+(y+r)+'"/><circle cx="'+x+'" cy="'+y+'" r="'+r+'"/></g>';
-  return '<rect class="ort" width="400" height="260" fill="#143334"/><g fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">'+P('M30 30H370V230H30Z',0)+P('M30 30H150V110H30',.3)+P('M150 70C230 70 220 170 300 170S350 200 370 200',.55)+P('M150 95C205 95 200 195 290 195S345 222 370 222',.65)+P('M215 45H285V95H215Z',.8)+T(75,160,24,1)+T(125,195,17,1.15)+T(325,75,26,1.3)+T(235,205,13,1.45)+T(330,135,15,1.55)+'</g>'},
- ekim(){let h='<path class="fi" style="--d:0s" d="M0 260V222C90 206 190 232 270 216S370 214 400 222V260Z" fill="#5b3d26"/>';
-  [[45,.75,0],[105,1.05,1],[165,.7,2],[225,1.2,0],[290,.8,1],[350,1,2]].forEach((a,i)=>{const c=['#2F8F6A','#4FA05A','#7DB453'][a[2]],f=['#F29BBB','#FFE08A','#fff'][a[2]];
-   h+='<g transform="translate('+a[0]+' 226) scale('+a[1]+')"><g class="fi" style="--d:'+(.25+i*.16)+'s"><path d="M0 0V-88" stroke="#4a7a3a" stroke-width="5" stroke-linecap="round"/><path d="M0-22C-34-26-42-48-42-56C-14-56-2-42 0-22ZM0-38C34-42 42-64 42-72C14-72 2-58 0-38ZM0-58C-26-62-32-80-32-88C-10-86-2-74 0-58Z" fill="'+c+'"/><g class="ag" style="--d:'+(.75+i*.16)+'s;transform-origin:0 -96px">'+[0,72,144,216,288].map(r=>'<ellipse cx="0" cy="-108" rx="8" ry="13" fill="'+f+'" transform="rotate('+r+' 0 -96)"/>').join('')+'<circle cx="0" cy="-96" r="6" fill="#D4A867"/></g></g></g>'});return h},
- bakim(){let h='';const R=[.1,.8,.4,.95,.25,.65,.5,.05,.7,.35];
-  for(let i=0;i<34;i++){const x=i*12.2,y=38+R[i%10]*34;h+='<path class="ot" style="--d:'+(-R[(i*3)%10]*2)+'s;transform-origin:'+x+'px 260px" d="M'+(x-7)+' 262Q'+x+' '+(262-y*.6)+' '+(x+5)+' '+(262-y)+'Q'+(x+7)+' '+(262-y*.5)+' '+(x+7)+' 262Z" fill="'+['#2F8F6A','#4FA05A','#7DB453'][i%3]+'"/>'}
-  h+='<path d="M200 262V206" stroke="#1E3E3F" stroke-width="7" stroke-linecap="round"/><rect x="190" y="196" width="20" height="12" rx="4" fill="#AE8652"/>';
-  [-1,1].forEach(k=>{for(let i=0;i<3;i++){const w=60+i*50,t=70+i*22;h+='<path class="su" style="--d:'+(-i*.3)+'s" d="M200 198Q'+(200+k*w*.55)+' '+(198-t)+' '+(200+k*w)+' 236" fill="none" stroke="#DDF3FF" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 13"/>'}});return h}
-};
-function svAnim(){const io='IntersectionObserver' in window&&matchMedia('(hover:none)').matches?new IntersectionObserver(es=>es.forEach(e=>{e.target.classList.toggle('oyna',e.isIntersecting)}),{threshold:.75}):null;
- document.querySelectorAll('#pc .sv').forEach((c,i)=>{const im=c.querySelector('.im'),t=c.querySelector('h4').textContent.toLocaleLowerCase('tr');
-  const k=/bakım/.test(t)?'bakim':/uygulama|dikim/.test(t)?'ekim':/proje|tasar/.test(t)?'plan':['plan','ekim','bakim'][i%3];
-  im.insertAdjacentHTML('beforeend','<svg class="sva sva-'+k+'" viewBox="0 0 400 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true">'+SVA[k]()+'</svg>');if(io)io.observe(im)})}
 function svYeni(list){const a=list.filter(x=>x&&x.active!==false&&x.title);if(!a.length)return;
  document.getElementById('pc').innerHTML=a.filter(x=>x.group!=='dekorasyon').map(card2).join('');
- document.getElementById('dc').innerHTML=a.filter(x=>x.group==='dekorasyon').map(card2).join('');svAnim()}
-svAnim();
+ document.getElementById('dc').innerHTML=a.filter(x=>x.group==='dekorasyon').map(card2).join('')}
 
 const gl=[['galeri-1','Bahçe tasarımı'],['galeri-2','Çim uygulama'],['galeri-3','Asma tavan'],['galeri-4','Alçıpan'],['galeri-5','Cephe'],['galeri-6','Boya']];
 function galEski(){document.getElementById('gal').innerHTML=gl.map(g=>`<a href="https://www.instagram.com/ysnyapidekorasyonpeyzaj/" target="_blank" rel="noopener noreferrer"><img src="img/${g[0]}.jpg" onerror="fb(this)" alt="${g[1]}" loading="lazy"><span>${g[1]}</span></a>`).join('');}
@@ -1168,5 +1135,6 @@ kn.addEventListener('click',e=>{if(e.target===kn||e.target.closest('[data-kapat]
 }
 </script>
 <script src="js/bahcem.js" defer></script>
+<script src="js/canli-foto.js" defer></script>
 </body>
 </html>

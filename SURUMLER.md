@@ -2,6 +2,9 @@
 
 Her sürümün kayıt (commit) numarası yazılıdır. Eski bir sürüme bakmak için: depo sayfası → "Commits" → numaraya tıklayın.
 
+## v2.6 — 23.12.2026
+- Peyzaj kartlarındaki çizimler kaldırıldı; artık fotoğrafların kendisi hareketleniyor (js/canli-foto.js, maskeler img/m/): tasarımda rüzgâr ve bulut gölgesi, uygulamada akşam olup ışıkların yanması, bakımda akan su ve sallanan bitkiler
+
 ## v2.5 — 23.12.2026
 - Çiçek animasyonu yavaşlatıldı (1,8 sn → 3,8 sn); aynı anda yalnızca bir bitki oynar, üst üste binmez
 - Fareyle hızlı geçişte tetiklenmez, bitkinin üzerinde kısa süre durunca başlar
