@@ -2,6 +2,10 @@
 
 Her sürümün kayıt (commit) numarası yazılıdır. Eski bir sürüme bakmak için: depo sayfası → "Commits" → numaraya tıklayın.
 
+## v2.5 — 23.12.2026
+- Çiçek animasyonu yavaşlatıldı (1,8 sn → 3,8 sn); aynı anda yalnızca bir bitki oynar, üst üste binmez
+- Fareyle hızlı geçişte tetiklenmez, bitkinin üzerinde kısa süre durunca başlar
+
 ## v2.4 — 23.12.2026
 - "Bahçeme ne uyar?" testi eklendi: 8 soru, uyum puanı, nedenler, uyarılar, birlikte dizilim, WhatsApp'a hazır sonuç (js/bahcem.js, js/bahcem.css)
 - Bakım takvimi: kart belirgin büyüyor, sahne açılıyor, karttan o aya özel kar, yaprak, çiçek, damla çıkıyor

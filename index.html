@@ -179,20 +179,22 @@ form .note a{color:var(--green);text-decoration:underline}
 /* ---- bloom (copy from here) ---- */
 .bl{position:absolute;inset:3px;width:calc(100% - 6px);height:calc(100% - 6px);border-radius:50%;pointer-events:none;overflow:visible}
 .bl .bg{opacity:0;transition:opacity .3s}
-.bl .p{transform:rotate(calc(var(--r,0deg) - 60deg)) scale(0);opacity:0;transition:transform .55s cubic-bezier(.3,1.5,.5,1) var(--d,0ms),opacity .25s var(--d,0ms)}
-.blh:hover .bl .bg,.blh:focus-visible .bl .bg,.blh.bloom .bl .bg{opacity:.9}
-.blh:hover .bl .p,.blh:focus-visible .bl .p,.blh.bloom .bl .p{transform:rotate(var(--r,0deg)) scale(1);opacity:1}
-.blh:hover .bl .sh,.blh.bloom .bl .sh{animation:blSh 1.6s ease-in-out .7s infinite alternate}
+.bl .p{transform:rotate(calc(var(--r,0deg) - 60deg)) scale(0);opacity:0;transition:transform .9s cubic-bezier(.3,1.3,.5,1) calc(var(--d,0ms)*1.4 + 250ms),opacity .4s calc(var(--d,0ms)*1.4 + 250ms)}
+.blh.bloom .bl .bg,.blh.bloom .bl .bg,.blh.bloom .bl .bg{opacity:.9}
+.blh.bloom .bl .p,.blh.bloom .bl .p,.blh.bloom .bl .p{transform:rotate(var(--r,0deg)) scale(1);opacity:1}
+.blh.bloom .bl .sh,.blh.bloom .bl .sh{animation:blSh 1.6s ease-in-out .7s infinite alternate}
 @keyframes blSh{to{opacity:.55}}
 @media(prefers-reduced-motion:reduce){.bl .p{transform:rotate(var(--r,0deg)) scale(1)!important;transition:opacity .2s!important}.bl .sh{animation:none!important}}
 
 /* v2.0: çiçek açılıp gerçek fotoğrafa dönüşür */
 .bs-r>img,.hb-r>img{position:relative;z-index:1}
 .bl{z-index:2}
-.blh:hover .bs-r>img,.blh:focus-visible .bs-r>img,.blh.bloom .bs-r>img,.blh:hover .hb-r>img,.blh.bloom .hb-r>img{animation:blFoto 1.8s cubic-bezier(.3,.8,.3,1) both}
-.blh:hover .bl,.blh:focus-visible .bl,.blh.bloom .bl{animation:blKat 1.8s ease both}
-@keyframes blFoto{0%{transform:scale(1) rotate(0);opacity:1}14%{transform:scale(.2) rotate(-50deg);opacity:0}58%{transform:scale(.2) rotate(-50deg);opacity:0}100%{transform:scale(1) rotate(0);opacity:1}}
-@keyframes blKat{0%{opacity:0;transform:scale(.9)}12%{opacity:1;transform:scale(1)}60%{opacity:1;transform:scale(1)}88%{opacity:0;transform:scale(1.3)}100%{opacity:0;transform:scale(1.3)}}
+.blh.bloom .bs-r>img,.blh.bloom .bs-r>img,.blh.bloom .bs-r>img,.blh.bloom .hb-r>img,.blh.bloom .hb-r>img{animation:blFoto 3.8s ease-in-out both}
+.blh.bloom .bl,.blh.bloom .bl,.blh.bloom .bl{animation:blKat 3.8s ease-in-out both}
+@keyframes blFoto{0%{transform:scale(1);opacity:1}10%,64%{transform:scale(.3) rotate(-30deg);opacity:0}90%,100%{transform:scale(1);opacity:1}}
+@keyframes blKat{0%{opacity:0}9%,66%{opacity:1;transform:scale(1)}86%,100%{opacity:0;transform:scale(1.2)}}
+.blson .bs-r>img,.blson .hb-r>img{animation:blSonF .4s ease-out both}.blson .bl{animation:blSonK .4s ease-out both}
+@keyframes blSonF{from{transform:scale(.5);opacity:0}}@keyframes blSonK{from{opacity:1}to{opacity:0}}
 @media(prefers-reduced-motion:reduce){.bl{display:none}.bs-r>img,.hb-r>img{animation:none!important}}
 /* v2.0: telefonda daha küçük bitki penceresi ve bilgi kartı */
 @media(max-width:520px){
@@ -230,11 +232,11 @@ form .note a{color:var(--green);text-decoration:underline}
 .ay{position:relative;width:min(600px,100%);aspect-ratio:1;margin:28px auto 0}
 .ay-f{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 10px 26px rgba(120,85,30,.22))}
 .ay .bs{position:absolute;inset:0;display:block;padding:0;overflow:visible}
-.ay .bs-b{position:absolute;width:16%;aspect-ratio:1;display:block;transform:translate(-50%,-50%);transition:transform .45s cubic-bezier(.3,1.4,.5,1);z-index:1;touch-action:manipulation}
+.ay .bs-b{position:absolute;width:16%;aspect-ratio:1;display:block;transform:translate(-50%,-50%);transition:transform .6s cubic-bezier(.3,1.2,.5,1),opacity .4s;z-index:1;touch-action:manipulation}
 .ay .bs-r{width:100%;height:100%;box-shadow:0 4px 12px rgba(60,45,20,.22)}
 .ay .bs-b .bs-r{transform:none}
 .ay .bs-b.sec{transform:translate(-50%,-50%) scale(1.14);z-index:2}
-.ay .bs-b:hover,.ay .bs-b:focus-visible,.ay .bs-b.bloom{transform:translate(-50%,-50%) scale(1.5);z-index:3}
+.ay .bs-b.bloom{transform:translate(-50%,-50%) scale(1.42);z-index:3}.ay .bs:has(.bloom) .bs-b:not(.bloom){opacity:.55}
 .ay .bs-b:focus-visible{outline:none}.ay .bs-b:focus-visible .bs-r{outline:3px solid var(--dark);outline-offset:2px}
 .ay-o{position:absolute;left:55%;top:50%;width:46%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;text-align:center}
 .ay-r{width:78%;aspect-ratio:1;border-radius:50%;overflow:hidden;border:4px solid var(--card);padding:0;background:var(--card);cursor:pointer;box-shadow:0 10px 28px rgba(60,45,20,.25)}
@@ -986,17 +988,21 @@ function blBuild(cfg){
  }
  svg.innerHTML=h;return svg;
 }
-function blAttach(btn,key){ // lazy: build on first interaction
+let blSu=null,blT0=0;const BL_MS=3800;
+function blDur(){const b=blSu;if(!b)return;blSu=null;clearTimeout(b._bt);const g=(performance.now()-blT0)/BL_MS;b.classList.remove('bloom');
+ if(g>.06&&g<.86){b.classList.add('blson');setTimeout(()=>b.classList.remove('blson'),420)}}
+function blAttach(btn,key){ // aynı anda tek çiçek; fare kısa süre durunca başlar
  const cfg=BL_CFG[key];if(!cfg)return;
- const ring=btn.querySelector('.bs-r,.hb-r'),add=()=>{if(!ring.querySelector('.bl'))ring.append(blBuild(cfg))};btn.classList.add('blh');btn._blAdd=add;
- btn.addEventListener('pointerenter',add);btn.addEventListener('focus',add);
- btn.addEventListener('pointerdown',e=>{btn._touch=e.pointerType!=='mouse';if(e.pointerType==='mouse')return;add();
-  requestAnimationFrame(()=>{btn.classList.add('bloom');clearTimeout(btn._bt);btn._bt=setTimeout(()=>btn.classList.remove('bloom'),1900)})});
+ const ring=btn.querySelector('.bs-r,.hb-r');btn.classList.add('blh');btn._blAdd=()=>{if(!ring.querySelector('.bl'))ring.append(blBuild(cfg))};
+ btn.addEventListener('pointerenter',e=>{if(e.pointerType!=='mouse')return;btn._blAdd();clearTimeout(btn._nt);btn._nt=setTimeout(()=>blOyna(btn),160)});
+ btn.addEventListener('pointerleave',()=>clearTimeout(btn._nt));
+ btn.addEventListener('focus',()=>{if(btn.matches(':focus-visible'))blOyna(btn)});
+ btn.addEventListener('pointerdown',e=>{btn._touch=e.pointerType!=='mouse';if(btn._touch)blOyna(btn)});
 }
 const BL_SLUG={'lavanta':'lavanta','zeytin':'zeytin','biberiye':'biberiye','oya-agaci':'oya','alev-calisi':'alev','zakkum':'zakkum','limon-servi':'limonservi','taflan':'taflan','gul':'gul','yildiz-yasemin':'yasemin'};
 const blKey=p=>{if(p.bloom)return p.bloom;const m=String(p.thumb||(fotolar(p)[0]||{}).src||'').match(/bitki-(.+?)-\d/);return m?BL_SLUG[m[1]]:null};
 if('IntersectionObserver' in window){const go=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('dur',!e.isIntersecting)));document.querySelectorAll('.isik').forEach(x=>go.observe(x))}
-function blOyna(btn,ms){if(!btn._blAdd)return;btn._blAdd();requestAnimationFrame(()=>{btn.classList.add('bloom');clearTimeout(btn._bt);btn._bt=setTimeout(()=>btn.classList.remove('bloom'),ms||1800)})}
+function blOyna(btn){if(!btn._blAdd||blSu===btn)return;blDur();btn._blAdd();blSu=btn;blT0=performance.now();btn.classList.remove('blson');requestAnimationFrame(()=>requestAnimationFrame(()=>{if(blSu===btn)btn.classList.add('bloom')}));clearTimeout(btn._bt);btn._bt=setTimeout(()=>{if(blSu===btn){btn.classList.remove('bloom');blSu=null}},BL_MS+60)}
 const acGecikmeli=(btn,fn)=>{if(btn._touch){btn._touch=false;setTimeout(fn,1500)}else fn()};
 let ayS=0;
 function aySec(i){ayS=i;const p=bit[i],im=document.getElementById('ayI'),src=(fotolar(p)[0]||{}).src||p.thumb;
@@ -1014,12 +1020,12 @@ function bitkiSerit(){
   const k=document.createElement('span');k.className='bs-r';const src=p.thumb||(fotolar(p)[0]||{}).src;
   if(src){const im=document.createElement('img');im.loading='lazy';im.decoding='async';im.alt='';im.onerror=()=>{im.style.visibility='hidden'};im.src=src;k.append(im)}
   b.append(k);bs.append(b);blAttach(b,blKey(p));
-  b.addEventListener('pointerenter',()=>{oto=false;aySec(i)});b.addEventListener('focus',()=>{if(b.matches(':focus-visible')){oto=false;aySec(i)}});
+  b.addEventListener('pointerenter',e=>{if(e.pointerType!=='mouse')return;clearTimeout(b._st);b._st=setTimeout(()=>{oto=false;aySec(i)},160)});b.addEventListener('pointerleave',()=>clearTimeout(b._st));b.addEventListener('focus',()=>{if(b.matches(':focus-visible')){oto=false;aySec(i)}});
   b.onclick=()=>{oto=false;aySec(i);if(b._touch)b._touch=false;else bitkiAc(i)}});
  const ac2=()=>bitkiAc(ayS);document.getElementById('ayR').onclick=ac2;document.getElementById('ayD').onclick=ac2;
  aySec(0);document.getElementById('bitkiler').hidden=false;
  if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();
-  const bb=[...bs.children];let k=0;const git=()=>{if(!oto)return;if(k>=n){aySec(0);return}aySec(k);blOyna(bb[k],1900);k++;setTimeout(git,750)};setTimeout(git,500)}},{threshold:.4});io.observe(bs)}
+  const bb=[...bs.children];let k=0;const git=()=>{if(!oto)return;if(k>=n){aySec(0);return}if(bv.open){setTimeout(git,1500);return}aySec(k);blOyna(bb[k]);k++;setTimeout(git,BL_MS+350)};setTimeout(git,500)}},{threshold:.4});io.observe(bs)}
 }
 let baL=[];const ba=document.getElementById('ba'),baR=document.getElementById('baR');
 const baPos=v=>ba.style.setProperty('--pos',v+'%');
@@ -1055,7 +1061,7 @@ fetch('data/site-data.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then
  bit=(d.weeklyPlants||[]).filter(p=>p&&p.name);if(!bit.length)return;
  bitkiSerit();
  const ti=hb.querySelector('img'),th=bit[0].thumb||(fotolar(bit[0])[0]||{}).src;ti.onerror=()=>hb.classList.add('yok');if(th)ti.src=th;else hb.classList.add('yok');
- hb.hidden=false;hbKur(bit[0]);blAttach(hb,blKey(bit[0]));setTimeout(()=>blOyna(hb,2200),1400);
+ hb.hidden=false;hbKur(bit[0]);blAttach(hb,blKey(bit[0]));setTimeout(()=>blOyna(hb),1400);
 }).catch(()=>{});
 
 const inFrame=(()=>{try{return window.self!==window.top}catch(e){return true}})();
