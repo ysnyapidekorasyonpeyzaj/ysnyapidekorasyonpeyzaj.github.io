@@ -41,13 +41,17 @@ textarea{min-height:70px;resize:vertical}
 .hidden{display:none!important}
 .kirli{position:sticky;bottom:10px;background:var(--dark);color:#fff;border-radius:12px;padding:10px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between;box-shadow:0 6px 20px rgba(0,0,0,.2)}
 .prev,.imgrow img{cursor:zoom-in}
-.lb{border:0;padding:0;background:transparent;max-width:96vw;max-height:96vh}
-.lb::backdrop{background:rgba(10,15,15,.85)}
-.lb figure{margin:0;position:relative;display:flex;flex-direction:column;align-items:center}
-.lb img{max-width:94vw;max-height:84vh;border-radius:10px;display:block;background:#222}
-.lb figcaption{color:#fff;margin-top:10px;font-size:14px;text-align:center}
-.lb button{position:absolute;border:0;border-radius:50%;width:44px;height:44px;background:rgba(255,255,255,.92);font-size:24px;cursor:pointer;color:#1E3E3F}
-.lb .x{top:8px;right:8px}.lb .g{left:8px;top:calc(42vh - 22px)}.lb .i{right:8px;top:calc(42vh - 22px)}
+.lb{border:0;padding:0;background:transparent;width:100vw;max-width:100vw;height:100vh;max-height:100vh;margin:0}
+.lb::backdrop{background:rgba(10,15,15,.9)}
+.lb figure{margin:0;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:12px}
+.lb .ic{position:relative;display:flex;align-items:center;justify-content:center;max-width:96vw}
+.lb img{max-width:96vw;max-height:calc(100vh - 150px);border-radius:10px;display:block;background:#222;user-select:none;-webkit-user-drag:none}
+.lb .yar{position:absolute;top:0;bottom:0;width:50%;cursor:pointer}.lb .yar.sol{left:0;cursor:w-resize}.lb .yar.sag{right:0;cursor:e-resize}
+.lb figcaption{color:#fff;font-size:14px;text-align:center;max-width:90vw}
+.lb .bar2{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}
+.lb .bar2 button{border:0;border-radius:30px;min-width:120px;height:52px;padding:0 20px;background:#fff;color:#1E3E3F;font:700 16px system-ui,sans-serif;cursor:pointer}
+.lb .bar2 .sy{color:#fff;font-weight:700;min-width:60px;text-align:center}
+.lb .bar2 .x{background:#B03A2E;color:#fff;min-width:100px}
 </style>
 </head>
 <body>
@@ -74,6 +78,8 @@ textarea{min-height:70px;resize:vertical}
    <a class="btn" href="https://web.whatsapp.com/" target="_blank" rel="noopener">💬 WhatsApp Web</a>
    <a class="btn" href="https://drive.google.com/drive/folders/1FEFZf7ZdcPwN8aoAaYNJ0PInhruzJFTh" target="_blank" rel="noopener">🖼️ Drive görsel klasörü</a>
    <a class="btn" href="https://github.com/ysnyapidekorasyonpeyzaj/ysnyapidekorasyonpeyzaj.github.io/commits/main" target="_blank" rel="noopener">🕓 Değişiklik geçmişi</a>
+   <a class="btn" href="https://search.google.com/search-console" target="_blank" rel="noopener">🔎 Search Console</a>
+   <a class="btn" href="https://business.google.com/" target="_blank" rel="noopener">📍 Google İşletme Profili</a>
    <button type="button" class="btn" id="btn-backup">💾 Yedek indir (JSON)</button>
   </div>
  </div>
@@ -86,8 +92,11 @@ textarea{min-height:70px;resize:vertical}
  <div class="kirli hidden" id="kirli"><span>Kaydedilmemiş değişiklikler var.</span><button type="button" id="btn-save" class="btn ok">GitHub'a yayınla</button></div>
 </div>
 
-<dialog class="lb" id="lb" aria-label="Fotoğraf önizleme"><figure><img id="lbI" alt=""><figcaption id="lbC"></figcaption>
-<button type="button" class="x" id="lbX" aria-label="Kapat">×</button><button type="button" class="g" id="lbG" aria-label="Önceki">‹</button><button type="button" class="i" id="lbN" aria-label="Sonraki">›</button></figure></dialog>
+<dialog class="lb" id="lb" aria-label="Fotoğraf önizleme"><figure>
+<div class="ic"><img id="lbI" alt=""><span class="yar sol" id="lbYs" title="Önceki"></span><span class="yar sag" id="lbYg" title="Sonraki"></span></div>
+<figcaption id="lbC"></figcaption>
+<div class="bar2"><button type="button" id="lbG">‹ Önceki</button><span class="sy" id="lbS"></span><button type="button" id="lbN">Sonraki ›</button><button type="button" class="x" id="lbX">✕ Kapat</button></div>
+</figure></dialog>
 <script>
 const $=id=>document.getElementById(id);
 let data=null,sha=null,aktif='bitki';
@@ -113,8 +122,8 @@ const MOD={
   bas:x=>x.title,resim:x=>x.image,
   yeni:()=>({title:'',category:'peyzaj',meta:'',image:''}),
   alan:[['title','Başlık','text'],['category','Kategori','sel',[['peyzaj','Peyzaj'],['dekorasyon','Dekorasyon']]],['image','Fotoğraf (img/...)','img']]},
- iletisim:{ad:'📞 İletişim bilgileri',obj:'siteInfo',aciklama:'Buradaki bilgiler sitedeki telefon, WhatsApp, e-posta ve sosyal medya bağlantılarını günceller.',
-  alan:[['phone','Telefon (görünen)','text'],['whatsapp','WhatsApp numarası (90 ile, boşluksuz: 905374995599)','text'],['email','E-posta','text'],['instagram','Instagram adresi','text'],['youtube','YouTube adresi','text'],['hours','Çalışma saatleri (ör. Pzt–Cmt 08:00–19:00)','text'],['serviceArea','Hizmet bölgesi','text']]},
+ iletisim:{ad:'📞 İletişim ve künye',obj:'siteInfo',aciklama:'Buradaki bilgiler sitedeki telefon, WhatsApp, e-posta ve sosyal medya bağlantılarını günceller. "Künye" alanları sitenin altındaki Künye penceresinde görünür; boş bırakılan alan sitede gösterilmez.',
+  alan:[['phone','Telefon (görünen)','text'],['whatsapp','WhatsApp numarası (90 ile, boşluksuz: 905374995599)','text'],['email','E-posta','text'],['instagram','Instagram adresi','text'],['youtube','YouTube adresi','text'],['hours','Çalışma saatleri (ör. Pzt–Cmt 08:00–19:00)','text'],['serviceArea','Hizmet bölgesi','text'],['owner','Künye – İşletme sahibi (ad soyad)','text'],['address','Künye – Açık adres','area'],['taxOffice','Künye – Vergi dairesi','text'],['taxNo','Künye – Vergi kimlik no / T.C. no','text'],['chamber','Künye – Oda / sicil no (varsa)','text']]},
  yukle:{ad:'⬆️ Fotoğraf yükle'}
 };
 function kirli(){ $('kirli').classList.remove('hidden') }
@@ -200,12 +209,16 @@ $('btn-save').onclick=async()=>{const st=$('conn-status');const b=$('btn-save');
 $('btn-backup').onclick=async()=>{let d=data;if(!d){try{d=await (await fetch('data/site-data.json',{cache:'no-cache'})).json()}catch(e){alert('Veri alınamadı');return}}
  const a=el('a',{href:URL.createObjectURL(new Blob([JSON.stringify(d,null,2)],{type:'application/json'})),download:'site-data-yedek-'+new Date().toISOString().slice(0,10)+'.json'});document.body.append(a);a.click();a.remove()};
 let lbL=[],lbK=0;
-function lbGoster(){const im=lbL[lbK];$('lbI').src=im.src;const yol=im.getAttribute('src');const cap=im.closest('.imgrow')?.querySelectorAll('input')[1]?.value;$('lbC').textContent=(lbL.length>1?(lbK+1)+' / '+lbL.length+' · ':'')+(cap?cap+' · ':'')+yol;$('lbG').hidden=$('lbN').hidden=lbL.length<2}
+function lbGoster(){const im=lbL[lbK];$('lbI').src=im.src;const yol=im.getAttribute('src');const cap=im.closest('.imgrow')?.querySelectorAll('input')[1]?.value;
+ $('lbC').textContent=(cap?cap+' · ':'')+yol;$('lbS').textContent=lbL.length>1?(lbK+1)+' / '+lbL.length:'';$('lbG').hidden=$('lbN').hidden=lbL.length<2;$('lbYs').hidden=$('lbYg').hidden=lbL.length<2}
+const lbGit=n=>{if(lbL.length<2)return;lbK=(lbK+n+lbL.length)%lbL.length;lbGoster()};
 $('mod').addEventListener('click',e=>{const im=e.target.closest('.prev,.imgrow img');if(!im||!im.getAttribute('src'))return;
  const kap=im.closest('details')||$('mod');lbL=[...kap.querySelectorAll('.prev,.imgrow img')].filter(x=>x.getAttribute('src')&&x.naturalWidth);if(!lbL.includes(im))lbL=[im];lbK=lbL.indexOf(im);lbGoster();$('lb').showModal()});
-$('lbX').onclick=()=>$('lb').close();$('lbG').onclick=()=>{lbK=(lbK-1+lbL.length)%lbL.length;lbGoster()};$('lbN').onclick=()=>{lbK=(lbK+1)%lbL.length;lbGoster()};
-$('lb').addEventListener('click',e=>{if(e.target===$('lb'))$('lb').close()});
-$('lb').addEventListener('keydown',e=>{if(e.key==='ArrowRight')$('lbN').click();if(e.key==='ArrowLeft')$('lbG').click()});
+$('lbX').onclick=()=>$('lb').close();$('lbG').onclick=()=>lbGit(-1);$('lbN').onclick=()=>lbGit(1);$('lbYs').onclick=()=>lbGit(-1);$('lbYg').onclick=()=>lbGit(1);
+$('lb').addEventListener('click',e=>{if(e.target===$('lb')||e.target.tagName==='FIGURE')$('lb').close()});
+$('lb').addEventListener('keydown',e=>{if(e.key==='ArrowRight')lbGit(1);if(e.key==='ArrowLeft')lbGit(-1)});
+let lbX0=null;$('lb').addEventListener('touchstart',e=>{lbX0=e.touches[0].clientX},{passive:true});
+$('lb').addEventListener('touchend',e=>{if(lbX0===null)return;const d=e.changedTouches[0].clientX-lbX0;if(Math.abs(d)>50)lbGit(d<0?1:-1);lbX0=null});
 window.addEventListener('beforeunload',e=>{if(!$('kirli').classList.contains('hidden')){e.preventDefault();e.returnValue=''}});
 </script>
 </body>

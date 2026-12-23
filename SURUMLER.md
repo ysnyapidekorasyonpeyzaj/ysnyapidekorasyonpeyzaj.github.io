@@ -2,6 +2,11 @@
 
 Her sürümün kayıt (commit) numarası yazılıdır. Eski bir sürüme bakmak için: depo sayfası → "Commits" → numaraya tıklayın.
 
+## v1.5 — 23.12.2026
+- Haftanın Bitkisi balonu sayfanın alt ortasına alındı, %50 büyütüldü; bilgi kartı 3 saniyede açılıyor
+- Künye ve yasal uyarı penceresi (alt bilgide "Künye · KVKK Bilgilendirmesi"); künye bilgileri panelden doldurulur, boş alanlar görünmez
+- Yönetim paneli: tam ekran fotoğraf önizleme, büyük Önceki/Sonraki/Kapat düğmeleri, resmin sağına/soluna dokunarak ve kaydırarak geçiş; Search Console ve İşletme Profili kısayolları; İletişim sekmesine künye alanları
+
 ## v1.4 — 23.12.2026
 - Haftanın Bitkisi balonu: bitkinin adı balonda yazıyor (telefonda da), dikkat çeken kısa nabız efekti
 - 5 saniye sonra açılan bilgi kartı (bitki adı, güneş/su, kısa bilgi, "Fotoğraflarını incele"); oturum başına bir kez

@@ -147,6 +147,21 @@ form .note a{color:var(--green);text-decoration:underline}
 @keyframes hbtGel{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.hb-r,.hbt{animation:none}}
 @media(max-width:480px){.hb{right:12px;bottom:12px;padding:4px 12px 4px 4px}.hb-p{display:flex}.hb-p b{max-width:110px;font-size:13px}.hb-r{width:42px;height:42px}.hbt{right:12px;bottom:74px}}
+
+.bot .yasal a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.kn{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0 0 18px;font-size:14px}.kn dt{font-weight:700;color:var(--soft)}.kn dd{margin:0}.kn [hidden]{display:none}
+.kv-i h3+p,.kv-i dl+h3{margin-top:8px}
+/* v1.5 balon: ortada ve %50 büyük */
+.hb{left:50%;right:auto;bottom:22px;transform:translateX(-50%);gap:12px;padding:7px 24px 7px 7px;border-radius:60px}
+.hb:hover{transform:translateX(-50%) translateY(-3px)}
+.hb.sakla{transform:translateX(-50%) translateY(16px)}
+.hb-r{width:69px;height:69px;padding:3px}
+.hb-p small{font-size:15px}.hb-p b{font-size:21px;max-width:240px}
+.hbt{left:50%;right:auto;bottom:122px;transform:translateX(-50%);width:min(360px,calc(100vw - 24px));padding:18px 20px;animation:hbtGel2 .35s ease-out}
+.hbt::after{right:auto;left:50%;margin-left:-7px}
+.hbt b{font-size:22px}.hbt span{font-size:15px}.hbt-i{font-size:14px;padding:10px 16px}
+@keyframes hbtGel2{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
+@media(max-width:480px){.hb{left:50%;right:auto;bottom:14px;padding:5px 18px 5px 5px}.hb-r{width:60px;height:60px}.hb-p small{font-size:13px}.hb-p b{font-size:18px;max-width:180px}.hbt{left:50%;right:auto;bottom:100px}}
 </style>
 </head>
 <body>
@@ -514,7 +529,7 @@ footer .bot{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding-t
   <div><span class="lg"><img src="logo/logo-yatay-beyaz.png" alt="YSN Yapı Dekorasyon ve Peyzaj"></span><p style="margin:0;max-width:30em">Peyzaj tasarım ve uygulama, bahçe bakımı, alçı, alçıpan, asma tavan, mantolama, boya ve tadilat işlerinde tek ekip, tek muhatap.</p></div>
   <div><h4>Hizmetler</h4><ul><li><a href="#peyzaj">Peyzaj ve bahçe</a></li><li><a href="#dekorasyon">Dekorasyon ve tadilat</a></li><li><a href="#surec">Çalışma şeklimiz</a></li><li><a href="#galeri">Galeri</a></li><li><a href="#bitkiler">Bitki kataloğu</a></li></ul></div>
   <div><h4>İletişim</h4><ul><li><a class="tel" href="tel:+905374995599">0537 499 55 99</a></li><li><a href="https://wa.me/905374995599" target="_blank" rel="noopener noreferrer">WhatsApp</a></li><li><a href="https://www.instagram.com/ysnyapidekorasyonpeyzaj/" target="_blank" rel="noopener noreferrer">Instagram</a></li><li><a href="https://www.youtube.com/@ysnyapidekorasyonpeyzaj" target="_blank" rel="noopener noreferrer">YouTube</a></li><li><a href="mailto:ysnyapidekorasyonpeyzaj@gmail.com" style="word-break:break-all">ysnyapidekorasyonpeyzaj@gmail.com</a></li></ul></div>
-  <div class="bot"><span>© 2026 YSN Yapı Dekorasyon ve Peyzaj</span><span>Tüm hakları saklıdır.</span></div>
+  <div class="bot"><span>© 2026 YSN Yapı Dekorasyon ve Peyzaj · Tüm hakları saklıdır.</span><span class="yasal"><a href="#" id="kunyeac">Künye</a> · <a href="#" id="kvkkac2">KVKK Bilgilendirmesi</a></span></div>
  </div>
 </footer>
 
@@ -557,6 +572,29 @@ footer .bot{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding-t
    <p id="bvN"></p>
    <div class="bv-b"><button type="button" class="bv-p" data-y="-1">‹ Önceki bitki</button><a class="btn bwa" id="bvW" target="_blank" rel="noopener noreferrer">Bahçeme uygula</a><button type="button" class="bv-p" data-y="1">Sonraki bitki ›</button></div>
   </div>
+ </div>
+</dialog>
+<dialog id="kunye" class="kv" aria-label="Künye ve yasal bilgiler">
+ <div class="kv-i">
+  <button type="button" class="kv-x" data-kapat aria-label="Kapat">×</button>
+  <h3>Künye</h3>
+  <dl class="kn">
+   <dt>İşletme</dt><dd>YSN Yapı Dekorasyon ve Peyzaj</dd>
+   <dt data-k="owner" hidden>Sahibi</dt><dd data-k="owner" hidden></dd>
+   <dt data-k="address" hidden>Adres</dt><dd data-k="address" hidden></dd>
+   <dt data-k="taxOffice" hidden>Vergi dairesi</dt><dd data-k="taxOffice" hidden></dd>
+   <dt data-k="taxNo" hidden>Vergi no</dt><dd data-k="taxNo" hidden></dd>
+   <dt data-k="chamber" hidden>Oda kaydı</dt><dd data-k="chamber" hidden></dd>
+   <dt>Telefon</dt><dd><a href="tel:+905374995599">0537 499 55 99</a></dd>
+   <dt>E-posta</dt><dd><a href="mailto:ysnyapidekorasyonpeyzaj@gmail.com">ysnyapidekorasyonpeyzaj@gmail.com</a></dd>
+   <dt>Web</dt><dd>ysnyapidekorasyonpeyzaj.github.io</dd>
+   <dt>Hizmet bölgesi</dt><dd>Türkiye geneli</dd>
+  </dl>
+  <h3>Yasal uyarı</h3>
+  <p>Bu sitedeki bilgiler tanıtım amaçlıdır; fiyat, süre ve kapsam her iş için yapılan keşif sonrası yazılı teklifle kesinleşir.</p>
+  <p>Sitedeki bitki, hizmet ve "Örnek tasarım" etiketli öncesi/sonrası görselleri temsilidir; firmamızın gerçekleştirdiği projelere ait değildir. Gerçek proje fotoğrafları ayrıca belirtilir.</p>
+  <p>Bitki bilgileri genel bilgilendirme amaçlıdır; uygun bitki seçimi bölgenin iklimine ve alanın koşullarına göre değişir.</p>
+  <p>Sitedeki metin, logo ve tasarımların izinsiz kopyalanması ve kullanılması yasaktır. Kişisel verilerinize ilişkin bilgi için <a href="#" id="kvkkac3">KVKK Bilgilendirmesi</a>'ni inceleyebilirsiniz.</p>
  </div>
 </dialog>
 <dialog id="kvkk" class="kv" aria-label="Kişisel verilerin korunması hakkında bilgilendirme">
@@ -642,7 +680,7 @@ function hbKur(p){
  document.getElementById('hbtK').onclick=kapat;document.getElementById('hbtI').onclick=()=>{kapat();bitkiAc(0)};
  hb.addEventListener('click',kapat);
  let gor=false;try{gor=sessionStorage.getItem('hbt')==='1'}catch(e){}
- if(!gor)setTimeout(()=>{if(!bv.open&&!document.querySelector('dialog[open]'))t.hidden=false},5000);
+ if(!gor)setTimeout(()=>{if(!bv.open&&!document.querySelector('dialog[open]'))t.hidden=false},3000);
  const sec=document.getElementById('bitkiler'),iletisim=document.getElementById('iletisim');
  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{const gizle=es.some(e=>e.isIntersecting);hb.classList.toggle('sakla',gizle);if(gizle)t.hidden=true},{threshold:.25});[sec,iletisim].forEach(x=>x&&io.observe(x))}
 }
@@ -678,6 +716,7 @@ function bilgiKur(i){if(!i)return;const tel0='0537 499 55 99',mail0='ysnyapideko
  if(i.email&&i.email!==mail0){document.querySelectorAll('a[href^="mailto:"]').forEach(a=>a.href='mailto:'+i.email);metinDegis(mail0,i.email)}
  if(i.instagram)document.querySelectorAll('a[href*="instagram.com"]').forEach(a=>a.href=i.instagram);
  if(i.youtube)document.querySelectorAll('a[href*="youtube.com"]').forEach(a=>a.href=i.youtube);
+ ['owner','address','taxOffice','taxNo','chamber'].forEach(k=>{const v=(i[k]||'').trim();document.querySelectorAll('#kunye [data-k="'+k+'"]').forEach((n,j)=>{n.hidden=!v;if(j===1)n.textContent=v})});
  const sa=document.getElementById('saat');if(sa&&i.hours){sa.textContent='Çalışma saatleri: '+i.hours;sa.hidden=false}}
 
 fetch('data/site-data.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(d=>{
@@ -729,6 +768,10 @@ upd();
 const kv=document.getElementById('kvkk');
 document.getElementById('kvkkac').addEventListener('click',e=>{e.preventDefault();kv.showModal()});
 kv.addEventListener('click',e=>{if(e.target===kv||e.target.dataset.kapat!==undefined)kv.close()});
+const kn=document.getElementById('kunye');
+document.getElementById('kunyeac').addEventListener('click',e=>{e.preventDefault();kn.showModal()});
+['kvkkac2','kvkkac3'].forEach(id=>document.getElementById(id).addEventListener('click',e=>{e.preventDefault();if(kn.open)kn.close();kv.showModal()}));
+kn.addEventListener('click',e=>{if(e.target===kn||e.target.closest('[data-kapat]'))kn.close()});
 }
 </script>
 </body>
