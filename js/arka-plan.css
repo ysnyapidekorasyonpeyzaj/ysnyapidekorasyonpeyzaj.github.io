@@ -1,0 +1,64 @@
+/* Bölüm arka plan sahneleri ve yukarı çık düğmesi */
+.apk{position:relative;overflow:hidden;isolation:isolate}
+.ap{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.ap svg,.ap i,.ap b{position:absolute;display:block}
+.ap.dur,.ap.dur *{animation-play-state:paused!important}
+.ap .ot{left:0;bottom:-2px;width:100%;height:clamp(120px,17vw,220px)}
+.ap .ot g{transform-box:fill-box;transform-origin:50% 100%;animation:apSal 5s ease-in-out infinite alternate}
+@keyframes apSal{from{transform:rotate(-3.5deg)}to{transform:rotate(4.5deg)}}
+/* hakkımızda: kendini çizen bahçe planı */
+.ap .plan{right:-3%;top:2%;height:96%;min-width:760px;width:74%;color:var(--green);opacity:.21}
+.ap .plan>*{stroke-dasharray:1;stroke-dashoffset:1;animation:apCiz 16s ease-in-out infinite}
+@keyframes apCiz{0%{stroke-dashoffset:1;opacity:0}4%{opacity:1}38%,82%{stroke-dashoffset:0;opacity:1}96%,100%{stroke-dashoffset:0;opacity:0}}
+/* hizmetler: duvarda gezinen pencere ışığı */
+.ap .pen{width:min(560px,80vw);aspect-ratio:1.25;display:grid!important;grid-template:1fr 1fr/1fr 1fr 1fr;gap:16px;transform:skew(-16deg,7deg);animation:apPen 14s ease-in-out infinite alternate}
+.ap .pen u{background:linear-gradient(135deg,rgba(255,206,98,.55),rgba(255,222,150,.3));border-radius:3px}
+.ap .pen.p2{animation-duration:18s;animation-delay:-7s}
+@keyframes apPen{from{translate:-40px 0;opacity:.55}to{translate:90px 40px;opacity:1}}
+.ap .dal{color:#2F5A3A;opacity:.2;filter:blur(4px);transform-origin:0 20%;animation:apDal 6s ease-in-out infinite alternate}
+@keyframes apDal{from{rotate:-3deg}to{rotate:4deg}}
+/* ateş böceği / ışık tozu */
+.ap .ab{border-radius:50%;background:radial-gradient(circle,#FFF6BE 0 14%,rgba(238,240,120,.55) 26%,rgba(210,230,90,.18) 50%,transparent 70%);animation:apGez 11s ease-in-out infinite alternate,apYan 3.4s ease-in-out infinite}
+@keyframes apGez{0%{translate:0 0}35%{translate:46px -38px}70%{translate:-24px -70px}100%{translate:60px -110px}}
+@keyframes apYan{0%,100%{opacity:.08}45%,60%{opacity:1}}
+.ap .ay{width:210px;height:210px;right:5%;top:-34px;border-radius:50%;background:radial-gradient(circle,rgba(255,246,214,.32) 0 34%,rgba(255,240,190,.1) 36%,transparent 70%)}
+/* düşen yaprak */
+.ap .yp{top:-40px;animation:apDus 14s linear infinite}
+.ap .yp svg{position:static;animation:apDon 3.4s ease-in-out infinite alternate}
+@keyframes apDus{from{transform:translate(0,0)}to{transform:translate(160px,var(--yk,1000px))}}
+@keyframes apDon{from{transform:translateX(-34px) rotate(-50deg)}to{transform:translateX(34px) rotate(75deg)}}
+/* galeri: ışık halkaları */
+.ap .hl{border-radius:50%;animation:apHl 9s ease-in-out infinite alternate}
+@keyframes apHl{from{transform:translate(0,0) scale(.85);opacity:.35}to{transform:translate(34px,-46px) scale(1.12);opacity:1}}
+/* test: kelebek */
+.ap .kl{animation:apKl 24s linear infinite}
+.ap .kl svg{position:static;overflow:visible;animation:apZip 1.7s ease-in-out infinite alternate}
+.ap .kl .kn{transform-origin:15px 12px;animation:apKan .42s ease-in-out infinite alternate}
+@keyframes apKan{from{transform:scaleX(1)}to{transform:scaleX(.45)}}
+@keyframes apZip{from{transform:translateY(-16px) rotate(8deg)}to{transform:translateY(20px) rotate(22deg)}}
+@keyframes apKl{0%{left:-6%;margin-top:0}25%{margin-top:-90px}50%{margin-top:40px}75%{margin-top:-60px}100%{left:104%;margin-top:0}}
+/* sss: bulut ve kuşlar */
+.ap .gk{inset:0;background:linear-gradient(180deg,rgba(150,203,228,.5),rgba(205,230,236,.28) 55%,transparent)}
+.ap .blt{animation:apBl 70s linear infinite}
+@keyframes apBl{from{left:-32%}to{left:106%}}
+.ap .ks{animation:apBl 34s linear infinite}
+.ap .ks path{transform-box:fill-box;transform-origin:50% 50%;animation:apKs .8s ease-in-out infinite alternate}
+@keyframes apKs{from{transform:scaleY(1)}to{transform:scaleY(-.35)}}
+/* keşif bandı: güneş huzmeleri */
+.ap .hz{left:-12%;top:-90%;width:900px;height:900px;background:repeating-conic-gradient(from 0deg,rgba(255,232,150,.24) 0 7deg,transparent 7deg 20deg);-webkit-mask:radial-gradient(circle,#000 8%,transparent 68%);mask:radial-gradient(circle,#000 8%,transparent 68%);animation:apHz 70s linear infinite}
+@keyframes apHz{to{transform:rotate(360deg)}}
+/* iletişim: su halkaları */
+.ap .hk{width:340px;height:136px;margin:-68px 0 0 -170px;border:2.5px solid rgba(47,138,140,.6);border-radius:50%;animation:apHk 6s ease-out infinite}
+@keyframes apHk{0%{transform:scale(.04);opacity:0}8%{opacity:1}100%{transform:scale(1.35);opacity:0}}
+.ap .nl{animation:apNl 7s ease-in-out infinite alternate}
+@keyframes apNl{from{transform:translate(-8px,-3px) rotate(-3deg)}to{transform:translate(14px,6px) rotate(4deg)}}
+@media(max-width:700px){.ap .az{display:none}.ap .plan{opacity:.15}.ap .ks{display:none}.ap .kl{opacity:.55}}
+@media(prefers-reduced-motion:reduce){.ap *{animation:none!important}.ap .plan>*{stroke-dashoffset:0}.ap .ab{opacity:.5}.ap .hk,.ap .kl,.ap .yp,.ap .ks{display:none}.ap .blt{left:30%}}
+/* yukarı çık */
+#yuk{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:60;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.55);background:var(--green);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0;box-shadow:0 6px 18px rgba(20,45,40,.28);opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .25s,transform .25s,visibility .25s,background .2s}
+#yuk.ac{opacity:1;visibility:visible;transform:none}
+#yuk:hover{background:var(--dark)}
+#yuk:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+#yuk svg{width:20px;height:20px;transition:transform .2s}
+#yuk:hover svg{transform:translateY(-3px)}
+@media print{#yuk,.ap{display:none}}

@@ -251,7 +251,7 @@ form .note a{color:var(--green);text-decoration:underline}
 @media(prefers-reduced-motion:reduce){.ay-r img.gel{animation:none}.ay .bs-b{transition:none}}
 
 /* v2.6: fotoğrafın kendisi hareketlenir */
-#pc .im{position:relative;overflow:hidden}.cf{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}#pc .im.cfv img{transform:none!important}
+#pc .im,#dc .im{position:relative;overflow:hidden}.cf{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}.sv .im.cfv img{transform:none!important}
 
 /* v2.2: hareketli bakım takvimi */
 .tk li{overflow:hidden;padding-top:0;transition:transform .4s cubic-bezier(.3,1.3,.5,1),box-shadow .3s}
@@ -354,6 +354,7 @@ form .note a{color:var(--green);text-decoration:underline}
 @media(prefers-reduced-motion:reduce){.tk .fs{display:none}.tk li .ms{clip-path:none}}
 </style>
 <link rel="stylesheet" href="js/bahcem.css">
+<link rel="stylesheet" href="js/arka-plan.css?v=2.7">
 </head>
 <body>
 
@@ -1135,6 +1136,7 @@ kn.addEventListener('click',e=>{if(e.target===kn||e.target.closest('[data-kapat]
 }
 </script>
 <script src="js/bahcem.js" defer></script>
-<script src="js/canli-foto.js" defer></script>
+<script src="js/canli-foto.js?v=2.7" defer></script>
+<script src="js/arka-plan.js?v=2.7" defer></script>
 </body>
 </html>

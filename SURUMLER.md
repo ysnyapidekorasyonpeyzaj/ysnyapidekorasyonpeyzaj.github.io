@@ -2,6 +2,11 @@
 
 Her sürümün kayıt (commit) numarası yazılıdır. Eski bir sürüme bakmak için: depo sayfası → "Commits" → numaraya tıklayın.
 
+## v2.7 — 23.12.2026
+- 9 hizmet kartının tamamında (peyzaj + dekorasyon) anime animasyonu: fotoğraf fırça darbesiyle anime çizimine dönüyor ve canlanıyor (js/canli-foto.js, çizimler img/a/, maskeler img/m/)
+- Bölümlere konusuna uygun hareketli arka planlar (js/arka-plan.js, js/arka-plan.css)
+- Sağ altta "yukarı çık" oku
+
 ## v2.6 — 23.12.2026
 - Peyzaj kartlarındaki çizimler kaldırıldı; artık fotoğrafların kendisi hareketleniyor (js/canli-foto.js, maskeler img/m/): tasarımda rüzgâr ve bulut gölgesi, uygulamada akşam olup ışıkların yanması, bakımda akan su ve sallanan bitkiler
 
