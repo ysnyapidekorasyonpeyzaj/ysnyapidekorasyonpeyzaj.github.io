@@ -2,6 +2,10 @@
 
 Her sürümün kayıt (commit) numarası yazılıdır. Eski bir sürüme bakmak için: depo sayfası → "Commits" → numaraya tıklayın.
 
+## v2.2 — 23.12.2026
+- Bahçe bakım takvimi hareketli: her ayın kendi sahnesi var; bilgisayarda üzerine gelince büyüyüp oynar, telefonda yana kaydırılır ve ortaya gelen ay büyüyüp oynar (bulunulan aydan açılır)
+- Haftanın Bitkisi balonu takvim ekrandayken gizlenir
+
 ## v2.1 — 23.12.2026
 - Bitki kataloğu hilal biçiminde: üzerine gelinen bitki büyüyüp çiçek açar, ortada büyük fotoğrafı ve adı görünür
 - Peyzaj kartlarında animasyon: tasarımda plan çizimi, uygulamada filizlenen çiçekler, bakımda çimen ve sulama (telefonda kart ekrana gelince)

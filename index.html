@@ -266,6 +266,57 @@ form .note a{color:var(--green);text-decoration:underline}
 @keyframes otS{from{transform:rotate(-9deg)}to{transform:rotate(11deg)}}
 @keyframes suA{to{stroke-dashoffset:-14}}
 @media(prefers-reduced-motion:reduce){#pc .im img{transform:none!important}.sva *{animation:none!important;transition:none!important}}
+
+/* v2.2: hareketli bakım takvimi */
+.tk li{overflow:hidden;padding-top:0;transition:transform .4s cubic-bezier(.3,1.3,.5,1),box-shadow .3s}
+.ms{display:block;width:calc(100% + 36px);margin:0 -18px 6px;height:104px;flex:none}
+.tk li.simdi::after{top:10px;right:10px;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.ms g[class],.ms .ak{animation-play-state:paused!important}
+.tk:not(.uyu) li.akt .ms g[class],.tk:not(.uyu) li:hover .ms g[class],.tk:not(.uyu) li.akt .ak,.tk:not(.uyu) li:hover .ak{animation-play-state:running!important}
+.ms .ds{animation:mDs var(--s) linear var(--g) infinite}
+.ms .yd{animation:mYd var(--s) ease-in-out var(--g) infinite}
+.ms .dm,.ms .th{animation:mDm var(--s) ease-in var(--g) infinite}
+.ms .sl{transform-box:fill-box;transform-origin:50% 100%;animation:mSl var(--s) ease-in-out var(--g) infinite alternate}
+.ms .by{transform-origin:0 0;animation:mBy var(--s) ease-in-out var(--g) infinite}
+.ms .dn{animation:mDn var(--s) linear infinite}
+.ms .kd{animation:mKd var(--s) ease-in infinite}
+.ms .m1{animation:mM1 var(--s) ease-in-out infinite alternate}.ms .m2{animation:mM1 var(--s) ease-in-out infinite alternate-reverse}
+.ms .ke{animation:mKe var(--s) ease-in-out -3s infinite alternate}
+.ms .kn{animation:mKn var(--s) ease-in-out infinite alternate}
+.ms .bc{animation:mBc var(--s) linear -2s infinite}
+.ms .mc{animation:mMc var(--s) cubic-bezier(.3,.7,.4,1) var(--g) infinite}
+.ms .sp{animation:mSp var(--s) ease-in-out infinite alternate}
+.ms .tr{animation:mTr var(--s) ease-in-out infinite alternate}
+.ms .vn{animation:mVn var(--s) ease-in-out infinite}
+.ms .ak{animation:mAk .5s linear infinite}
+@keyframes mDs{from{transform:translate(0,-6px)}to{transform:translate(-14px,100px)}}
+@keyframes mYd{0%{transform:translate(0,-10px)}50%{transform:translate(18px,40px)}100%{transform:translate(-6px,98px)}}
+@keyframes mDm{0%{transform:translateY(0);opacity:1}85%{opacity:1}100%{transform:translateY(38px);opacity:0}}
+@keyframes mSl{from{transform:rotate(-5deg)}to{transform:rotate(6deg)}}
+@keyframes mBy{0%{transform:scale(.7,0)}35%{transform:scale(1.06,1.1)}45%,88%{transform:scale(1)}100%{transform:scale(.7,0)}}
+@keyframes mDn{to{transform:rotate(360deg)}}
+@keyframes mKd{0%,30%{transform:none;opacity:1}75%{transform:translate(6px,44px);opacity:1}90%,100%{transform:translate(6px,44px);opacity:0}}
+@keyframes mM1{from{transform:rotate(9deg)}to{transform:rotate(-8deg)}}
+@keyframes mKe{0%{transform:translate(20px,10px)}50%{transform:translate(120px,-14px)}100%{transform:translate(220px,8px)}}
+@keyframes mKn{from{transform:scaleX(1)}to{transform:scaleX(.25)}}
+@keyframes mBc{from{transform:translateX(-30px)}to{transform:translateX(280px)}}
+@keyframes mMc{0%{transform:translateY(-70px);opacity:0}30%,90%{transform:none;opacity:1}100%{opacity:0}}
+@keyframes mSp{from{transform:translateX(-40px) rotate(-12deg)}to{transform:translateX(40px) rotate(12deg)}}
+@keyframes mTr{from{transform:translateX(34px)}to{transform:translateX(-26px)}}
+@keyframes mVn{0%,20%{transform:none}55%,100%{transform:rotate(180deg)}}
+@keyframes mAk{to{stroke-dashoffset:-9}}
+.tk-g{display:none}
+@media(min-width:701px){.tk li:hover{transform:scale(1.13);z-index:3;box-shadow:0 22px 44px -14px rgba(40,30,10,.4);background:var(--card)}}
+@media(max-width:700px){
+.tk{display:flex!important;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:20px -16px 0;padding:22px 13% 26px;scrollbar-width:none;position:relative}
+.tk::-webkit-scrollbar{display:none}
+.tk li{flex:0 0 100%;scroll-snap-align:center;transform:scale(.88);opacity:.6;transition:transform .35s,opacity .35s,box-shadow .35s}
+.tk li.akt{transform:scale(1.03);opacity:1;background:var(--card);box-shadow:0 16px 32px -12px rgba(40,30,10,.35)}
+.ms{height:140px}.tk b{font-size:22px}.tk span{font-size:15.5px}
+.tk-g{display:flex;align-items:center;justify-content:center;gap:16px;font-weight:700;color:var(--dark)}.tk-g span{min-width:120px;text-align:center}
+.tk-g button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--dark);font-size:24px;cursor:pointer}
+}
+@media(prefers-reduced-motion:reduce){.ms g[class],.ms .ak{animation-play-state:paused!important}.tk li{transition:none}}
 </style>
 </head>
 <body>
@@ -539,6 +590,7 @@ header.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--b
    <li data-ay="10"><b>Kasım</b><span>Dökülen yapraklar çimden temizlenir; kışlık bakım ve temel gübreleme.</span></li>
    <li data-ay="11"><b>Aralık</b><span>Sulama sistemi dona karşı boşaltılır ya da kapatılır; genel saha ve drenaj kontrolü.</span></li>
   </ol>
+  <div class="tk-g"><button type="button" data-ay-git="-1" aria-label="Önceki ay">‹</button><span id="tkS"></span><button type="button" data-ay-git="1" aria-label="Sonraki ay">›</button></div>
   <p class="tk-n">Bahçeniz için düzenli bakım planı ister misiniz? <a href="#iletisim">Ücretsiz keşif için bize ulaşın.</a></p>
  </div>
 </section>
@@ -812,7 +864,7 @@ function hbKur(p){
  let gor=false;try{gor=sessionStorage.getItem('hbt')==='1'}catch(e){}
  if(!gor)setTimeout(()=>{if(!bv.open&&!document.querySelector('dialog[open]')&&!hb.classList.contains('sakla'))t.hidden=false},3000);
  const sec=document.getElementById('bitkiler'),iletisim=document.getElementById('iletisim');
- if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{const gizle=es.some(e=>e.isIntersecting);hb.classList.toggle('sakla',gizle);if(gizle)t.hidden=true},{threshold:.25});[sec,iletisim].forEach(x=>x&&io.observe(x))}
+ if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{es.forEach(e=>e.target._gor=e.isIntersecting);const gizle=[sec,iletisim,document.getElementById('takvim')].some(x=>x&&x._gor);hb.classList.toggle('sakla',gizle);if(gizle)t.hidden=true},{threshold:.25});[sec,iletisim,document.getElementById('takvim')].forEach(x=>x&&io.observe(x))}
 }
 /* ---- bloom JS (copy from here) ---- */
 const BL_P={ // petal shapes, pointing up from origin
@@ -982,6 +1034,40 @@ fm.addEventListener('submit',async e=>{
 });
 upd();
 {const m=new Date().getMonth();const li=document.querySelector('.tk li[data-ay="'+m+'"]');if(li)li.classList.add('simdi')}
+/* v2.2: aylara özel sahneler */
+{const g=(x,y,k,h)=>'<g transform="translate('+x+' '+y+') scale('+k+')">'+h+'</g>',A=(c,t,h,d)=>'<g class="'+c+'" style="--s:'+t+'s;--g:'+(d||0)+'s">'+h+'</g>',L=(n,f)=>Array.from({length:n},(_,i)=>f(i,(i*37%n)/n)).join('');
+const gok=(a,b)=>'<rect width="240" height="92" fill="'+a+'"/><circle cx="60" cy="110" r="90" fill="'+b+'" opacity=".45"/>',yer=(c)=>'<path d="M0 92V74Q60 66 120 73T240 71V92Z" fill="'+c+'"/>',
+gunes=(x,y,r)=>g(x,y,1,A('dn',14,'<g stroke="#F2B632" stroke-width="3.4" stroke-linecap="round">'+L(10,i=>'<path d="M0 '+(-r-5)+'V'+(-r-12)+'" transform="rotate('+i*36+')"/>')+'<circle r="30" fill="none" stroke="none"/></g>')+'<circle r="'+r+'" fill="#FFCF4D"/>'),
+kar=n=>L(n,(i,r)=>A('ds',3.4+r*2,'<circle cx="'+(6+r*228)+'" cy="0" r="'+(1.6+(i%3)*.8)+'" fill="#fff"/>',-i*.61)),
+damla=(x,y,n,t)=>L(n,i=>A('dm',t||1.3,'<path d="M'+x+' '+y+'c-3 5-4 6-4 8a4 4 0 0 0 8 0c0-2-1-3-4-8Z" fill="#4FA9D8"/>',-i*(t||1.3)/n)),
+cicek=(c,o)=>L(5,i=>'<ellipse cx="0" cy="-6.5" rx="4" ry="6.5" fill="'+c+'" transform="rotate('+i*72+')"/>')+'<circle r="3" fill="'+(o||'#F7D774')+'"/>',
+sap=(c,h)=>'<path d="M0 0V-30" stroke="#3F8A4C" stroke-width="2.6"/><path d="M0-9C-11-10-13-17-13-20C-4-20 0-16 0-9ZM0-14C11-15 13-22 13-25C4-25 0-21 0-14Z" fill="#5BA862"/>'+(c?'<g transform="translate(0 -33)">'+cicek(c)+'</g>':''),
+cim=(n,c,x0,w,h)=>L(n,(i,r)=>A('sl',1.3+r*.8,'<path d="M'+(x0+i*w/n)+' 92q1-'+h*.6+' 4-'+(h*(.7+r*.4))+'q1 '+h*.4+' 1 '+(h*(.7+r*.4))+'Z" fill="'+c[i%c.length]+'"/>',-r*2)),
+dal='<path d="M0 0V-34M0-16L-13-30M0-20L13-36M0-34L-7-46M0-34L8-47M-13-30L-21-33M13-36L21-40" stroke="#6B4A33" stroke-width="3.4" stroke-linecap="round" fill="none"/>',
+yap=(x,y,c)=>'<path d="M'+x+' '+y+'q7-7 13 0q-6 7-13 0Z" fill="'+c+'"/>',Y=['#5BA862','#3F8A4C','#8BC06A'],T=['#E08A2E','#C9502B','#EDB23E'];
+const S=[
+ gok('#BCD6E4','#fff')+yer('#F7FBFD')+g(66,76,1.25,A('sl',3,dal))+g(180,78,.9,A('sl',3.6,dal,-1))+'<path d="M106 78q14-20 28 0Z" fill="#5E9A78"/><path d="M108 73q12-13 24 0Z" fill="#fff"/>'+kar(20),
+ gok('#DDE7DF','#fff')+yer('#8C6B4C')+g(88,78,1.35,dal)+A('kd',2.4,'<path d="M100 32l15-8" stroke="#6B4A33" stroke-width="4" stroke-linecap="round"/>')+g(140,36,1,A('m1',1.2,'<path d="M0 0L-26-7M0 0L30 11" stroke="#B9C4C6" stroke-width="5" stroke-linecap="round"/><path d="M4 2L32 12" stroke="#C9502B" stroke-width="7" stroke-linecap="round"/>')+A('m2',1.2,'<path d="M0 0L-26 6" stroke="#93A3A6" stroke-width="5" stroke-linecap="round"/><path d="M4-1L32-8" stroke="#C9502B" stroke-width="7" stroke-linecap="round"/>')+'<circle r="3.4" fill="#1E3E3F"/>'),
+ gok('#D5E9F2','#FFF6DC')+gunes(204,22,10)+yer('#7A5638')+L(5,i=>g(30+i*40,75,1.05,A('by',4,sap(''),-3+i*.35))),
+ gok('#CFE8F5','#FFF')+yer('#7DB453')+L(7,i=>g(20+i*33,78,.95+(i%2)*.25,A('by',4.4,sap(['#E36A98','#F2C230','#fff','#9C7BD1'][i%4]),-3.2+i*.22)))+A('ke',6,g(0,34,1,A('kn',.35,'<path d="M0 0C-9-12-17-6-10 1C-15 8-5 10 0 2Z" fill="#E08A2E"/>')+A('kn',.35,'<path d="M0 0C9-12 17-6 10 1C15 8 5 10 0 2Z" fill="#EDB23E"/>')+'<path d="M0-4V6" stroke="#3A2A1C" stroke-width="2"/>')),
+ gok('#D8EEF6','#FFF6DC')+yer('#7DB453')+[26,196].map(x=>'<rect x="'+(x-22)+'" y="38" width="58" height="40" rx="9" fill="#3F8A4C"/>'+L(6,i=>'<circle cx="'+(x-14+i*9)+'" cy="'+(46+(i%2)*13)+'" r="5" fill="#5BA862"/>')).join('')+'<path d="M118 78V62" stroke="#1E3E3F" stroke-width="5"/>'+[-1,1].map(k=>[34,50].map((w,i)=>'<path class="ak" d="M118 60Q'+(118+k*w*.5)+' '+(18+i*6)+' '+(118+k*w)+' 74" stroke="#4FA9D8" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="1 8"/>').join('')).join(''),
+ gok('#FCEBC0','#fff')+gunes(40,26,13)+yer('#8C6B4C')+'<path d="M84 34H232" stroke="#1E3E3F" stroke-width="4" stroke-linecap="round"/>'+[106,154,202].map((x,i)=>g(x,78,.75,A('sl',2,sap('#E36A98'),-i))+damla(x+9,36,2,1.5)).join(''),
+ gok('#FFDf9E','#fff')+gunes(200,24,15)+yer('#6FA94B')+cim(34,Y,0,240,24)+A('bc',5,'<g transform="translate(0 74)"><path d="M-6-8L-30-34" stroke="#1E3E3F" stroke-width="3.4" stroke-linecap="round"/><rect x="-12" y="-15" width="34" height="13" rx="5" fill="#C9502B"/><circle cx="-6" cy="0" r="5.5" fill="#1E3E3F"/><circle cx="16" cy="0" r="5.5" fill="#1E3E3F"/></g>'),
+ gok('#FBE3B4','#fff')+gunes(34,24,12)+yer('#7A5638')+[96,142,188].map((x,i)=>g(x,76,1.05,A('sl',2.4,sap(i==1?'#B08A5A':'#F2C230'),-i))).join('')+L(14,(i,r)=>A('mc',2.6,'<rect x="'+(76+r*140)+'" y="70" width="9" height="4" rx="2" fill="'+['#A8743F','#C08A50','#8A5C30'][i%3]+'" transform="rotate('+(i*29%50-25)+' '+(80+r*140)+' 72)"/>',-i*.12)),
+ gok('#E4EBD2','#FFF6DC')+yer('#8C6B4C')+L(26,(i,r)=>g(6+i*9,80,.36,A('by',4,'<path d="M0 0C-5-20-8-28-10-38M0 0C2-20 4-32 8-42M0 0V-36" stroke="'+Y[i%3]+'" stroke-width="6" fill="none" stroke-linecap="round"/>',-2.6+r)))+g(120,16,1,A('sp',1.4,'<path d="M-16-10H16L11 10H-11Z" fill="#AE8652"/>'))+L(12,(i,r)=>A('th',1.5,'<ellipse cx="'+(72+r*100)+'" cy="28" rx="2" ry="3" fill="#6B4A33"/>',-i*.125)),
+ gok('#F3E2C4','#fff')+yer('#7A5638')+[52,120,188].map((x,i)=>g(x,77,i==1?1.25:.95,A('by',4.6,'<path d="M0 0V-26" stroke="#6B4A33" stroke-width="5" stroke-linecap="round"/><circle cy="-38" r="15" fill="'+T[i]+'"/><circle cx="-10" cy="-30" r="10" fill="'+T[(i+1)%3]+'"/><circle cx="10" cy="-30" r="10" fill="'+T[(i+2)%3]+'"/>',-3+i*.4))).join(''),
+ gok('#E9DCC8','#fff')+yer('#8FA65A')+g(40,77,1.35,A('sl',3,dal))+L(14,(i,r)=>A('yd',3.2+r,yap(6+r*220,0,T[i%3]),-i*.47))+L(9,i=>yap(150+i*8,74-(i%3)*4,T[i%3]))+g(150,78,1,A('tr',2,'<path d="M0 0L30-66" stroke="#AE8652" stroke-width="4" stroke-linecap="round"/><path d="M-14 0H12M-13 0v7M-6 0v7M1 0v7M8 0v7" stroke="#1E3E3F" stroke-width="3" stroke-linecap="round"/>')),
+ gok('#C3D5E2','#fff')+yer('#F4F9FC')+'<path d="M96 78V44H132V54" stroke="#93A3A6" stroke-width="9" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M114 44V34" stroke="#93A3A6" stroke-width="5"/>'+g(114,32,1,A('vn',2.6,'<path d="M-13 0H13" stroke="#C9502B" stroke-width="7" stroke-linecap="round"/>'))+'<path d="M128 60l4 14l4-14Z" fill="#E6F6FF"/>'+damla(132,58,1,2.6)+kar(18)];
+const tk=document.querySelector('#takvim .tk'),li=[...tk.children];
+li.forEach((x,i)=>x.insertAdjacentHTML('afterbegin','<svg class="ms" viewBox="0 0 240 92" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+S[i]+'</svg>'));
+const m=new Date().getMonth(),tek=matchMedia('(max-width:700px)'),sec=i=>li.forEach((x,j)=>x.classList.toggle('akt',j===i)),sy=document.getElementById('tkS');
+const orta=()=>{if(!tek.matches)return;const c=tk.scrollLeft+tk.clientWidth/2;let b=0,e=1e9;li.forEach((x,i)=>{const f=Math.abs(x.offsetLeft+x.offsetWidth/2-c);if(f<e){e=f;b=i}});sec(b);sy.textContent=li[b].querySelector('b').textContent+' · '+(b+1)+' / 12'};
+const git=(i,b)=>{const x=li[(i+12)%12];tk.scrollTo({left:x.offsetLeft+x.offsetWidth/2-tk.clientWidth/2,behavior:b?'smooth':'auto'})};
+let z=0;tk.addEventListener('scroll',()=>{if(!z)z=requestAnimationFrame(()=>{z=0;orta()})},{passive:true});
+document.querySelectorAll('#takvim [data-ay-git]').forEach(b=>b.onclick=()=>git(li.findIndex(x=>x.classList.contains('akt'))+ +b.dataset.ayGit,true));
+const kur=()=>{if(tek.matches){git(m,false);orta()}else sec(m)};kur();addEventListener('load',kur);tek.addEventListener('change',kur);
+li.forEach((x,i)=>x.addEventListener('pointerdown',()=>{if(!tek.matches)sec(i)}));
+if('IntersectionObserver' in window)new IntersectionObserver(e=>tk.classList.toggle('uyu',!e[0].isIntersecting)).observe(tk)}
 const kv=document.getElementById('kvkk');
 document.getElementById('kvkkac').addEventListener('click',e=>{e.preventDefault();kv.showModal()});
 kv.addEventListener('click',e=>{if(e.target===kv||e.target.dataset.kapat!==undefined)kv.close()});
