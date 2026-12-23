@@ -40,6 +40,14 @@ textarea{min-height:70px;resize:vertical}
 .links a,.links button{justify-content:center;text-align:center}
 .hidden{display:none!important}
 .kirli{position:sticky;bottom:10px;background:var(--dark);color:#fff;border-radius:12px;padding:10px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between;box-shadow:0 6px 20px rgba(0,0,0,.2)}
+.prev,.imgrow img{cursor:zoom-in}
+.lb{border:0;padding:0;background:transparent;max-width:96vw;max-height:96vh}
+.lb::backdrop{background:rgba(10,15,15,.85)}
+.lb figure{margin:0;position:relative;display:flex;flex-direction:column;align-items:center}
+.lb img{max-width:94vw;max-height:84vh;border-radius:10px;display:block;background:#222}
+.lb figcaption{color:#fff;margin-top:10px;font-size:14px;text-align:center}
+.lb button{position:absolute;border:0;border-radius:50%;width:44px;height:44px;background:rgba(255,255,255,.92);font-size:24px;cursor:pointer;color:#1E3E3F}
+.lb .x{top:8px;right:8px}.lb .g{left:8px;top:calc(42vh - 22px)}.lb .i{right:8px;top:calc(42vh - 22px)}
 </style>
 </head>
 <body>
@@ -78,6 +86,8 @@ textarea{min-height:70px;resize:vertical}
  <div class="kirli hidden" id="kirli"><span>Kaydedilmemiş değişiklikler var.</span><button type="button" id="btn-save" class="btn ok">GitHub'a yayınla</button></div>
 </div>
 
+<dialog class="lb" id="lb" aria-label="Fotoğraf önizleme"><figure><img id="lbI" alt=""><figcaption id="lbC"></figcaption>
+<button type="button" class="x" id="lbX" aria-label="Kapat">×</button><button type="button" class="g" id="lbG" aria-label="Önceki">‹</button><button type="button" class="i" id="lbN" aria-label="Sonraki">›</button></figure></dialog>
 <script>
 const $=id=>document.getElementById(id);
 let data=null,sha=null,aktif='bitki';
@@ -189,6 +199,13 @@ $('btn-save').onclick=async()=>{const st=$('conn-status');const b=$('btn-save');
  finally{b.disabled=false;b.textContent="GitHub'a yayınla"}};
 $('btn-backup').onclick=async()=>{let d=data;if(!d){try{d=await (await fetch('data/site-data.json',{cache:'no-cache'})).json()}catch(e){alert('Veri alınamadı');return}}
  const a=el('a',{href:URL.createObjectURL(new Blob([JSON.stringify(d,null,2)],{type:'application/json'})),download:'site-data-yedek-'+new Date().toISOString().slice(0,10)+'.json'});document.body.append(a);a.click();a.remove()};
+let lbL=[],lbK=0;
+function lbGoster(){const im=lbL[lbK];$('lbI').src=im.src;const yol=im.getAttribute('src');const cap=im.closest('.imgrow')?.querySelectorAll('input')[1]?.value;$('lbC').textContent=(lbL.length>1?(lbK+1)+' / '+lbL.length+' · ':'')+(cap?cap+' · ':'')+yol;$('lbG').hidden=$('lbN').hidden=lbL.length<2}
+$('mod').addEventListener('click',e=>{const im=e.target.closest('.prev,.imgrow img');if(!im||!im.getAttribute('src'))return;
+ const kap=im.closest('details')||$('mod');lbL=[...kap.querySelectorAll('.prev,.imgrow img')].filter(x=>x.getAttribute('src')&&x.naturalWidth);if(!lbL.includes(im))lbL=[im];lbK=lbL.indexOf(im);lbGoster();$('lb').showModal()});
+$('lbX').onclick=()=>$('lb').close();$('lbG').onclick=()=>{lbK=(lbK-1+lbL.length)%lbL.length;lbGoster()};$('lbN').onclick=()=>{lbK=(lbK+1)%lbL.length;lbGoster()};
+$('lb').addEventListener('click',e=>{if(e.target===$('lb'))$('lb').close()});
+$('lb').addEventListener('keydown',e=>{if(e.key==='ArrowRight')$('lbN').click();if(e.key==='ArrowLeft')$('lbG').click()});
 window.addEventListener('beforeunload',e=>{if(!$('kirli').classList.contains('hidden')){e.preventDefault();e.returnValue=''}});
 </script>
 </body>

@@ -128,6 +128,25 @@ form .note a{color:var(--green);text-decoration:underline}
 .bv-b .btn{display:inline-flex;align-items:center;justify-content:center}
 .bv .kv-x{background:rgba(255,255,255,.92)}
 @media(max-width:520px){.bv-b{justify-content:center}.bv-p{flex:1}.bv-b .btn{order:-1;flex:1 1 100%}.bs-r{width:68px;height:68px}.bs-b{width:80px}}
+
+.hb{padding:5px 16px 5px 5px;transition:transform .25s,opacity .25s}
+.hb-p{display:flex;flex-direction:column;align-items:flex-start;line-height:1.15;text-align:left}
+.hb-p small{font-size:11px;font-weight:700;color:var(--gold);letter-spacing:.02em}
+.hb-p b{font-size:14px;color:var(--dark);max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hb-r{animation:hbNabiz 2.2s ease-out 1.2s 3}
+@keyframes hbNabiz{0%{box-shadow:0 0 0 0 rgba(47,143,106,.55)}70%{box-shadow:0 0 0 14px rgba(47,143,106,0)}100%{box-shadow:0 0 0 0 rgba(47,143,106,0)}}
+.hb:hover{transform:translateY(-2px)}
+.hb.sakla{opacity:0;pointer-events:none;transform:translateY(12px)}
+.hbt{position:fixed;right:18px;bottom:84px;z-index:41;width:min(300px,calc(100vw - 24px));background:var(--card);border-radius:14px;box-shadow:0 12px 32px rgba(0,0,0,.22);padding:14px 16px;display:flex;flex-direction:column;gap:4px;animation:hbtGel .35s ease-out}
+.hbt[hidden]{display:none}
+.hbt::after{content:"";position:absolute;right:34px;bottom:-7px;width:14px;height:14px;background:var(--card);transform:rotate(45deg)}
+.hbt small{font-size:11px;font-weight:700;color:var(--gold)}.hbt b{font:700 19px var(--fd);color:var(--dark);padding-right:24px}
+.hbt span{font-size:13.5px;line-height:1.5;color:var(--soft)}
+.hbt-i{margin-top:6px;align-self:flex-start;border:0;background:var(--dark);color:#fff;border-radius:30px;padding:8px 14px;font:700 13px var(--fs);cursor:pointer}
+.hbt-k{position:absolute;top:6px;right:8px;width:30px;height:30px;border:0;background:none;font-size:20px;color:var(--soft);cursor:pointer}
+@keyframes hbtGel{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.hb-r,.hbt{animation:none}}
+@media(max-width:480px){.hb{right:12px;bottom:12px;padding:4px 12px 4px 4px}.hb-p{display:flex}.hb-p b{max-width:110px;font-size:13px}.hb-r{width:42px;height:42px}.hbt{right:12px;bottom:74px}}
 </style>
 </head>
 <body>
@@ -162,10 +181,10 @@ header.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--b
 <header class="nav">
  <div class="wrap">
   <a class="logo" href="#ust" aria-label="YSN Yapı Dekorasyon ve Peyzaj ana sayfa"><img src="logo/logo-yatay.png" alt="YSN Yapı Dekorasyon ve Peyzaj logosu"></a>
-  <ul><li><a href="#hakkimizda">Hakkımızda</a></li><li><a href="#hizmetler">Hizmetler</a></li><li><a href="#surec">Süreç</a></li><li><a href="#galeri">Galeri</a></li><li><a href="#sss">SSS</a></li><li><a href="#iletisim">İletişim</a></li></ul>
+  <ul><li><a href="#hakkimizda">Hakkımızda</a></li><li><a href="#hizmetler">Hizmetler</a></li><li><a href="#surec">Süreç</a></li><li><a href="#galeri">Galeri</a></li><li><a href="#bitkiler">Bitkiler</a></li><li><a href="#sss">SSS</a></li><li><a href="#iletisim">İletişim</a></li></ul>
   <a class="btn bwa" href="https://wa.me/905374995599" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.8-1.1-4.6-4-4.8-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg><span>WhatsApp</span></a>
  </div>
- <nav class="mnav" aria-label="Bölümler"><a href="#hakkimizda">Hakkımızda</a><a href="#peyzaj">Peyzaj</a><a href="#dekorasyon">Dekorasyon</a><a href="#galeri">Galeri</a><a href="#sss">SSS</a><a href="#iletisim">İletişim</a></nav>
+ <nav class="mnav" aria-label="Bölümler"><a href="#hakkimizda">Hakkımızda</a><a href="#peyzaj">Peyzaj</a><a href="#dekorasyon">Dekorasyon</a><a href="#galeri">Galeri</a><a href="#bitkiler">Bitkiler</a><a href="#sss">SSS</a><a href="#iletisim">İletişim</a></nav>
 </header>
 
 <style>
@@ -493,7 +512,7 @@ footer .bot{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding-t
 <footer>
  <div class="wrap">
   <div><span class="lg"><img src="logo/logo-yatay-beyaz.png" alt="YSN Yapı Dekorasyon ve Peyzaj"></span><p style="margin:0;max-width:30em">Peyzaj tasarım ve uygulama, bahçe bakımı, alçı, alçıpan, asma tavan, mantolama, boya ve tadilat işlerinde tek ekip, tek muhatap.</p></div>
-  <div><h4>Hizmetler</h4><ul><li><a href="#peyzaj">Peyzaj ve bahçe</a></li><li><a href="#dekorasyon">Dekorasyon ve tadilat</a></li><li><a href="#surec">Çalışma şeklimiz</a></li><li><a href="#galeri">Galeri</a></li></ul></div>
+  <div><h4>Hizmetler</h4><ul><li><a href="#peyzaj">Peyzaj ve bahçe</a></li><li><a href="#dekorasyon">Dekorasyon ve tadilat</a></li><li><a href="#surec">Çalışma şeklimiz</a></li><li><a href="#galeri">Galeri</a></li><li><a href="#bitkiler">Bitki kataloğu</a></li></ul></div>
   <div><h4>İletişim</h4><ul><li><a class="tel" href="tel:+905374995599">0537 499 55 99</a></li><li><a href="https://wa.me/905374995599" target="_blank" rel="noopener noreferrer">WhatsApp</a></li><li><a href="https://www.instagram.com/ysnyapidekorasyonpeyzaj/" target="_blank" rel="noopener noreferrer">Instagram</a></li><li><a href="https://www.youtube.com/@ysnyapidekorasyonpeyzaj" target="_blank" rel="noopener noreferrer">YouTube</a></li><li><a href="mailto:ysnyapidekorasyonpeyzaj@gmail.com" style="word-break:break-all">ysnyapidekorasyonpeyzaj@gmail.com</a></li></ul></div>
   <div class="bot"><span>© 2026 YSN Yapı Dekorasyon ve Peyzaj</span><span>Tüm hakları saklıdır.</span></div>
  </div>
@@ -520,7 +539,8 @@ footer .bot{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding-t
  </div>
 </dialog>
 
-<button type="button" id="hb" class="hb" hidden aria-label="Haftanın bitkisini incele"><span class="hb-r"><img alt=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 21c0-9 5-15 15-16-1 10-6 15-15 16z"/><path d="M5 21l8-8"/></svg></span><span class="hb-p">Haftanın Bitkisi</span></button>
+<button type="button" id="hb" class="hb" hidden aria-label="Haftanın bitkisini incele"><span class="hb-r"><img alt=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 21c0-9 5-15 15-16-1 10-6 15-15 16z"/><path d="M5 21l8-8"/></svg></span><span class="hb-p"><small>🌿 Haftanın Bitkisi</small><b id="hbAd"></b></span></button>
+<div class="hbt" id="hbt" hidden role="status"><button type="button" class="hbt-k" id="hbtK" aria-label="Kapat">×</button><small>🌿 Bu haftanın bitkisi</small><b id="hbtA"></b><span id="hbtN"></span><button type="button" class="hbt-i" id="hbtI">Fotoğraflarını incele →</button></div>
 <dialog id="bv" class="bv" aria-label="Bitki kataloğu">
  <div class="bv-k">
   <button type="button" class="kv-x" data-kapat aria-label="Kapat">×</button>
@@ -613,6 +633,19 @@ bv.addEventListener('click',e=>{const f=e.target.closest('[data-f]'),y=e.target.
  if(f)fotoGit(fi+ +f.dataset.f,true);else if(y)bitkiAc(bi+ +y.dataset.y);else if(e.target===bv||e.target.closest('[data-kapat]'))bv.close()});
 bv.addEventListener('keydown',e=>{if(e.key==='ArrowRight')fotoGit(fi+1,true);if(e.key==='ArrowLeft')fotoGit(fi-1,true)});
 hb.addEventListener('click',()=>bitkiAc(0));
+
+function hbKur(p){
+ document.getElementById('hbAd').textContent=p.name||'';
+ const t=document.getElementById('hbt'),kisa=(p.note||p.summary||'').split(/(?<=[.!?])\s/)[0];
+ document.getElementById('hbtA').textContent=p.name||'';document.getElementById('hbtN').textContent=[p.sun,p.water].filter(Boolean).join(' · ')+(kisa?' — '+kisa:'');
+ const kapat=()=>{t.hidden=true;try{sessionStorage.setItem('hbt','1')}catch(e){}};
+ document.getElementById('hbtK').onclick=kapat;document.getElementById('hbtI').onclick=()=>{kapat();bitkiAc(0)};
+ hb.addEventListener('click',kapat);
+ let gor=false;try{gor=sessionStorage.getItem('hbt')==='1'}catch(e){}
+ if(!gor)setTimeout(()=>{if(!bv.open&&!document.querySelector('dialog[open]'))t.hidden=false},5000);
+ const sec=document.getElementById('bitkiler'),iletisim=document.getElementById('iletisim');
+ if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{const gizle=es.some(e=>e.isIntersecting);hb.classList.toggle('sakla',gizle);if(gizle)t.hidden=true},{threshold:.25});[sec,iletisim].forEach(x=>x&&io.observe(x))}
+}
 function bitkiSerit(){
  const bs=document.getElementById('bs');bs.textContent='';
  const mk=(lbl,src,i,cls)=>{const b=document.createElement('button');b.type='button';b.className='bs-b '+(cls||'');b.dataset.i=i;b.setAttribute('role','listitem');
@@ -656,7 +689,7 @@ fetch('data/site-data.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then
  bit=(d.weeklyPlants||[]).filter(p=>p&&p.name);if(!bit.length)return;
  bitkiSerit();
  const ti=hb.querySelector('img'),th=bit[0].thumb||(fotolar(bit[0])[0]||{}).src;ti.onerror=()=>hb.classList.add('yok');if(th)ti.src=th;else hb.classList.add('yok');
- hb.hidden=false;
+ hb.hidden=false;hbKur(bit[0]);
 }).catch(()=>{});
 
 const inFrame=(()=>{try{return window.self!==window.top}catch(e){return true}})();

@@ -2,6 +2,13 @@
 
 Her sürümün kayıt (commit) numarası yazılıdır. Eski bir sürüme bakmak için: depo sayfası → "Commits" → numaraya tıklayın.
 
+## v1.4 — 23.12.2026
+- Haftanın Bitkisi balonu: bitkinin adı balonda yazıyor (telefonda da), dikkat çeken kısa nabız efekti
+- 5 saniye sonra açılan bilgi kartı (bitki adı, güneş/su, kısa bilgi, "Fotoğraflarını incele"); oturum başına bir kez
+- Balon, bitki kataloğu ve iletişim bölümündeyken gizleniyor (formun önünü kapatmıyor)
+- Menüye "Bitkiler" bağlantısı
+- Yönetim paneli: fotoğrafa tıklayınca büyük önizleme (oklarla gezilebilir)
+
 ## v1.3 — 16.12.2026
 - Yazı tipi: başlıklar Fraunces, metinler DM Sans
 - Öncesi/Sonrası: kaydırma çizgili karşılaştırma (şu an "Örnek tasarım" etiketli temsili görsel)
