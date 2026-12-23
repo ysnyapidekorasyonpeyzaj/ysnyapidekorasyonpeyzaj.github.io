@@ -174,14 +174,15 @@ form .note a{color:var(--green);text-decoration:underline}
 .muz:focus-visible{outline:3px solid var(--green2);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){.muz-c i{animation:none}}
 @media(max-width:600px){.muz{left:12px;bottom:14px;width:46px;padding:0;justify-content:center}.muz-t{display:none}}
-.bs-r{position:relative}
+.bs-r,.hb-r{position:relative}
+.hb-r svg.bl{display:block}
 /* ---- bloom (copy from here) ---- */
 .bl{position:absolute;inset:3px;width:calc(100% - 6px);height:calc(100% - 6px);border-radius:50%;pointer-events:none;overflow:visible}
 .bl .bg{opacity:0;transition:opacity .3s}
 .bl .p{transform:rotate(calc(var(--r,0deg) - 60deg)) scale(0);opacity:0;transition:transform .55s cubic-bezier(.3,1.5,.5,1) var(--d,0ms),opacity .25s var(--d,0ms)}
-.bs-b:hover .bl .bg,.bs-b:focus-visible .bl .bg,.bs-b.bloom .bl .bg{opacity:.9}
-.bs-b:hover .bl .p,.bs-b:focus-visible .bl .p,.bs-b.bloom .bl .p{transform:rotate(var(--r,0deg)) scale(1);opacity:1}
-.bs-b:hover .bl .sh,.bs-b.bloom .bl .sh{animation:blSh 1.6s ease-in-out .7s infinite alternate}
+.blh:hover .bl .bg,.blh:focus-visible .bl .bg,.blh.bloom .bl .bg{opacity:.9}
+.blh:hover .bl .p,.blh:focus-visible .bl .p,.blh.bloom .bl .p{transform:rotate(var(--r,0deg)) scale(1);opacity:1}
+.blh:hover .bl .sh,.blh.bloom .bl .sh{animation:blSh 1.6s ease-in-out .7s infinite alternate}
 @keyframes blSh{to{opacity:.55}}
 @media(prefers-reduced-motion:reduce){.bl .p{transform:rotate(var(--r,0deg)) scale(1)!important;transition:opacity .2s!important}.bl .sh{animation:none!important}}
 </style>
@@ -694,7 +695,7 @@ bvF.addEventListener('scroll',()=>{const n=Math.round(bvF.scrollLeft/Math.max(1,
 bv.addEventListener('click',e=>{const f=e.target.closest('[data-f]'),y=e.target.closest('[data-y]');
  if(f)fotoGit(fi+ +f.dataset.f,true);else if(y)bitkiAc(bi+ +y.dataset.y);else if(e.target===bv||e.target.closest('[data-kapat]'))bv.close()});
 bv.addEventListener('keydown',e=>{if(e.key==='ArrowRight')fotoGit(fi+1,true);if(e.key==='ArrowLeft')fotoGit(fi-1,true)});
-hb.addEventListener('click',()=>bitkiAc(0));
+hb.addEventListener('click',()=>acGecikmeli(hb,()=>bitkiAc(0)));
 
 function hbKur(p){
  document.getElementById('hbAd').textContent=p.name||'';
@@ -704,7 +705,7 @@ function hbKur(p){
  document.getElementById('hbtK').onclick=kapat;document.getElementById('hbtI').onclick=()=>{kapat();bitkiAc(0)};
  hb.addEventListener('click',kapat);
  let gor=false;try{gor=sessionStorage.getItem('hbt')==='1'}catch(e){}
- if(!gor)setTimeout(()=>{if(!bv.open&&!document.querySelector('dialog[open]'))t.hidden=false},3000);
+ if(!gor)setTimeout(()=>{if(!bv.open&&!document.querySelector('dialog[open]')&&!hb.classList.contains('sakla'))t.hidden=false},3000);
  const sec=document.getElementById('bitkiler'),iletisim=document.getElementById('iletisim');
  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{const gizle=es.some(e=>e.isIntersecting);hb.classList.toggle('sakla',gizle);if(gizle)t.hidden=true},{threshold:.25});[sec,iletisim].forEach(x=>x&&io.observe(x))}
 }
@@ -773,22 +774,25 @@ function blBuild(cfg){
 }
 function blAttach(btn,key){ // lazy: build on first interaction
  const cfg=BL_CFG[key];if(!cfg)return;
- const ring=btn.querySelector('.bs-r'),add=()=>{if(!ring.querySelector('.bl'))ring.append(blBuild(cfg))};
+ const ring=btn.querySelector('.bs-r,.hb-r'),add=()=>{if(!ring.querySelector('.bl'))ring.append(blBuild(cfg))};btn.classList.add('blh');btn._blAdd=add;
  btn.addEventListener('pointerenter',add);btn.addEventListener('focus',add);
- btn.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;add();
+ btn.addEventListener('pointerdown',e=>{btn._touch=e.pointerType!=='mouse';if(e.pointerType==='mouse')return;add();
   requestAnimationFrame(()=>{btn.classList.add('bloom');clearTimeout(btn._bt);btn._bt=setTimeout(()=>btn.classList.remove('bloom'),1800)})});
 }
 const BL_SLUG={'lavanta':'lavanta','zeytin':'zeytin','biberiye':'biberiye','oya-agaci':'oya','alev-calisi':'alev','zakkum':'zakkum','limon-servi':'limonservi','taflan':'taflan','gul':'gul','yildiz-yasemin':'yasemin'};
 const blKey=p=>{if(p.bloom)return p.bloom;const m=String(p.thumb||(fotolar(p)[0]||{}).src||'').match(/bitki-(.+?)-\d/);return m?BL_SLUG[m[1]]:null};
+function blOyna(btn,ms){if(!btn._blAdd)return;btn._blAdd();requestAnimationFrame(()=>{btn.classList.add('bloom');clearTimeout(btn._bt);btn._bt=setTimeout(()=>btn.classList.remove('bloom'),ms||1800)})}
+const acGecikmeli=(btn,fn)=>{if(btn._touch){btn._touch=false;setTimeout(fn,850)}else fn()};
 function bitkiSerit(){
  const bs=document.getElementById('bs');bs.textContent='';
  const mk=(lbl,src,i,cls)=>{const b=document.createElement('button');b.type='button';b.className='bs-b '+(cls||'');b.dataset.i=i;b.setAttribute('role','listitem');
   const r=document.createElement('span');r.className='bs-r';if(src){const im=document.createElement('img');im.loading='lazy';im.decoding='async';im.src=src;im.alt='';im.onerror=()=>{im.remove();r.innerHTML=hb.querySelector('svg').outerHTML};r.append(im)}else r.textContent='Tümü';
-  const t=document.createElement('span');t.className='bs-t';t.textContent=lbl;b.append(r,t);b.onclick=()=>bitkiAc(i);bs.append(b);if(!cls&&bit[i])blAttach(b,blKey(bit[i]))};
+  const t=document.createElement('span');t.className='bs-t';t.textContent=lbl;b.append(r,t);b.onclick=()=>acGecikmeli(b,()=>bitkiAc(i));bs.append(b);if(!cls&&bit[i])blAttach(b,blKey(bit[i]))};
  mk('Tüm katalog','',0,'tum');
  bit.forEach((p,i)=>mk(p.name,p.thumb||(fotolar(p)[0]||{}).src,i));
  document.getElementById('bsO').onclick=()=>bs.scrollBy({left:bs.clientWidth*.8,behavior:'smooth'});
  document.getElementById('bitkiler').hidden=false;
+ if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();[...bs.querySelectorAll('.bs-b:not(.tum)')].forEach((b,k)=>setTimeout(()=>blOyna(b,1600),300+k*260))}},{threshold:.6});io.observe(bs)}
 }
 let baL=[];const ba=document.getElementById('ba'),baR=document.getElementById('baR');
 const baPos=v=>ba.style.setProperty('--pos',v+'%');
@@ -824,7 +828,7 @@ fetch('data/site-data.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then
  bit=(d.weeklyPlants||[]).filter(p=>p&&p.name);if(!bit.length)return;
  bitkiSerit();
  const ti=hb.querySelector('img'),th=bit[0].thumb||(fotolar(bit[0])[0]||{}).src;ti.onerror=()=>hb.classList.add('yok');if(th)ti.src=th;else hb.classList.add('yok');
- hb.hidden=false;hbKur(bit[0]);
+ hb.hidden=false;hbKur(bit[0]);blAttach(hb,blKey(bit[0]));setTimeout(()=>blOyna(hb,2200),1400);
 }).catch(()=>{});
 
 const inFrame=(()=>{try{return window.self!==window.top}catch(e){return true}})();

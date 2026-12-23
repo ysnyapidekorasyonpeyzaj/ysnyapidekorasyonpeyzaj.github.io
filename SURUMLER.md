@@ -2,6 +2,12 @@
 
 Her sürümün kayıt (commit) numarası yazılıdır. Eski bir sürüme bakmak için: depo sayfası → "Commits" → numaraya tıklayın.
 
+## v1.9 — 23.12.2026
+- Çiçek animasyonu düzeltmeleri: telefonda dokununca önce çiçek açılıyor, bitki penceresi ~0,85 sn sonra açılıyor (önceden pencere animasyonu kapatıyordu)
+- Ortadaki "Haftanın Bitkisi" balonunda da çiçek animasyonu; sayfa açıldıktan kısa süre sonra bir kez kendiliğinden açılıyor, üzerine gelince tekrar
+- Bitki kataloğu ekrana gelince balonlar sırayla bir kez kendiliğinden çiçek açıyor (fark edilsin diye)
+- Bilgi kartı, katalog ekrandayken açılmıyor (balonların üstünü kapatmasın)
+
 ## v1.8 — 23.12.2026 (performans ve düzeltmeler)
 - Galeri ve bitki küçük resimleri artık gerçekten "ihtiyaç olunca" yükleniyor (açılışta ~1,2 MB daha az)
 - Öncesi/Sonrası görselleri ekrana gelince yükleniyor (~680 KB daha az)
