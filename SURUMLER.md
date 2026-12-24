@@ -2,6 +2,9 @@
 
 Her sürümün kayıt (commit) numarası yazılıdır. Eski bir sürüme bakmak için: depo sayfası → "Commits" → numaraya tıklayın.
 
+## v3.1 — 24.12.2026
+- Yeni fon müziği: "Zeytin Gölgesi" (Gemini ile üretildi, 1:45); ses seviyesi fon için düşürüldü, sondaki sessizlik kesildi
+
 ## v3.0 — 23.12.2026
 - Hizmet kartları: anime kaldırıldı; 9 fotoğraf gerçekçi ışık, rüzgâr, su ve kamera hareketiyle canlanıyor, fareyi izliyor
 - Bakım takvimi: çizimler yerine her aya özel gerçek bahçe fotoğrafı ve hava durumu (js/takvim-foto.js, img/t/)
