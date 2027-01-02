@@ -2,6 +2,11 @@
 
 Her sürümün kayıt (commit) numarası yazılıdır. Eski bir sürüme bakmak için: depo sayfası → "Commits" → numaraya tıklayın.
 
+## v3.3 — 02.01.2027
+- Zakkum katalogdan ve "Bahçeme ne uyar?" testinden kaldırıldı
+- Yönetim paneline "Ana ekran" bölümü: başlık, alt satır, küçük yazı ve kapak fotoğrafı değiştirilebilir
+- Bulut, kuş, çiçek ve nilüfer sahneleri yumuşatıldı; galeride yaprak gölgesi kaldırıldı; güven şeridi hizalandı
+
 ## v3.2 — 02.01.2027
 - Bitki bilgileri: zakkum, lavanta ve taflan zehir uyarıları; limon servi değerleri; testte su biriken toprak ve sert kış uyarısı; takvimde budama ve sulama düzeltmeleri
 - Hizmet bölgesi Kahramanmaraş ili; vaatler yumuşatıldı; kapakta ön fiyat satırı, kartlarda "Bu iş için fiyat sor" (formda hizmeti seçer)

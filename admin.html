@@ -102,7 +102,7 @@ textarea{min-height:70px;resize:vertical}
 <script>
 const $=id=>document.getElementById(id);
 let data=null,sha=null,aktif='bitki';
-const BOS={siteInfo:{},services:[],weeklyPlants:[],beforeAfterEnabled:false,beforeAfter:[],testimonials:[],gallery:[]};
+const BOS={siteInfo:{},hero:{},services:[],weeklyPlants:[],beforeAfterEnabled:false,beforeAfter:[],testimonials:[],gallery:[]};
 const MOD={
  bitki:{ad:'🌿 Haftanın Bitkisi',key:'weeklyPlants',aciklama:'En üstteki bitki "bu haftanın bitkisi" olarak alttaki balonda görünür. Her bitkiye 3 veya daha fazla fotoğraf ekleyebilirsiniz.',
   bas:x=>x.name,resim:x=>x.thumb||(x.images&&x.images[0]&&x.images[0].src),
@@ -124,6 +124,8 @@ const MOD={
   bas:x=>x.title,resim:x=>x.image,
   yeni:()=>({title:'',category:'peyzaj',meta:'',image:''}),
   alan:[['title','Başlık','text'],['category','Kategori','sel',[['peyzaj','Peyzaj'],['dekorasyon','Dekorasyon']]],['image','Fotoğraf (img/...)','img']]},
+ kapak:{ad:'🏠 Ana ekran',obj:'hero',aciklama:'Siteye girince ilk görünen yazılar. Başlık sitede kendiliğinden büyük harfle görünür. Boş bırakılan alanda sitenin varsayılan yazısı kalır. Değiştirdikten sonra yayınlamayı unutmayın; sitede 1-2 dakika içinde görünür.',
+  alan:[['title','Ana başlık (kısa tutun, en çok 60 harf önerilir)','area'],['sub','Başlığın altındaki satır','area'],['note','Düğmelerin altındaki küçük yazı','area'],['image','Kapak fotoğrafı (img/..., boşsa şimdiki iki fotoğraf kalır)','img']]},
  iletisim:{ad:'📞 İletişim ve künye',obj:'siteInfo',aciklama:'Buradaki bilgiler sitedeki telefon, WhatsApp, e-posta ve sosyal medya bağlantılarını günceller. "Künye" alanları sitenin altındaki Künye penceresinde görünür; boş bırakılan alan sitede gösterilmez.',
   alan:[['phone','Telefon (görünen)','text'],['whatsapp','WhatsApp numarası (90 ile, boşluksuz: 905374995599)','text'],['email','E-posta','text'],['instagram','Instagram adresi','text'],['youtube','YouTube adresi','text'],['hours','Çalışma saatleri (ör. Pzt–Cmt 08:00–19:00)','text'],['serviceArea','Hizmet bölgesi','text'],['owner','Künye – İşletme sahibi (ad soyad)','text'],['address','Künye – Açık adres','area'],['taxOffice','Künye – Vergi dairesi','text'],['taxNo','Künye – Vergi kimlik no / T.C. no','text'],['chamber','Künye – Oda / sicil no (varsa)','text']]},
  yukle:{ad:'⬆️ Fotoğraf yükle'}

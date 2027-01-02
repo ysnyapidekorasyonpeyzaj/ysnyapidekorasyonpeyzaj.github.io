@@ -13,6 +13,12 @@
     "taxNo": "",
     "chamber": ""
   },
+  "hero": {
+    "title": "Kahramanmaraş'ta bahçe tasarımı, boya ve tadilat",
+    "sub": "Bahçe tasarımı peyzaj mimarından · Alçı, alçıpan, mantolama ve boya · Kalem kalem yazılı teklif",
+    "note": "Fotoğraf ve yaklaşık ölçü gönderin, ön fiyat verelim. Kesin fiyat, ücretsiz keşiften sonra yazılı teklifle belirlenir.",
+    "image": ""
+  },
   "services": [
     {
       "group": "peyzaj",
@@ -257,31 +263,6 @@
         }
       ],
       "note": "İlkbaharda canlı kırmızıya dönen genç sürgünleriyle bahçe sınırlarında şık bir çit oluşturur. Düzenli şekil budamasıyla yıl boyu sık ve düzenli kalır."
-    },
-    {
-      "id": "zakkum",
-      "week": "Hafta 6",
-      "name": "Zakkum",
-      "latin": "Nerium oleander",
-      "sun": "Tam Güneş",
-      "water": "Az Sulama",
-      "climate": "Yüksek sıcağa çok dayanıklı",
-      "thumb": "img/k/bitki-zakkum-1-genel.jpg",
-      "images": [
-        {
-          "src": "img/bitki-zakkum-1-genel.jpg",
-          "caption": "Genel Görünüm (Çiçekli Çalı)"
-        },
-        {
-          "src": "img/bitki-zakkum-2-bahce.jpg",
-          "caption": "Taş Duvar Boyunca Peyzaj"
-        },
-        {
-          "src": "img/bitki-zakkum-3-detay.jpg",
-          "caption": "Pembe Zakkum Çiçeği Detayı"
-        }
-      ],
-      "note": "Yaz aylarında uzun süre çiçekli kalan, sıcağa ve kireçli topraklara dayanıklı güçlü bir çalıdır. Bütün parçaları çok zehirlidir, yutulursa ölüme yol açabilir. Çocukların ve hayvanların girdiği alana dikilmemelidir."
     },
     {
       "id": "limon-servi",

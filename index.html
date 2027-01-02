@@ -975,6 +975,9 @@ function yorumKur(d){const l=(d.testimonials||[]).filter(x=>x&&x.published&&x.te
  document.getElementById('yorumlar').hidden=false}
 let WA='905374995599',TEL='0537 499 55 99';window.YSN_WA=WA;
 function metinDegis(a,b){const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())if(n.nodeValue.includes(a))n.nodeValue=n.nodeValue.split(a).join(b)}
+/* Ana ekran yazıları ve kapak fotoğrafı: yönetim panelindeki "Ana ekran" bölümünden gelir; boş alan varsayılanı korur */
+function kapakKur(k){if(!k)return;const H=document.querySelector('.hero');[['title','h1'],['sub','.tx>p:not(.onf)'],['note','.onf']].forEach(([a,s])=>{const v=String(k[a]||'').trim(),e=H.querySelector(s);if(v&&e&&e.textContent!==v)e.textContent=v});
+ const r=String(k.image||'').trim();if(/^img\/[\w.\/-]+$/.test(r)){const i=new Image();i.onload=()=>{const P=H.querySelector('.ph');P.querySelectorAll('img').forEach(x=>x.remove());i.alt='Bakımlı bahçe ve ev cephesi, temsili görsel';P.prepend(i);P.classList.add('tek')};i.src=r}}
 function bilgiKur(i){if(!i)return;const tel0='0537 499 55 99',mail0='ysnyapidekorasyonpeyzaj@gmail.com';
  if(i.whatsapp&&/^\d{10,15}$/.test(i.whatsapp)&&i.whatsapp!==WA){document.querySelectorAll('a[href*="wa.me/'+WA+'"]').forEach(a=>a.href=a.href.replace('wa.me/'+WA,'wa.me/'+i.whatsapp));WA=window.YSN_WA=i.whatsapp}
  if(i.phone&&i.phone!==tel0){const t=i.phone.replace(/[^\d+]/g,'');document.querySelectorAll('a[href^="tel:"]').forEach(a=>a.href='tel:'+(t.startsWith('0')?'+9'+t:t));metinDegis(tel0,i.phone);TEL=i.phone}
@@ -986,7 +989,7 @@ function bilgiKur(i){if(!i)return;const tel0='0537 499 55 99',mail0='ysnyapideko
 
 fetch('data/site-data.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(d=>{
  if(!d)return;
- bilgiKur(d.siteInfo);
+ bilgiKur(d.siteInfo);kapakKur(d.hero);
  if(Array.isArray(d.services)&&d.services.length)svYeni(d.services);
  if(Array.isArray(d.gallery)&&d.gallery.length)galYeni(d.gallery);
  baKur(d);yorumKur(d);
@@ -1077,7 +1080,7 @@ kn.addEventListener('click',e=>{if(e.target===kn||e.target.closest('[data-kapat]
 }
 </script>
 <script src="js/takvim-foto.js?v=3.0" defer></script>
-<script src="js/bahcem.js?v=3.2" defer></script>
+<script src="js/bahcem.js?v=3.3" defer></script>
 <script src="js/canli-foto.js?v=3.0" defer></script>
 <script src="js/arka-plan.js?v=3.0" defer></script>
 <style>
@@ -1086,6 +1089,11 @@ kn.addEventListener('click',e=>{if(e.target===kn||e.target.closest('[data-kapat]
 #bvW{background:var(--green);color:#fff}#send{background:transparent;color:var(--green);border:1px solid var(--green)}
 .hero p.onf{margin:14px 0 0;font-size:15px;line-height:1.5;text-transform:none;letter-spacing:0}
 #hbt{display:none!important}
+.hero .ph.tek{grid-template-columns:minmax(0,1fr)}.hero .ph.tek img{display:block;position:absolute;inset:0;border:0}
+/* v3.3: yumuşak sahneler, hizalı güven şeridi */
+.ap .blt{filter:blur(9px);opacity:.45!important}.ap .ks{opacity:.5}.ap .nl{opacity:.5;filter:blur(1px)}#bahcem .ot{opacity:.55;filter:blur(1.5px)}
+#galeri .dal{display:none}#hizmetler .dal{opacity:.12}
+.trust div.wrap{padding-block:0;padding-left:max(16px,calc((100% - 1180px)/2));border:0}
 .hb .hb-r{width:48px;height:48px;padding:2px}.hb .hb-p b{font-size:15px;max-width:170px}.hb .hb-p small{font-size:12px}
 .hb{gap:9px;padding:5px 16px 5px 5px}
 @media(min-width:701px){.hb{left:auto;right:76px;bottom:14px;transform:none}.hb:hover{transform:translateY(-3px)}.hb.sakla{transform:translateY(16px)}}
