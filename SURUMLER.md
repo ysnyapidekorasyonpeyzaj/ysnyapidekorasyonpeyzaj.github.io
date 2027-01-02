@@ -2,6 +2,11 @@
 
 Her sürümün kayıt (commit) numarası yazılıdır. Eski bir sürüme bakmak için: depo sayfası → "Commits" → numaraya tıklayın.
 
+## v3.2 — 02.01.2027
+- Bitki bilgileri: zakkum, lavanta ve taflan zehir uyarıları; limon servi değerleri; testte su biriken toprak ve sert kış uyarısı; takvimde budama ve sulama düzeltmeleri
+- Hizmet bölgesi Kahramanmaraş ili; vaatler yumuşatıldı; kapakta ön fiyat satırı, kartlarda "Bu iş için fiyat sor" (formda hizmeti seçer)
+- WhatsApp düğmeleri azaltıldı; "Haftanın Bitkisi" balonu küçültülüp sağ alta alındı, açılış bilgi kartı kaldırıldı; telefonda teklif düğmesi ilk ekranda
+
 ## v3.1 — 24.12.2026
 - Yeni fon müziği: "Zeytin Gölgesi" (Gemini ile üretildi, 1:45); ses seviyesi fon için düşürüldü, sondaki sessizlik kesildi
 

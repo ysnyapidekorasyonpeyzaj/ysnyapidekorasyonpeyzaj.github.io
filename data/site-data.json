@@ -6,7 +6,7 @@
     "instagram": "https://www.instagram.com/ysnyapidekorasyonpeyzaj/",
     "youtube": "https://www.youtube.com/@ysnyapidekorasyonpeyzaj",
     "hours": "",
-    "serviceArea": "Türkiye geneli",
+    "serviceArea": "Kahramanmaraş ili",
     "owner": "",
     "address": "",
     "taxOffice": "",
@@ -30,7 +30,7 @@
     {
       "group": "peyzaj",
       "title": "Peyzaj uygulama",
-      "desc": "Çizilen proje birebir sahaya taşınır. Toprak hazırlığından son dikime kadar her adımı aynı ekip, planlı ve temiz şekilde yürütür.",
+      "desc": "Onayladığınız projeyi bahçenizde uyguluyoruz. Toprak hazırlığından son dikime kadar her adımı aynı ekip, planlı ve temiz şekilde yürütür.",
       "items": [
         "Hafriyat ve toprak hazırlığı",
         "Ağaç, çalı ve çiçek dikimi",
@@ -43,7 +43,7 @@
     {
       "group": "peyzaj",
       "title": "Bahçe bakımı",
-      "desc": "Bahçeniz ilk günkü gibi kalsın. Mevsime göre planlanan düzenli bakımla siz sadece keyfini çıkarın, gerisini biz düşünelim.",
+      "desc": "Çim biçme, budama ve gübrelemeyi mevsimine göre, düzenli olarak yapıyoruz.",
       "items": [
         "Çim biçme ve havalandırma",
         "Budama ve şekil verme",
@@ -56,7 +56,7 @@
     {
       "group": "dekorasyon",
       "title": "Alçı işleri",
-      "desc": "Pürüzsüz, çatlaksız duvar ve tavanlar boyanın da ömrünü uzatır. Kartonpiyer gibi detaylarla mekânınıza zarafet katıyoruz.",
+      "desc": "Duvar ve tavanları boyaya hazırlıyor, çatlakları onarıyoruz. İsterseniz kartonpiyer de uyguluyoruz.",
       "items": [
         "Kaba ve saten alçı",
         "Kartonpiyer ve göbek uygulaması",
@@ -69,7 +69,7 @@
     {
       "group": "dekorasyon",
       "title": "Alçıpan işleri",
-      "desc": "Kırıp dökmeden, kısa sürede yeni oda, bölme ya da şık bir TV duvarı. Temiz ve kuru sistemle eviniz toz içinde kalmaz.",
+      "desc": "Tuğla duvar örmeden yeni oda, bölme ya da TV duvarı. Kuru sistem olduğu için daha az toz çıkar.",
       "items": [
         "Bölme ve giydirme duvar",
         "TV ünitesi ve niş duvarlar",
@@ -95,7 +95,7 @@
     {
       "group": "dekorasyon",
       "title": "İç cephe",
-      "desc": "Doğru yüzey hazırlığı ve kaliteli malzemeyle yıllarca kabarmayan, ilk günkü gibi duran duvarlar.",
+      "desc": "Önce nem ve çatlak sorununu gideriyor, sonra astar ve boya uyguluyoruz.",
       "items": [
         "Sıva ve yüzey hazırlığı",
         "Astar ve son kat boya",
@@ -108,7 +108,7 @@
     {
       "group": "dekorasyon",
       "title": "Dış cephe mantolama",
-      "desc": "Kışın sıcak, yazın serin bir ev. Doğru uygulanan mantolama ısı kaybını azaltır, yakıt faturanızı düşürür ve binanızın cephesini yeniler.",
+      "desc": "Kışın sıcak, yazın serin bir ev. Doğru uygulanan mantolama ısı kaybını azaltır, yakıt giderinizi azaltmaya yardımcı olur ve binanızın cephesini yeniler.",
       "items": [
         "EPS, XPS veya taşyünü levha",
         "Dübel, file ve sıva katmanları",
@@ -156,7 +156,7 @@
           "caption": "Yakın Çiçek & Yaprak Detayı"
         }
       ],
-      "note": "Yürüyüş yolu kenarlarında yıl boyu formunu korur, yazın mor çiçekleri ve hoş kokusuyla bahçeye Akdeniz havası katar. Drenajı iyi topraklarda minimum bakımla uzun yıllar yaşar."
+      "note": "Yürüyüş yolu kenarlarında yıl boyu formunu korur, yazın mor çiçekleri ve hoş kokusuyla bahçeye Akdeniz havası katar. Drenajı iyi topraklarda az bakımla uzun yıllar yaşar. Kedi, köpek ve at yerse zehirleyebilir."
     },
     {
       "id": "zeytin-agaci",
@@ -281,14 +281,14 @@
           "caption": "Pembe Zakkum Çiçeği Detayı"
         }
       ],
-      "note": "Yaz aylarında uzun süre çiçekli kalan, sıcağa ve kireçli topraklara dayanıklı güçlü bir çalıdır. Yaprakları zehirli olduğu için çocuk ve evcil hayvan alanlarında dikkatli konumlandırılmalıdır."
+      "note": "Yaz aylarında uzun süre çiçekli kalan, sıcağa ve kireçli topraklara dayanıklı güçlü bir çalıdır. Bütün parçaları çok zehirlidir, yutulursa ölüme yol açabilir. Çocukların ve hayvanların girdiği alana dikilmemelidir."
     },
     {
       "id": "limon-servi",
       "week": "Hafta 7",
       "name": "Limon Servi",
       "latin": "Cupressus macrocarpa 'Goldcrest'",
-      "sun": "Tam Güneş",
+      "sun": "Güneş / Yarı Gölge (öğle güneşinden korunmalı)",
       "water": "Orta Sulama",
       "climate": "Ilıman ve güneşli alanlar",
       "thumb": "img/k/bitki-limon-servi-1-genel.jpg",
@@ -331,7 +331,7 @@
           "caption": "Parlak Alacalı Yaprak Detayı"
         }
       ],
-      "note": "Parlak yeşil veya alacalı yapraklarıyla en güvenilir çit ve form bitkilerinden biridir. Şehir şartlarına, budamaya ve farklı toprak türlerine kolayca uyum sağlar."
+      "note": "Parlak yeşil veya alacalı yapraklarıyla en güvenilir çit ve form bitkilerinden biridir. Şehir şartlarına, budamaya ve farklı toprak türlerine kolayca uyum sağlar; suyun biriktiği yeri sevmez. Yenmemelidir, çok miktarda yenirse zehirler."
     },
     {
       "id": "peyzaj-gulu",
@@ -361,7 +361,7 @@
     {
       "id": "yildiz-yasemin",
       "week": "Hafta 10",
-      "name": "Yıldız Yasemin (Arap Yasemini)",
+      "name": "Yıldız Yasemin",
       "latin": "Trachelospermum jasminoides",
       "sun": "Güneş / Yarı Gölge",
       "water": "Orta Sulama",
@@ -381,7 +381,7 @@
           "caption": "Kokulu Beyaz Yıldız Çiçek Detayı"
         }
       ],
-      "note": "Pergola, duvar ve bahçe çitlerini hızla saran her dem yeşil, yoğun kokulu bir sarmaşıktır. Yaz akşamlarında oturma alanlarına doğal bir koku ve gölge katar."
+      "note": "Pergola, duvar ve bahçe çitlerini hızla saran her dem yeşil, yoğun kokulu bir sarmaşıktır. İlkbahar sonunda yoğun kokulu çiçek açar, yazın seyrek çiçek verir."
     }
   ],
   "beforeAfterEnabled": true,

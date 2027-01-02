@@ -9,8 +9,8 @@ var P=[
 {n:'Oya Ağacı',g:'oya-agaci',s:[3],z:6,b:'2–9 m (çeşide göre)',boy:5,r:'arka',a:{renk:1,agac:1,cit:.5,ari:1},saksi:.4,su:1,bakim:2,hiz:3,kil:0,p:'guvenli',ip:'Kışın yaprağını döker. Temmuz–eylül arası çiçeklidir.'},
 {n:'Alev Çalısı',g:'alev-calisi',s:[3,2],z:7,b:'3–6 m',boy:4,r:'arka',a:{cit:1,renk:.7,yesil:1},saksi:0,su:1,bakim:2,hiz:3,kil:0,p:'yok',ip:'Beyaz çiçeklerinin kokusu birçok kişiye ağır gelir. Kırmızı sürgünler için geç ilkbaharda budanır.'},
 {n:'Zakkum',g:'zakkum',s:[3,2],z:8,b:'1,5–6 m',boy:3,r:'orta',a:{renk:1,cit:.8,koku:.5,ari:.5,yesil:1},saksi:.8,su:1,bakim:1,hiz:3,kil:0,p:'zehir',ip:'Bütün parçaları yüksek derecede zehirlidir; yutulursa ölümcül olabilir.'},
-{n:'Limon Servi',g:'limon-servi',s:[3,2],z:7,b:'sütun formlu',boy:4,r:'orta',a:{cit:.8,koku:.7,yesil:1},saksi:0,su:1,bakim:2,hiz:3,kil:1,p:'yok',ip:'Yazı çok sıcak geçen yerlerde zorlanabilir. Öğle güneşinden korunan bir köşe seçin.'},
-{n:'Taflan',g:'taflan',s:[3,2,1],z:6,b:'3–4,5 m',boy:3,r:'orta',a:{cit:1,yesil:1},saksi:0,su:1,bakim:1,hiz:2,kil:1,p:'dikkat',ip:'Sert budamaya dayanır. Sıcak bölgede öğleden sonra gölge ister. Çok miktarda yenirse zehirleyebilir.'},
+{n:'Limon Servi',g:'limon-servi',s:[3,2],z:7,b:'1,8–12 m (10 yılda yaklaşık 2,3 m)',boy:4,r:'orta',a:{cit:.8,koku:.7,yesil:1},saksi:1,su:1,bakim:1,hiz:2,kil:0,p:'yok',ip:'Yazı çok sıcak geçen yerlerde zorlanabilir. Öğle güneşinden korunan bir köşe seçin.'},
+{n:'Taflan',g:'taflan',s:[3,2,1],z:6,b:'3–4,5 m',boy:3,r:'orta',a:{cit:1,yesil:1},saksi:0,su:1,bakim:1,hiz:2,kil:0,p:'dikkat',ip:'Sert budamaya dayanır. Sıcak bölgede öğleden sonra gölge ister. Çok miktarda yenirse zehirleyebilir.'},
 {n:'Peyzaj Gülü',g:'gul',s:[3],z:0,b:'0,3–2,4 m (çeşide göre)',boy:1.1,r:'orta',a:{renk:1,koku:.7,cit:.3},saksi:.4,su:0,bakim:3,hiz:2,kil:0,p:'guvenli',ip:'Kış sonunda budanır, solan çiçekleri alınır. Dikenlidir.'},
 {n:'Yıldız Yasemin',g:'yildiz-yasemin',s:[3,2],z:8,b:'1–6 m (sarılıcı)',boy:3,r:'tirman',a:{koku:1,ari:1,cit:.6,yesil:1,renk:.4},saksi:1,su:1,bakim:2,hiz:3,kil:0,p:'guvenli',ip:'Tırmanması için tel ya da pergola gerekir. Çiçekten sonra budanır.'}];
 /* Yeni bitkiler: fotoğrafları site verisine (weeklyPlants) eklenince kendiliğinden teste girer. */
@@ -70,7 +70,9 @@ function puan(p){var w=[],d=[],t=0,m=0,gun=+A.gunes,kis=+A.kis;
  if(kis&&!p.z)d.push('Soğuğa dayanımı çeşide göre değişir.');
  if(p.su&&+A.bakim===1)w.push('yerleşince kuraklığa dayanır');
  if(A.can==='var'){if(p.p==='guvenli')w.push('kedi ve köpek için zehirsiz listesinde');if(p.p==='dikkat')d.push('Yenirse çocukta ya da evcil hayvanda rahatsızlık yapabilir.');if(p.p==='yok')d.push('Evcil hayvan güvenliği için doğrulanmış bilgi bulamadık.')}
- else if(p.p==='zehir')d.push('Zehirlidir; misafir çocuk ve hayvanlara dikkat edin.');
+ else if(p.p==='zehir')d.push('Bütün parçaları zehirlidir, yutulursa hayati tehlike yaratabilir.');
+ if(A.toprak==='kotu'&&A.yer!=='saksi'&&!p.kil){t*=.6;d.push('Su biriken yere drenaj yapılmadan dikilmez.')}
+ if(!kis&&p.z>=8)d.push('Sert kışta zarar görebilir; yerinizin en düşük sıcaklığına bakılmalı.');
  return{y:Math.max(35,Math.round(t/m*100)),w:w.slice(0,4),d:d}}
 function kombin(L){var al=function(f){return L.filter(function(x){return f(x.p)&&!x._k})[0]},R=[];
  [['Arkada',function(p){return p.r==='arka'||p.r==='tirman'}],['Ortada',function(p){return p.r==='orta'}],['Önde',function(p){return p.r==='on'}]].forEach(function(r){var x=al(r[1]);if(x){x._k=1;R.push([r[0],x.p])}});return R.length>1?R:[]}
